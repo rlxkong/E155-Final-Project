@@ -1,3 +1,8 @@
+// Emily Ing & Rebecca Kong
+// eing@g.hmc.edu & rkong@g.hmc.edu
+// adc.h
+// 12/1/2026
+
 #ifndef ADC_H
 #define ADC_H
 
