@@ -12,16 +12,18 @@ void joystickInitState(PlayerState *state) {
 
 // Helper: converts a 12-bit ADC reading into pixel velocity (px/frame)
 static int16_t computeVelocity(uint16_t adc_val) {
-    // Compute signed deflection d from center (-2048 to +2047)
     int16_t d = (int16_t)adc_val - JOY_CENTER;
+    int16_t mag = (int16_t)abs(d);
 
-    // Apply dead zone so resting joystick noise causes zero movement
-    if (abs(d) < JOY_DEADZONE) {
+    if (mag < JOY_DEADZONE) {
         return 0;
     }
 
-    // Scale deflection by d / 512 (arithmetic shift right by 9)
-    return (int16_t)(d / 512);
+    // Map [JOY_DEADZONE .. 2047] linearly into [1 .. 4] px/frame
+    int16_t speed = 1 + ((mag - JOY_DEADZONE) * 3) / (2047 - JOY_DEADZONE);
+    if (speed > 4) speed = 4;
+
+    return (d < 0) ? -speed : speed;
 }
 
 void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
