@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Wed Dec  2 21:59:28 2026
+Wed Dec  2 22:55:18 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -83,13 +83,14 @@ timing/x__i1/D                          |    No arrival or required
 {timing/x__i1/SR   timing/x__i2/SR}     |    No arrival or required
 timing/x__i0/D                          |    No arrival or required
 timing/x__i0/SR                         |    No arrival or required
-test/div_cnt__i0/D                      |    No arrival or required
-test/div_cnt__i0/SP                     |    No arrival or required
-test/div_cnt__i0/SR                     |    No arrival or required
+spi/byte_idx__i6/D                      |    No arrival or required
+spi/byte_idx__i5/D                      |    No arrival or required
+{spi/byte_idx__i5/SP   spi/byte_idx__i6/SP}                           
+                                        |    No arrival or required
 -------------------------------------------------------------------
                                         |                          
 Number of unconstrained timing end poin |                          
-ts                                      |                       247
+ts                                      |                       196
                                         |                          
 -------------------------------------------------------------------
 
@@ -107,10 +108,13 @@ create_generated_clock,
 ...
 
 -------------------------------------------------------------------
-     Listing 7 Start or End Points      |           Type           
+     Listing 10 Start or End Points     |           Type           
 -------------------------------------------------------------------
 clk_12mhz                               |                     input
 reset_n                                 |                     input
+spi_sck                                 |                     input
+spi_sdi                                 |                     input
+spi_cs                                  |                     input
 hsync                                   |                    output
 vsync                                   |                    output
 r                                       |                    output
@@ -118,7 +122,7 @@ g                                       |                    output
 b                                       |                    output
 -------------------------------------------------------------------
                                         |                          
-Number of I/O ports without constraint  |                         7
+Number of I/O ports without constraint  |                        10
                                         |                          
 -------------------------------------------------------------------
 
@@ -127,7 +131,7 @@ Define a clock on a top level port or a generated clock on a clock divider pin a
 -------------------------------------------------------------------
             Listing 1 Net(s)            |        Source pin        
 -------------------------------------------------------------------
-spi_sck                                 |          test/spi_sck_c/Q
+spi_sck_c                               |     spi_sck_pad.bb_inst/O
 -------------------------------------------------------------------
                                         |                          
 Number of clock nets without clock defi |                          

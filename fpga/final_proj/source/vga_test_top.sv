@@ -101,7 +101,6 @@ module vga_state_test_top(
         .time_left(countdown),
         .vga_raddr(vga_raddr),
         .vga_rdata(vga_rdata),
-        .game_state(game_state),
         .r(r),
         .g(g),
         .b(b)

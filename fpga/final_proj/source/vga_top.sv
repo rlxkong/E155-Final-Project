@@ -10,7 +10,7 @@ module vga_top(
 	input logic spi_sck,
 	input logic spi_sdi,
 	input logic spi_cs,
-	input logic spi_sdo,
+	output logic spi_sdo,
     output logic hsync,
     output logic vsync,
     output logic r,
@@ -39,20 +39,6 @@ module vga_top(
     );
 
     assign timing_reset = reset_n & locked;
-	
-	// testing moving
-	moving_sprite_test test(
-		.clk(clk_pixel),
-		.reset_n(timing_reset),
-		.x(x),
-		.y(y),
-		.spr_x(player_posx),
-		.spr_y(player_posy),
-		.time_bcd(countdown),
-		.spi_sck(spi_sck),
-		.spi_sdi(spi_sdi),
-		.spi_cs(spi_cs)
-	);
 
 	// instantiate spi reciever
 	fpga_spi_top spi(
