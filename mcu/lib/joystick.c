@@ -1,20 +1,22 @@
 #include "joystick.h"
 #include "adc.h"
 #include <stdlib.h>
+#include "walls.h"
 
 // initializes the state of the sprite
 void joystickInitState(PlayerState *state) {
     // initializes ADC readings to the center so that the dot starts motionless
     state->raw_x = JOY_CENTER;
     state->raw_y = JOY_CENTER;
-    // Start dot near the center of the 640x480 screen
-    state->dot_x = (SCREEN_W - DOT_SIZE) / 2;
-    state->dot_y = (SCREEN_H - DOT_SIZE) / 2;
+    // Start dot at specified beginning
+    state->dot_x = START_COL * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;   
+    state->dot_y = START_ROW * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;
 }
 
 // Helper: converts a 12-bit ADC reading into pixel velocity (px/frame)
 static int16_t computeVelocity(uint16_t adc_val) {
     int16_t d = (int16_t)adc_val - JOY_CENTER; // centers reading around 0, giving a signed deflection in [-2048, 2047]
+    // how far the stick is pushed
     int16_t mag = (int16_t)abs(d); // XYZ
 
     // velocity = 0 when the joystick is in the deadzone
@@ -47,16 +49,12 @@ void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
     state->raw_x = (uint16_t)(sum_x >> 2); // Divide by 4
     state->raw_y = enable_y_axis ? (uint16_t)(sum_y >> 2) : JOY_CENTER;
 
-    // Update dot position using computed velocities
-    state->dot_x += computeVelocity(state->raw_x); // adds X pixel velocity to the dot's X coordinate
+    // Move X (Player 1) first, then Y (Player 2). Each axis checks walls pixel by pixel
+    // and stops flush against a wall, so the dot slides along walls instead of sticking.
+    // Walls also replace the old screen clamp: off-screen counts as wall.
+    moveDotX(state, computeVelocity(state->raw_x));
     if (enable_y_axis) {
-        state->dot_y += computeVelocity(state->raw_y); // adds Y pixel velocity to the dot's Y coordinate
+        moveDotY(state, computeVelocity(state->raw_y));
     }
 
-    // Clamp dot position so it stays completely inside the 640x480 visible screen
-    if (state->dot_x < 0) state->dot_x = 0;
-    if (state->dot_x > (SCREEN_W - DOT_SIZE)) state->dot_x = SCREEN_W - DOT_SIZE;
-
-    if (state->dot_y < 0) state->dot_y = 0;
-    if (state->dot_y > (SCREEN_H - DOT_SIZE)) state->dot_y = SCREEN_H - DOT_SIZE;
 }

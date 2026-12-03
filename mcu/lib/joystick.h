@@ -9,7 +9,7 @@
 #define JOY_SPEED_SHIFT 9       // Divide deflection by 2^9 = 512 -> max 4 px/frame
 #define SCREEN_W        640     // VGA active width in pixels
 #define SCREEN_H        480     // VGA active height in pixels
-#define DOT_SIZE        16      // Matches 16x16 maze tile size
+#define DOT_SIZE        8      // Matches 16x16 maze tile size
 
 // Holds raw ADC averages and current screen coordinates of the dot
 typedef struct {

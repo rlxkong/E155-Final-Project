@@ -7,40 +7,17 @@ Date: 11/16/26
 
 #include "stm32l432xx.h"
 #include <stdint.h>
+#include "adc.h"
+#include "joystick.h"
+#include "walls.h"
+#include "tick.h"
+#include "countdown.h"
 
-// 150-byte (40x30 tile) maze stored in STM32 Flash via 'const' (5 bytes per row, MSB = left tile)
-const uint8_t maze_level1[150] = {
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  // Row  0
-    0x80, 0x00, 0x00, 0x00, 0x01,  // Row  1
-    0xBF, 0x7F, 0xBF, 0xF7, 0xFD,  // Row  2
-    0xA1, 0x00, 0x80, 0x14, 0x05,  // Row  3
-    0xAD, 0xFE, 0xFF, 0xD5, 0xF5,  // Row  4
-    0x8C, 0x00, 0x80, 0x11, 0x11,  // Row  5
-    0xEF, 0xFF, 0xBF, 0xF7, 0x5D,  // Row  6
-    0x88, 0x00, 0x20, 0x04, 0x41,  // Row  7
-    0xBB, 0xFF, 0xEF, 0xFD, 0xFD,  // Row  8
-    0xA2, 0x00, 0x20, 0x04, 0x05,  // Row  9
-    0xAE, 0xFF, 0xAF, 0xF7, 0xF5,  // Row 10
-    0xA0, 0x80, 0xA8, 0x10, 0x11,  // Row 11
-    0xBF, 0xBE, 0xAB, 0xDF, 0xDD,  // Row 12
-    0x80, 0x22, 0x22, 0x40, 0x41,  // Row 13
-    0xFF, 0xEB, 0xFE, 0xFF, 0xDD,  // Row 14
-    0x80, 0x08, 0x00, 0x80, 0x11,  // Row 15
-    0xBF, 0xFF, 0xFE, 0xBF, 0xF7,  // Row 16
-    0xA0, 0x00, 0x02, 0x80, 0x11,  // Row 17
-    0xAF, 0xFF, 0xFA, 0xFF, 0xDD,  // Row 18
-    0x88, 0x00, 0x0A, 0x00, 0x41,  // Row 19
-    0xEB, 0xFF, 0xEB, 0xFF, 0x7D,  // Row 20
-    0x8A, 0x00, 0x28, 0x01, 0x05,  // Row 21
-    0xBA, 0xFF, 0xAF, 0xFD, 0xF5,  // Row 22
-    0x82, 0x80, 0x88, 0x04, 0x11,  // Row 23
-    0xBE, 0xBE, 0xFB, 0xF7, 0xDD,  // Row 24
-    0xA0, 0xA2, 0x08, 0x10, 0x41,  // Row 25
-    0xAF, 0xAB, 0xEF, 0xDF, 0x7D,  // Row 26
-    0x88, 0x28, 0x20, 0x41, 0x05,  // Row 27
-    0xEB, 0xEF, 0xBF, 0x7D, 0xF4,  // Row 28
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF   // Row 29
-};
+// seconds -> {min, sec_tens, sec_ones}, the format vga_countdown.sv takes
+static uint16_t toBCD(uint16_t secs) {
+    uint16_t min = secs / 60, sec = secs % 60;
+    return (uint16_t)((min << 8) | ((sec / 10) << 4) | (sec % 10));
+}
 
 // Initialize SPI1 in Mode 0 (CPOL=0, CPHA=0, 8-bit MSB first) on PA4..PA7
 void spi1_init(void) {
@@ -119,7 +96,10 @@ void fpga_load_maze(const uint8_t *maze) {
 }
 
 // Send Command 0x02 + 6 bytes (48-bit runtime packet: dot X, dot Y, timer, flags)
-void fpga_send_game_state(uint16_t dot_x, uint16_t dot_y, uint8_t timer_sec, uint8_t flags) {
+void fpga_send_game_state(uint16_t dot_x, uint16_t dot_y, uint16_t timer_bcd, uint8_t mode) {
+    uint8_t time_byte = (uint8_t)(time_bcd & 0xFF);                                 // sec_tens, sec_ones
+    uint8_t flags     = (uint8_t)(((time_bcd >> 8) & 0x0F) << 4) | (mode & 0x03);   // min, mode
+
     GPIOA->BSRR = GPIO_BSRR_BR4;        // Pull CS (PA4) LOW
 
     spi1_transfer(0x02);                // Command 0x02: Update Game State
@@ -127,24 +107,87 @@ void fpga_send_game_state(uint16_t dot_x, uint16_t dot_y, uint8_t timer_sec, uin
     spi1_transfer(dot_x & 0xFF);        // Byte 2: Dot X LSB
     spi1_transfer((dot_y >> 8) & 0xFF); // Byte 3: Dot Y MSB
     spi1_transfer(dot_y & 0xFF);        // Byte 4: Dot Y LSB
-    spi1_transfer(timer_sec);           // Byte 5: Countdown timer (seconds)
+    spi1_transfer(time_byte);           // Byte 5: Countdown timer (seconds)
     spi1_transfer(flags);               // Byte 6: Status flags (e.g., game over)
 
     while (SPI1->SR & SPI_SR_BSY);
     GPIOA->BSRR = GPIO_BSRR_BS4;        // Pull CS (PA4) HIGH
 }
 
+void buttons_init(void) {
+    RCC->AHB2ENR |= RCC_AHB2ENR_GPIOBEN;
+    GPIOB->MODER &= ~((0b11 << 0) | (0b11 << 2));   // set PB0, PB1 to inputs
+    GPIOB->PUPDR &= ~((0b11 << 0) | (0b11 << 2));   // clear bits
+    GPIOB->PUPDR |=  ((0b01 << 0) | (0b01 << 2));   // turn on internal pull-ups (pressed = 0)
+}
+
+uint8_t button_down(void) {
+    return ((GPIOB->IDR & 0b11) != 0b11);           // 1 if either is pressed
+}
+
 int main(void) {
+    // set SystemCoreClock to CPU speed (4 MHz)
+    SystemCoreClockUpdate();
+
+    // intialize SPI, ADC, and GPIO
     spi1_init();
+    adcInit();
+    buttons_init();
 
     // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
     fpga_load_maze(maze_level1);
 
-    // Example initial game state: dot at center (320, 240), 60s timer, flags = 0
-    fpga_send_game_state(320, 240, 60, 0x00);
+    PlayerState player;
+    joystickInitState(&player);
+
+    uint16_t seconds_left = GAME_TIME_S;    // countdown
+    uint8_t  mode = MODE_PLAYING;           // playing, won, or lost (game state)
+    uint8_t  button_was_down = 0;           // whether a button was pushed on the last tick
+
+    countdownInit();                // TIM7, stopped (restart)
+    tickInit();                     // TIM6, 60 Hz
+    countdownStart();               // round starts now (start countdown)
 
     while (1) {
-        // Your 60 Hz game loop will sample joysticks, check wall collisions,
-        // update dot_x / dot_y / timer_sec, and call fpga_send_game_state(...)
+        while(!tickTake());         // wait for the 60Hz tick
+
+        // checks one button press
+        uint8_t btn = button_down();
+        uint8_t btn_pressed = btn && !button_was_down;
+        button_was_down = btn;
+
+        if (mode == MODE_PLAYING) {
+            // Read both sticks and move the dot
+            joystickUdate(&player, 1);
+
+            // if dot reaches goal game is won and clock freezes
+            if (dotAtGoal(&player)) {
+                mode = MODE_WON;
+                countdownStop();
+            }
+            // continue counting down
+            else if (countdownTake() && seconds_left > 0) {
+                seconds_left--;
+                // lose if run out of time
+                if (seconds_left == 0) {
+                    mode = MODE_LOST;
+                    countdownStop();
+                }
+            }
+        }
+        // while playing ignore buttons
+        else if (btn_pressed) {
+            joystickInitState(&player);
+            seconds_left = GAME_TIME_S;
+            mode = MODE_PLAYING;
+            countdownStart();
+        }
+
+        // every tick send the dot position, time, and mode to FPGA
+        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, toBCD(seconds_left), mode);
     }
 }
+
+
+// Example initial game state: dot at center (320, 240), 60s timer, flags = 0
+//    fpga_send_game_state(320, 240, 60, 0x00);
