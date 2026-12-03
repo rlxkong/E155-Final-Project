@@ -43,11 +43,9 @@
 
 # Source Files
 -sver "../source/clk_divider.sv"
--sver "../source/vga_top.sv"
 -sver "../source/vga_window_timing.sv"
 -sver "../source/vga_color_logic.sv"
 -ver "../pll_25/rtl/pll_25.v"
--sver "../source/moving_sprite_test.sv"
 -sver "../source/vga_countdown.sv"
 -sver "../source/vga_digit_display.sv"
 -sver "../source/vga_player.sv"
@@ -56,8 +54,10 @@
 -sver "../source/fpga_spi.sv"
 -sver "../source/fpga_spi_top.sv"
 -sver "../source/vga_maze.sv"
+-sver "../source/vga_test.sv"
+-sver "../source/vga_test_top.sv"
 -path ".."
--top vga_top
+-top vga_state_test_top
 # Output Configuration
 -udb "final_proj_final_proj_rtl.udb"
 -output_hdl "final_proj_final_proj.vm"

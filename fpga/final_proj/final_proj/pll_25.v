@@ -1,5 +1,9 @@
 // Verilog netlist produced by program LSE 
+<<<<<<< Updated upstream
 // Netlist written on Wed Dec  2 22:19:04 2026
+=======
+// Netlist written on Wed Dec  2 22:14:38 2026
+>>>>>>> Stashed changes
 // Source file index table: 
 // Object locations will have the form @<file_index>(<first_ line>[<left_column>],<last_line>[<right_column>])
 // file 0 "c:/lscc/radiant/2026.1/ip/lfmxo4/fifo_dc/rtl/lscc_lfmxo4_fifo_dc.v"
