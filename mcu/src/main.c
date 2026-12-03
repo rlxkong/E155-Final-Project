@@ -7,6 +7,7 @@ Date: 11/16/26
 
 #include "stm32l432xx.h"
 #include <stdint.h>
+#include "main.h"
 #include "adc.h"
 #include "joystick.h"
 #include "walls.h"
@@ -97,8 +98,8 @@ void fpga_load_maze(const uint8_t *maze) {
 
 // Send Command 0x02 + 6 bytes (48-bit runtime packet: dot X, dot Y, timer, flags)
 void fpga_send_game_state(uint16_t dot_x, uint16_t dot_y, uint16_t timer_bcd, uint8_t mode) {
-    uint8_t time_byte = (uint8_t)(time_bcd & 0xFF);                                 // sec_tens, sec_ones
-    uint8_t flags     = (uint8_t)(((time_bcd >> 8) & 0x0F) << 4) | (mode & 0x03);   // min, mode
+    uint8_t time_byte = (uint8_t)(timer_bcd & 0xFF);                                 // sec_tens, sec_ones
+    uint8_t flags     = (uint8_t)(((timer_bcd >> 8) & 0x0F) << 4) | (mode & 0x03);   // min, mode
 
     GPIOA->BSRR = GPIO_BSRR_BR4;        // Pull CS (PA4) LOW
 
@@ -127,15 +128,18 @@ uint8_t button_down(void) {
 
 int main(void) {
     // set SystemCoreClock to CPU speed (4 MHz)
+    printf("main started\n");          // 1. if this doesn't show, step 2's setting is the problem
     SystemCoreClockUpdate();
 
     // intialize SPI, ADC, and GPIO
     spi1_init();
     adcInit();
+    printf("adc ready\n");             // 2. if missing, it's stuck inside adcInit()
     buttons_init();
 
     // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
     fpga_load_maze(maze_level1);
+    printf("maze sent\n");             // 3. if missing, it's stuck in SPI
 
     PlayerState player;
     joystickInitState(&player);
@@ -146,10 +150,13 @@ int main(void) {
 
     countdownInit();                // TIM7, stopped (restart)
     tickInit();                     // TIM6, 60 Hz
+    printf("timers started\n");
     countdownStart();               // round starts now (start countdown)
 
     while (1) {
         while(!tickTake());         // wait for the 60Hz tick
+        static int first = 1;
+        if (first) { printf("first tick\n"); first = 0; }   // 4. if missing, TIM6's interrupt never fires
 
         // checks one button press
         uint8_t btn = button_down();
@@ -158,7 +165,7 @@ int main(void) {
 
         if (mode == MODE_PLAYING) {
             // Read both sticks and move the dot
-            joystickUdate(&player, 1);
+            joystickUpdate(&player, 1);
 
             // if dot reaches goal game is won and clock freezes
             if (dotAtGoal(&player)) {
