@@ -55,7 +55,7 @@ module vga_renderer(
 		else if	(timer_on)		color = 3'b001;		// timer on top
 		else if (player_on)		color = 3'b100;		// player dot
 		else if (wall_on)		color = 3'b111;		// maze walls
-		else					color = maze_color;	// black corridor
+		else					color = 3'b000;	// black corridor
 	end
 	
 	assign {r, g, b} = color;

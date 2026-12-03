@@ -16,7 +16,7 @@ module vga_top(
     output logic r,
     output logic g,
     output logic b
-);
+); 
 	
     logic        clk_pixel, locked;
     logic        timing_reset;

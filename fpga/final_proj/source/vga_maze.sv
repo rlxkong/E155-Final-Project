@@ -13,9 +13,6 @@ module vga_maze (
     input  logic [7:0]  vga_rdata,     // 8 maze tiles from SPI Block RAM (1-cycle latency)
     output logic [7:0]  vga_raddr,     // Byte address (0..149)
     output logic        wall_on
-	//
-	
-    output logic [2:0]  rgb            // color
 );
 
     // Prefetch 1 pixel ahead to compensate for Block RAM's 1-cycle read latency

@@ -23,7 +23,7 @@ module fpga_spi_top (
     logic        ram_we;
     logic [7:0]  ram_waddr;
     logic [39:0] state_buf;         // buffer for game state being shifted in
-    lgoic [39:0] state_next;        // state buffer and rx_byte shifted in
+    logic [39:0] state_next;        // state buffer and rx_byte shifted in
 
     // instantiate SPI byte receiver
     fpga_spi spi_inst (
