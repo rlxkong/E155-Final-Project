@@ -19,12 +19,13 @@
 				<BScanVal>0</BScanVal>
 			</Bypass>
 			<File>../../final_proj/final_proj_final_proj.bin</File>
-			<FileTime>11/16/26 23:04:22</FileTime>
-			<JedecChecksum>0x7147</JedecChecksum>
+			<FileTime>12/02/26 22:55:25</FileTime>
+			<JedecChecksum>0x5361</JedecChecksum>
 			<MemoryType>External SPI Flash Memory (SPI FLASH)</MemoryType>
 			<Operation>Erase,Program,Verify</Operation>
 			<Option>
 				<SVFVendor>JTAG STANDARD</SVFVendor>
+				<SVFProcessor>SVF Processor</SVFProcessor>
 				<AccessMode>Direct Programming</AccessMode>
 			</Option>
 			<FPGALoader>
@@ -49,6 +50,7 @@
 						<SVFVendor>JTAG STANDARD</SVFVendor>
 						<IOState>HighZ</IOState>
 						<IOVectorData>`</IOVectorData>
+						<SVFProcessor>SVF Processor</SVFProcessor>
 						<AccessMode>Direct Programming</AccessMode>
 					</Option>
 				</Device>
@@ -75,14 +77,15 @@
 				<Device>
 					<Pos>1</Pos>
 					<Name></Name>
-					<File>C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/final_proj/final_proj_final_proj.bin</File>
+					<File>C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/final_proj/final_proj/final_proj_final_proj.bin</File>
 					<LocalChainList>
 						<LocalDevice index="-99"
 							name="Unknown"
-							file="C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/final_proj/final_proj_final_proj.bin"/>
+							file="C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/final_proj/final_proj/final_proj_final_proj.bin"/>
 					</LocalChainList>
 					<Option>
 						<SVFVendor>JTAG STANDARD</SVFVendor>
+						<SVFProcessor>SVF Processor</SVFProcessor>
 					</Option>
 				</Device>
 			</FPGADevice>

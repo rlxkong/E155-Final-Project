@@ -2,7 +2,15 @@
 // eing@g.hmc.edu & rkong@g.hmc.edu
 // Date of creation: 11/8/2026
 // Summary: Top level module for VGA. Generates the pixel clock, runs the timing,
-//          and drives the VGA connector pins.
+//          receives the maze and game state from the MCU over SPI, and drives
+//          the VGA connector pins.
+//
+//          game_state[47:0] from fpga_spi_top (SPI command 0x02, 6 bytes, MSB first):
+//            [47:32] dot_x                  (top-left pixel of the dot)
+//            [31:16] dot_y
+//            [15:8]  {sec_tens, sec_ones}   (BCD)
+//            [7:0]   {min, 2'b00, mode}     mode: 0 = playing, 1 = won, 2 = lost
+//          This matches fpga_send_game_state() in main.c on the MCU.
 
 module vga_top(
     input logic clk_12mhz,
@@ -51,6 +59,12 @@ module vga_top(
 		.vga_rdata(vga_rdata),
 		.game_state(game_state)
 	);	
+
+	// unpack the game state sent by the MCU
+    assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639
+    assign player_posy = game_state[25:16];                    // 0..479
+    assign countdown   = {game_state[7:4], game_state[15:8]};  // {min, sec_tens, sec_ones}
+    assign game_mode   = game_state[1:0];                      // for win / game-over screens later
 
     // instantiate pixel coordinates of scan
     vga_window_timing timing(
