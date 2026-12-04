@@ -22,8 +22,8 @@ static uint16_t toBCD(uint16_t secs) {
 
 // Initialize SPI1 in Mode 0 (CPOL=0, CPHA=0, 8-bit MSB first) on PA4..PA7
 void spi1_init(void) {
-    // 1. Turn on clocks for GPIOA and SPI1
-    RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN;
+    // 1. Turn on clocks for GPIOA (CS), GPIOB (SPI pins) and SPI1
+    RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN | RCC_AHB2ENR_GPIOBEN;
     RCC->APB2ENR |= RCC_APB2ENR_SPI1EN;
 
     // 2. PA4 (CS): Set to Output (01 at bit 8) and drive HIGH
@@ -31,32 +31,32 @@ void spi1_init(void) {
     GPIOA->MODER |=  (0b01 << 8);       // 01 = General-purpose output
     GPIOA->BSRR   =  (0b1  << 4);       // Set PA4 = 1 (CS idle high)
 
-    // 3. PA5 (SCK), PA6 (MISO), PA7 (MOSI): Set to Alternate Function (10)
-    GPIOA->MODER &= ~(0b11 << 10);      // Clear PA5 (bits 11:10)
-    GPIOA->MODER |=  (0b10 << 10);      // 10 = Alternate Function
+    // 3. PB3 (SCK), PB4 (MISO), PB5 (MOSI): Set to Alternate Function (10)
+    GPIOB->MODER &= ~(0b11 << 6);       // Clear PB3 (bits 7:6)
+    GPIOB->MODER |=  (0b10 << 6);       // 10 = Alternate Function
 
-    GPIOA->MODER &= ~(0b11 << 12);      // Clear PA6 (bits 13:12)
-    GPIOA->MODER |=  (0b10 << 12);      // 10 = Alternate Function
+    GPIOB->MODER &= ~(0b11 << 8);       // Clear PB4 (bits 9:8)
+    GPIOB->MODER |=  (0b10 << 8);       // 10 = Alternate Function
 
-    GPIOA->MODER &= ~(0b11 << 14);      // Clear PA7 (bits 15:14)
-    GPIOA->MODER |=  (0b10 << 14);      // 10 = Alternate Function
+    GPIOB->MODER &= ~(0b11 << 10);      // Clear PB5 (bits 11:10)
+    GPIOB->MODER |=  (0b10 << 10);      // 10 = Alternate Function
 
-    // 4. Connect PA5, PA6, PA7 to SPI1 (AF5 = 0101)
-    GPIOA->AFR[0] &= ~(0b1111 << 20);   // Clear PA5 (bits 23:20)
-    GPIOA->AFR[0] |=  (0b0101 << 20);   // 0101 = AF5 (SPI1_SCK)
+    // 4. Connect PB3, PB4, PB5 to SPI1 (AF5 = 0101)
+    GPIOB->AFR[0] &= ~(0b1111 << 12);   // Clear PB3 (bits 15:12)
+    GPIOB->AFR[0] |=  (0b0101 << 12);   // 0101 = AF5 (SPI1_SCK)
 
-    GPIOA->AFR[0] &= ~(0b1111 << 24);   // Clear PA6 (bits 27:24)
-    GPIOA->AFR[0] |=  (0b0101 << 24);   // 0101 = AF5 (SPI1_MISO)
+    GPIOB->AFR[0] &= ~(0b1111 << 16);   // Clear PB4 (bits 19:16)
+    GPIOB->AFR[0] |=  (0b0101 << 16);   // 0101 = AF5 (SPI1_MISO)
 
-    GPIOA->AFR[0] &= ~(0b1111 << 28);   // Clear PA7 (bits 31:28)
-    GPIOA->AFR[0] |=  (0b0101 << 28);   // 0101 = AF5 (SPI1_MOSI)
+    GPIOB->AFR[0] &= ~(0b1111 << 20);   // Clear PB5 (bits 23:20)
+    GPIOB->AFR[0] |=  (0b0101 << 20);   // 0101 = AF5 (SPI1_MOSI)
 
-    // 5. Very high edge speed (11) on SCK (PA5) and MOSI (PA7)
+    // 5. Very high edge speed (11) on SCK (PB3) and MOSI (PB5)
     // need this because it controls the slew rate (how fast the pin's internal transistors
     // slam voltage from 0V to 3.3 V and back down)
     // setting to very high speed (0b11) opens the pin's drive transistors so that
     // sck and mosi snap vertically between the voltage range
-    GPIOA->OSPEEDR |= (0b11 << 10) | (0b11 << 14);
+    GPIOB->OSPEEDR |= (0b11 << 6) | (0b11 << 10);
 
     // 6. Configure SPI1: Master mode, Mode 0, baud rate = /32 (BR = 100 at bit 3)
     SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (0b100 << 3);
@@ -134,6 +134,7 @@ int main(void) {
     // intialize SPI, ADC, and GPIO
     spi1_init();
     adcInit();
+    joystickCalibrate();            // read each stick's resting position (hands off!)
     printf("adc ready\n");             // 2. if missing, it's stuck inside adcInit()
     buttons_init();
 

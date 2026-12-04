@@ -22,12 +22,12 @@ uint8_t isWallTile(int col, int row) {
     // 5 bytes per a row and 8 bits per a byte
     uint8_t byte = maze_level1[row * MAZE_BYTES_PER_ROW + (col >> 3)]; // col >> 3 = col / 8
     // find the corresponding bit within the byte
-    // bits arranged with MSB so bit 7 is the leftmost, therefore position is 7 - col
+    // bits arranged with MSB so bit 7 is the leftmost, therefore position is 7 - col%8
     // only return the last bit after shifting
     return (byte >> (7 - (col % 8))) & 1;
 }
 
-//
+// finds where the dot hits the wall
 uint8_t dotHitsWall(int px, int py) {
     // default where neg position always counts as hitting a wall
     if (px < 0 || py < 0) return 1;

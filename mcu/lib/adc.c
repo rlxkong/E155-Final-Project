@@ -15,8 +15,9 @@ void adcInit(void) {
     // Select System Clock (SYSCLK) as the ADC clock source (defaults to No Clock on STM32L4)
     RCC->CCIPR |= (0b11 << RCC_CCIPR_ADCSEL_Pos);
 
-    // Configure PA0 and PA1 as Analog Inputs (MODER = 0b11)
-    GPIOA->MODER |= (0b11 << 0) | (0b11 << 2); // p. 267 of rm
+    // Configure PA5 and PA6 as Analog Inputs (MODER = 0b11), 2 bits per pin:
+    // PA5 = bits 11:10, PA6 = bits 13:12 (p. 267 of rm)
+    GPIOA->MODER |= (0b11 << 10) | (0b11 << 12);
 
     // Exit ADC deep-power-down mode and turn on the internal voltage regulator
     // we need this because the STM is a low-power mcu, so the adc starts asleep after reset in "deep power-down" mode to save electricity
@@ -35,10 +36,12 @@ void adcInit(void) {
     ADC1->CR |= ADC_CR_ADCAL; // triggers calibration sequence
     while (ADC1->CR & ADC_CR_ADCAL); // Wait until calibration completes
 
-    // Set sampling time to 24.5 ADC clock cycles for channels 5 (PA0) and 6 (PA1)
+    // Set sampling time to 24.5 ADC clock cycles for channels 10 (PA5) and 11 (PA6)
     // Longer sample time ensures high-impedance joystick potentiometers settle accurately
-    ADC1->SMPR1 &= ~((0b111 << (JOY_X_CH * 3)) | (0b111 << (JOY_Y_CH * 3))); // *3 since each SMP is 3 bits wide (p.464 of rm)
-    ADC1->SMPR1 |=  ((0b011 << (JOY_X_CH * 3)) | (0b011 << (JOY_Y_CH * 3)));
+    // Channels 0-9 live in SMPR1, channels 10-18 live in SMPR2, so channels 10 and 11
+    // are the first two 3-bit fields of SMPR2 (bits 2:0 and 5:3) (p.464-465 of rm)
+    ADC1->SMPR2 &= ~((0b111 << ((JOY_X_CH - 10) * 3)) | (0b111 << ((JOY_Y_CH - 10) * 3)));
+    ADC1->SMPR2 |=  ((0b011 << ((JOY_X_CH - 10) * 3)) | (0b011 << ((JOY_Y_CH - 10) * 3)));
 
     // Clear the ADRDY flag, enable ADC1, and wait until it is ready
     ADC1->ISR |= ADC_ISR_ADRDY; // clears status flags

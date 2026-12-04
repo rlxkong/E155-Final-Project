@@ -10,11 +10,35 @@
 #define JOY_DEBUG        1
 #define JOY_DEBUG_EVERY  30
 
+// Each stick's real resting reading. Start at the ideal 2048, then
+// joystickCalibrate() replaces them with measured values.
+static uint16_t center_x = JOY_CENTER;
+static uint16_t center_y = JOY_CENTER;
+
+// Read one channel 16 times and return the average
+static uint16_t averageReading(uint8_t channel) {
+    uint32_t sum = 0;
+    for (int i = 0; i < 16; i++) {
+        sum += adcRead(channel);
+    }
+    return (uint16_t)(sum / 16);
+}
+
+// Measure where each stick rests. Cheap joysticks rarely rest at exactly 2048,
+// and a center that's off by more than the dead zone makes the dot drift on its own.
+void joystickCalibrate(void) {
+    center_x = averageReading(JOY_X_CH);
+    center_y = averageReading(JOY_Y_CH);
+#if JOY_DEBUG
+    printf("calibrated centers: P1 = %u, P2 = %u (ideal 2048)\n", center_x, center_y);
+#endif
+}
+
 // initializes the state of the sprite
 void joystickInitState(PlayerState *state) {
     // initializes ADC readings to the center so that the dot starts motionless
-    state->raw_x = JOY_CENTER;
-    state->raw_y = JOY_CENTER;
+    state->raw_x = center_x;
+    state->raw_y = center_y;
     // Start the dot centered inside the start tile (1,1).
     // (The middle of the screen can land inside a wall, which would lock the dot in place.)
     state->dot_x = START_COL * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;
@@ -22,21 +46,27 @@ void joystickInitState(PlayerState *state) {
 }
 
 // Helper: converts a 12-bit ADC reading into pixel velocity (px/frame)
-static int16_t computeVelocity(uint16_t adc_val) {
-    int16_t d = (int16_t)adc_val - JOY_CENTER; // centers reading around 0, giving a signed deflection in [-2048, 2047]
-    int16_t mag = (int16_t)abs(d); // how far the stick is pushed, ignoring direction (sign is added back at the end)
+static int16_t computeVelocity(uint16_t adc_val, uint16_t center) {
+    int32_t d = (int32_t)adc_val - center; // signed deflection from where this stick rests
+    int32_t mag = (d < 0) ? -d : d;        // how far the stick is pushed, ignoring direction (sign is added back at the end)
 
     // velocity = 0 when the joystick is in the deadzone
     if (mag < JOY_DEADZONE) {
         return 0;
     }
 
-    // Map [JOY_DEADZONE .. 2047] linearly into [1 .. 4] px/frame:
-    // just past the dead zone -> 1 px/frame (60 px/s), full tilt -> 4 px/frame (240 px/s)
-    int16_t speed = 1 + ((mag - JOY_DEADZONE) * 3) / (2047 - JOY_DEADZONE);
-    if (speed > 4) speed = 4; // d = -2048 is one count past 2047, so cap it
+    // How far the stick CAN go in this direction. With an off-center stick the two sides
+    // differ (center 1538: 1538 counts to the low end, 2557 to the high end), so each side
+    // is scaled by its own range and full tilt gives 4 px/frame both ways.
+    int32_t full = (d < 0) ? center : (JOY_MAX - center);
+    if (full <= JOY_DEADZONE) return 0;    // safety: no room past the dead zone
 
-    return (d < 0) ? -speed : speed;
+    // Map [JOY_DEADZONE .. full] linearly into [1 .. 4] px/frame:
+    // just past the dead zone -> 1 px/frame (60 px/s), full tilt -> 4 px/frame (240 px/s)
+    int32_t speed = 1 + ((mag - JOY_DEADZONE) * 3) / (full - JOY_DEADZONE);
+    if (speed > 4) speed = 4;
+
+    return (int16_t)((d < 0) ? -speed : speed);
 }
 
 void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
@@ -55,13 +85,13 @@ void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
     // Divide each sum by 4 to get the average reading (>> 2 is a fast divide by 4).
     // With the Y axis off, pretend it's centered so it produces zero velocity.
     state->raw_x = (uint16_t)(sum_x >> 2);
-    state->raw_y = enable_y_axis ? (uint16_t)(sum_y >> 2) : JOY_CENTER;
+    state->raw_y = enable_y_axis ? (uint16_t)(sum_y >> 2) : center_y;
 
     // Move X (Player 1) first, then Y (Player 2). Each axis checks walls pixel by pixel
     // and stops flush against a wall, so the dot slides along walls instead of sticking.
     // Walls also replace the old screen clamp: off-screen counts as wall.
-    int16_t vel_x = computeVelocity(state->raw_x);
-    int16_t vel_y = enable_y_axis ? computeVelocity(state->raw_y) : 0;
+    int16_t vel_x = computeVelocity(state->raw_x, center_x);
+    int16_t vel_y = enable_y_axis ? computeVelocity(state->raw_y, center_y) : 0;
 
 #if JOY_DEBUG
     int16_t old_x = state->dot_x;       // DEBUG: remember where the dot was
@@ -74,20 +104,20 @@ void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
     }
 
 #if JOY_DEBUG
-    // DEBUG: one line every JOY_DEBUG_EVERY ticks
-    //   raw   = averaged ADC reading (0..4095, ~2048 at rest)
-    //   d     = raw - 2048 (|d| < 200 is the dead zone)
+    // DEBUG: two lines every JOY_DEBUG_EVERY ticks
+    //   raw   = averaged ADC reading (0..4095)
+    //   d     = raw - this stick's calibrated center (|d| < 200 is the dead zone)
     //   v     = velocity this tick, -4..+4 px
     //   moved = how far the dot actually moved; smaller than v means a wall stopped it
     static uint16_t debug_count = 0;
     if (++debug_count >= JOY_DEBUG_EVERY) {
         debug_count = 0;
-        int16_t moved_x = state->dot_x - old_x;
-        int16_t moved_y = state->dot_y - old_y;
+        int moved_x = state->dot_x - old_x;
+        int moved_y = state->dot_y - old_y;
         printf("P1 raw=%u d=%d v=%d moved=%d\n",
-               state->raw_x, (int)state->raw_x - JOY_CENTER, vel_x, moved_x);
+               state->raw_x, (int)state->raw_x - center_x, vel_x, moved_x);
         printf("P2 raw=%u d=%d v=%d moved=%d dot=(%d,%d)\n",
-               state->raw_y, (int)state->raw_y - JOY_CENTER, vel_y, moved_y,
+               state->raw_y, (int)state->raw_y - center_y, vel_y, moved_y,
                state->dot_x, state->dot_y);
     }
 #endif
