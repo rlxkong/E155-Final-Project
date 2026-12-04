@@ -60,12 +60,6 @@ module vga_top(
 		.game_state(game_state)
 	);	
 
-	// unpack the game state sent by the MCU
-    assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639
-    assign player_posy = game_state[25:16];                    // 0..479
-    assign countdown   = {game_state[7:4], game_state[15:8]};  // {min, sec_tens, sec_ones}
-    assign game_mode   = game_state[1:0];                      // for win / game-over screens later
-
     // instantiate pixel coordinates of scan
     vga_window_timing timing(
         .clk(clk_pixel),
@@ -97,7 +91,11 @@ module vga_top(
 	assign hsync = hs;
 	assign vsync = vs;
 
-	// unpack game state from MCU
-	assign {player_posx, player_posy, countdown, game_flags} = game_state;
+	// unpack the game state sent by the MCU
+    assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639
+    assign player_posy = game_state[25:16];                    // 0..479
+    assign countdown   = {game_state[7:4], game_state[15:8]};  // {min, sec_tens, sec_ones}
+    assign game_mode   = game_state[1:0];                      // for win / game-over screens later
+	
 
 endmodule

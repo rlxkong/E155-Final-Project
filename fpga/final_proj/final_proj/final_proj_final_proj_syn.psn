@@ -18,6 +18,6 @@ Constraint Summary:
 Writing output file 'final_proj_final_proj_syn.udb'.
 POSTSYN finished successfully.
 Total CPU Time: 0 secs 
-Total REAL Time: 2 secs 
+Total REAL Time: 0 secs 
 Peak Memory Usage: 44 MB
-Checksum -- postsyn: 88a7e654c29b28d4e6816be253798051dbc3126
+Checksum -- postsyn: 4b40365b6e074a5cf2b1f9c21680a5d658338b81

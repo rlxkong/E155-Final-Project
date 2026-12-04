@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Thu Dec  3 23:27:58 2026
+Fri Dec  4 00:09:03 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -83,14 +83,13 @@ timing/x__i1/D                          |    No arrival or required
 {timing/x__i1/SR   timing/x__i2/SR}     |    No arrival or required
 timing/x__i0/D                          |    No arrival or required
 timing/x__i0/SR                         |    No arrival or required
-spi/byte_idx__i6/D                      |    No arrival or required
-spi/byte_idx__i5/D                      |    No arrival or required
-{spi/byte_idx__i5/SP   spi/byte_idx__i6/SP}                           
-                                        |    No arrival or required
+spi/byte_idx__i7/D                      |    No arrival or required
+spi/byte_idx__i7/SP                     |    No arrival or required
+spi/byte_idx__i7/SR                     |    No arrival or required
 -------------------------------------------------------------------
                                         |                          
 Number of unconstrained timing end poin |                          
-ts                                      |                       196
+ts                                      |                       203
                                         |                          
 -------------------------------------------------------------------
 
