@@ -8,7 +8,7 @@ Package: SG48
 Performance Grade:  High-Performance_1.2V
 
 Mapper:    version Radiant Software (64-bit) 2026.1.0.37.0
-Mapped on: Fri Dec  4 00:08:52 2026
+Mapped on: Sat Dec  5 21:58:26 2026
 
 Design Information
 ------------------
@@ -22,11 +22,12 @@ Command line:   map -pdc C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga
 Design Summary
 --------------
 
-   Number of slice registers: 134 out of  5280 (3%)
+   Number of slice registers: 138 out of  5280 (3%)
    Number of I/O registers:      0 out of   117 (0%)
-   Number of LUT4s:           378 out of  5280 (7%)
-      Number of logic LUT4s:             214
-      Number of inserted feedthru LUT4s:  90
+   Number of LUT4s:           397 out of  5280 (8%)
+      Number of logic LUT4s:             228
+      Number of inserted feedthru LUT4s:  94
+      Number of replicated LUT4s:          1
       Number of ripple logic:             37 (74 LUT4s)
    Number of IO sites used:   11 out of 39 (28%)
       Number of IO sites used for general PIO: 11
@@ -50,16 +51,15 @@ Design Summary
    Number of EBRs:             1 out of 30 (3%)
    Number of PLLs:             1 out of 1 (100%)
    Number of Clocks:  3
-      Net clk_pixel: 110 loads, 110 rising, 0 falling (Driver: Pin
+      Net clk_pixel: 114 loads, 114 rising, 0 falling (Driver: Pin
      pll.pll_ip.lscc_pll_inst.u_PLL_B/OUTGLOBAL)
-      Net spi_sck_c: 19 loads, 19 rising, 0 falling (Driver: Port spi_sck)
       Net clk_12mhz_c: 1 loads, 1 rising, 0 falling (Driver: Port clk_12mhz)
+      Net spi_sck_c: 19 loads, 19 rising, 0 falling (Driver: Port spi_sck)
    Number of Clock Enables:  9
       Net spi_sdo_pad.vcc: 3 loads, 0 SLICEs
-      Net n1365: 5 loads, 5 SLICEs
-      Net timing.n183: 5 loads, 5 SLICEs
-      Net spi.n176: 32 loads, 32 SLICEs
-      Net spi.n1367: 8 loads, 8 SLICEs
+      Net n1368: 8 loads, 8 SLICEs
+      Net timing.n193: 5 loads, 5 SLICEs
+      Net spi.n186: 34 loads, 34 SLICEs
 
                                     Page 1
 
@@ -69,26 +69,27 @@ Design Summary
 
 Design Summary (cont)
 ---------------------
-      Net spi.n174: 5 loads, 5 SLICEs
+      Net spi.n188: 32 loads, 32 SLICEs
+      Net spi.n1366: 5 loads, 5 SLICEs
+      Net spi.n184: 5 loads, 5 SLICEs
+      Net spi.spi_inst.n1333: 8 loads, 8 SLICEs
       Net spi.ram_we: 1 loads, 0 SLICEs
-      Net spi.n178: 30 loads, 30 SLICEs
-      Net spi.spi_inst.n1332: 8 loads, 8 SLICEs
    Number of LSRs:  4
-      Net cs_sync[1]: 13 loads, 13 SLICEs
-      Net timing.n183: 3 loads, 3 SLICEs
       Net timing_reset: 5 loads, 5 SLICEs
+      Net cs_sync[1]: 13 loads, 13 SLICEs
+      Net timing.n193: 3 loads, 3 SLICEs
       Pin spi_cs: 19 loads, 19 SLICEs (Net: spi_cs_c)
    Top 10 highest fanout non-clock nets:
-      Net spi.n176: 32 loads
-      Net spi.n178: 30 loads
-      Net spi_sdo_pad.vcc: 21 loads
+      Net spi.n186: 34 loads
+      Net spi.n188: 32 loads
       Net spi_cs_c: 20 loads
-      Net n1864: 19 loads
-      Net cs_sync[1]: 18 loads
-      Net x[4]: 16 loads
-      Net x[3]: 14 loads
-      Net x[9]: 14 loads
-      Net locked: 13 loads
+      Net spi_sdo_pad.vcc: 19 loads
+      Net tile_y_0__N_145: 19 loads
+      Net x[3]: 17 loads
+      Net x[4]: 17 loads
+      Net cs_sync[1]: 16 loads
+      Net x[2]: 14 loads
+      Net x[5]: 14 loads
 
 
 
@@ -126,7 +127,6 @@ IO (PIO) Attributes
 |                     |           |  IO_TYPE  |  REG  |  DDR  | IO Buffer |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | clk_12mhz           | INPUT     |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
 
                                     Page 2
 
@@ -136,6 +136,7 @@ IO (PIO) Attributes
 
 IO (PIO) Attributes (cont)
 --------------------------
++---------------------+-----------+-----------+-------+-------+-----------+
 | reset_n             | INPUT     |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | spi_sck             | INPUT     |           |       |       |           |
@@ -193,7 +194,6 @@ PLL 1:                                 Pin/Node Value
   TEST Mode:                                    0
 
 
-
                                     Page 3
 
 
@@ -205,10 +205,10 @@ ASIC Components
 
 Instance Name: driver/maze/mult_13
          Type: DSP
-Instance Name: spi/ram_inst/ram_waddr_0__I_0
-         Type: EBR
 Instance Name: pll/pll_ip/lscc_pll_inst/u_PLL_B
          Type: PLL
+Instance Name: spi/ram_inst/ram_waddr_0__I_0
+         Type: EBR
 
 Constraint Summary
 ------------------
@@ -225,7 +225,7 @@ Run Time and Memory Usage
    Total CPU Time: 0 secs
    Total REAL Time: 0 secs
    Peak Memory Usage: 71 MB
-Checksum -- map: 8dc2eb4224bacb09f2d78645395cc043b4e3ea
+Checksum -- map: 470f3205c773f7c7e7cea75475afdb1637043bcc
 
 
 

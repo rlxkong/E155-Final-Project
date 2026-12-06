@@ -13,7 +13,7 @@ Date: 11/16/26
 #include "walls.h"
 #include "tick.h"
 #include "countdown.h"
-#include "spi_test.h"
+//#include "spi_test.h"
 
 // seconds -> {min, sec_tens, sec_ones}, the format vga_countdown.sv takes
 static uint16_t toBCD(uint16_t secs) {
@@ -142,7 +142,7 @@ int main(void) {
     // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
     fpga_load_maze(maze_level1);
     printf("maze sent\n");             // 3. if missing, it's stuck in SPI
-    spiPatternTest();
+    //spiPatternTest();
 
     PlayerState player;
     joystickInitState(&player);

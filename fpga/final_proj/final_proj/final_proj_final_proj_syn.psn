@@ -19,5 +19,5 @@ Writing output file 'final_proj_final_proj_syn.udb'.
 POSTSYN finished successfully.
 Total CPU Time: 0 secs 
 Total REAL Time: 0 secs 
-Peak Memory Usage: 44 MB
-Checksum -- postsyn: 4b40365b6e074a5cf2b1f9c21680a5d658338b81
+Peak Memory Usage: 43 MB
+Checksum -- postsyn: b9ab84ea8516cebf2820a25cc4851d4ccc5edf81
