@@ -150,6 +150,7 @@ int main(void) {
     uint16_t seconds_left = GAME_TIME_S;    // countdown
     uint8_t  mode = MODE_PLAYING;           // playing, won, or lost (game state)
     uint8_t  button_was_down = 0;           // whether a button was pushed on the last tick
+    uint16_t hold_ticks = 0;                // how many ticks a button has been held
 
     countdownInit();                // TIM7, stopped (restart)
     tickInit();                     // TIM6, 60 Hz
@@ -165,6 +166,15 @@ int main(void) {
         uint8_t btn = button_down();
         uint8_t btn_pressed = btn && !button_was_down;
         button_was_down = btn;
+
+        // hold either joystick button for 5s to restart the game (for mid game restart purposes)
+        hold_ticks = btn ? hold_ticks + 1 : 0;
+        if (hold_ticks == 300) {                    // 300 ticks = 5 s at 60 Hz
+            joystickInitState(&player);             // dot back to the start tile
+            seconds_left = GAME_TIME_S;             // timer back to 2:00
+            mode = MODE_PLAYING;
+            countdownStart();                       // restart TIM7 so the first second is full
+        }
 
         if (mode == MODE_PLAYING) {
             // Read both sticks and move the dot

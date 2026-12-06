@@ -33,11 +33,13 @@ module vga_top(
 	
 	logic [9:0]  player_posx, player_posy;
 	logic [11:0] countdown;
-	logic [7:0]  flags; 		// place holder for win, pause, game over, etc.
+	logic [1:0]  game_mode; 		// 0 = playing, 1 = won, 2 = lost
 	
 	// SPI testing signals 
 	logic [7:0]  vga_raddr, vga_rdata;
-	logic [39:0] game_state;	// {player_x[9:0], player_y[9:0], timer[7:0], flags[7:0]}
+	// {dot_x[15:0], dot_y[15:0], {sec_tens, sec_ones}, {min, 00, mode}}
+	// x_dot and y_dot need two bytes because mcu sends two for the 10 bit positions
+	logic [47:0] game_state;
 	
     // instantiate pixel clock (25Mhz)
     clk_divider pll(
