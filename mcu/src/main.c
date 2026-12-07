@@ -13,7 +13,7 @@ Date: 11/16/26
 #include "walls.h"
 #include "tick.h"
 #include "countdown.h"
-//#include "spi_test.h"
+#include "game_end.h"
 
 // seconds -> {min, sec_tens, sec_ones}, the format vga_countdown.sv takes
 static uint16_t toBCD(uint16_t secs) {
@@ -145,66 +145,24 @@ int main(void) {
     //spiPatternTest();
 
     PlayerState player;
-    joystickInitState(&player);
-
-    uint16_t seconds_left = GAME_TIME_S;    // countdown
-    uint8_t  mode = MODE_PLAYING;           // playing, won, or lost (game state)
-    uint8_t  button_was_down = 0;           // whether a button was pushed on the last tick
-    uint16_t hold_ticks = 0;                // how many ticks a button has been held
+    GameStatus game = {0};          // mode, time left, button state (game_end.c)
 
     countdownInit();                // TIM7, stopped (restart)
     tickInit();                     // TIM6, 60 Hz
     printf("timers started\n");
-    countdownStart();               // round starts now (start countdown)
+
+    gameStart(&game, &player);      // dot to start, timer to 2:00, countdown running
 
     while (1) {
         while(!tickTake());         // wait for the 60Hz tick
         static int first = 1;
         if (first) { printf("first tick\n"); first = 0; }   // 4. if missing, TIM6's interrupt never fires
 
-        // checks one button press
-        uint8_t btn = button_down();
-        uint8_t btn_pressed = btn && !button_was_down;
-        button_was_down = btn;
-
-        // hold either joystick button for 5s to restart the game (for mid game restart purposes)
-        hold_ticks = btn ? hold_ticks + 1 : 0;
-        if (hold_ticks == 300) {                    // 300 ticks = 5 s at 60 Hz
-            joystickInitState(&player);             // dot back to the start tile
-            seconds_left = GAME_TIME_S;             // timer back to 2:00
-            mode = MODE_PLAYING;
-            countdownStart();                       // restart TIM7 so the first second is full
-        }
-
-        if (mode == MODE_PLAYING) {
-            // Read both sticks and move the dot
-            joystickUpdate(&player, 1);
-
-            // if dot reaches goal game is won and clock freezes
-            if (dotAtGoal(&player)) {
-                mode = MODE_WON;
-                countdownStop();
-            }
-            // continue counting down
-            else if (countdownTake() && seconds_left > 0) {
-                seconds_left--;
-                // lose if run out of time
-                if (seconds_left == 0) {
-                    mode = MODE_LOST;
-                    countdownStop();
-                }
-            }
-        }
-        // while playing ignore buttons
-        else if (btn_pressed) {
-            joystickInitState(&player);
-            seconds_left = GAME_TIME_S;
-            mode = MODE_PLAYING;
-            countdownStart();
-        }
+        // move the dot, check win/lose, handle restarts
+        gameUpdate(&game, &player, button_down());
 
         // every tick send the dot position, time, and mode to FPGA
-        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, toBCD(seconds_left), mode);
+        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, toBCD(game.seconds_left), game.mode);
     }
 }
 

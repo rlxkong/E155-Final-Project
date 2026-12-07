@@ -54,6 +54,7 @@
 -sver "../source/fpga_spi.sv"
 -sver "../source/fpga_spi_top.sv"
 -sver "../source/vga_maze.sv"
+-sver "../source/vga_game_end.sv"
 -path ".."
 -top vga_top
 # Output Configuration

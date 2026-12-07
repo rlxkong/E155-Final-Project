@@ -12,9 +12,4 @@
 
 #define BUFF_LEN 32
 
-#define GAME_TIME_S  120     // 2:00 countdown
-#define MODE_PLAYING 0
-#define MODE_WON     1
-#define MODE_LOST    2
-
 #endif // MAIN_H

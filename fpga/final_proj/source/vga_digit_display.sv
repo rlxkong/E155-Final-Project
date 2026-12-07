@@ -9,13 +9,13 @@ module vga_digit_display #(
     parameter logic [9:0] Y0 = 10'd0,
     parameter logic [9:0] W = 10'd25,       // digit width
     parameter logic [9:0] H = 10'd45,       // digit height
-    parameter logic [9:0] T = 10'd5,        // digit thickeness
-)(
-    input  logic [9:0] x,
+    parameter logic [9:0] T = 10'd5        // digit thickeness
+	)(
+	input  logic [9:0] x,
     input  logic [9:0] y,
     input  logic [3:0] digit,
     output logic       pixel_on
-);
+); 
 
     // Middle stroke sits halfway down: rows MID... MID+T-1
     localparam logic [9:0] MID = (H - T) >> 1;

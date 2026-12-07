@@ -82,6 +82,7 @@ module vga_top(
 		.player_x(player_posx),
 		.player_y(player_posy),
 		.time_left(countdown),
+		.game_mode(game_mode),
 		.vga_raddr(vga_raddr),
 		.vga_rdata(vga_rdata),
 		.r(r),

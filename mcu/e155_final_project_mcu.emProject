@@ -65,6 +65,8 @@
         <file file_name="lib/adc.h" />
         <file file_name="lib/countdown.c" />
         <file file_name="lib/countdown.h" />
+        <file file_name="lib/game_end.c" />
+        <file file_name="lib/game_end.h" />
         <file file_name="lib/joystick.c" />
         <file file_name="lib/joystick.h" />
         <file file_name="lib/maze.c" />
