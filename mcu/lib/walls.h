@@ -11,20 +11,22 @@
 #include "joystick.h"   // PlayerState, DOT_SIZE
 #include "maze.h"       // maze_level1: the same table that is sent to the FPGA
 
-// Maze geometry: 640x480 screen split into 16x16 px tiles
+// Maze geometry: 640x480 split into 16x16 px tiles, where the maze is 39 tiles seperated by 8 px
 // dividing a pixel by 16 tells you which tile its on
 #define TILE_SHIFT          4                       // tile = pixel >> 4 (divide by 16)
 #define TILE_SIZE           (1 << TILE_SHIFT)       // 16 px
-#define MAZE_COLS           40                      // 640 / 16
+#define MAZE_COLS           39                      // 640 / 16 with 8 px borders
 #define MAZE_ROWS           30                      // 480 / 16
-#define MAZE_BYTES_PER_ROW  (MAZE_COLS / 8)         // 5 bytes = 40 bits per row
+#define MAZE_BYTES_PER_ROW  5         // 5 bytes = 40 bits per row
+#define MAZE_X_OFFSET       8                       // screen x of the maze's left edge: (640 - 624) / 2
+#define HUD_ROWS            3                       // rows 0-2 (top 48 px) are the HUD strip (timer etc.), never part of the maze
 
 // Start and goal tiles (both are open corridor in maze_level1)
 // start in top left, gap in right border is goal
 #define START_COL   1
-#define START_ROW   1
-#define GOAL_COL    39      // the gap in the right border wall (row 28 ends in 0xF4)
-#define GOAL_ROW    28
+#define START_ROW   4       // 3 rows of HUD
+#define GOAL_COL    38      // the gap in the right border wall
+#define GOAL_ROW    28      // last maze row above bottom border
 
 
 // 1 if tile (col, row) is a wall. Anything off the 40x30 grid counts as wall.

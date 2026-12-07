@@ -18,6 +18,9 @@ uint8_t isWallTile(int col, int row) {
     // Off the grid = wall, so the dot can't leave the screen (replaces the old clamp)
     if (col < 0 || col >= MAZE_COLS || row < 0 || row >= MAZE_ROWS) return 1;
 
+    // HUD strip never playable
+    if (row < HUD_ROWS) return 1;
+
     // finds the byte that we are checking wall logic for
     // 5 bytes per a row and 8 bits per a byte
     uint8_t byte = maze_level1[row * MAZE_BYTES_PER_ROW + (col >> 3)]; // col >> 3 = col / 8
@@ -29,13 +32,16 @@ uint8_t isWallTile(int col, int row) {
 
 // finds where the dot hits the wall
 uint8_t dotHitsWall(int px, int py) {
-    // default where neg position always counts as hitting a wall
-    if (px < 0 || py < 0) return 1;
+    // default where neg position always counts as hitting a wall and anything pass maze offset is a wall
+    if (px < MAZE_X_OFFSET || py < 0) return 1;
+
+    // x measured from maze's edge (with 8px offset)
+    int mx = px - MAZE_X_OFFSET;
 
     // Tiles under the dot's left/right columns and top/bottom rows.
     // An 8 px dot on a 16 px grid touches at most 2x2 = 4 tiles.
-    int c0 = px >> TILE_SHIFT;                      // tile under the dot's left edge
-    int c1 = (px + DOT_SIZE - 1) >> TILE_SHIFT;     // tile under the right edge
+    int c0 = mx >> TILE_SHIFT;                      // tile under the dot's left edge
+    int c1 = (mx + DOT_SIZE - 1) >> TILE_SHIFT;     // tile under the right edge
     int r0 = py >> TILE_SHIFT;                      // tile under the top edge
     int r1 = (py + DOT_SIZE - 1) >> TILE_SHIFT;     // tile under the bottom edge
 
@@ -72,10 +78,13 @@ void moveDotY(PlayerState *state, int16_t v) {
 
 // checks if dot reached goal
 uint8_t dotAtGoal(const PlayerState *state) {
+    // x measured from maze's edge (with 8px offset)
+    int mx = state->dot_x - MAZE_X_OFFSET;
+
     // checks which tiles the dot covers and checks if the goal tile is one of them
     // is true if any pixel touches the goal
-    int c0 = state->dot_x >> TILE_SHIFT;
-    int c1 = (state->dot_x + DOT_SIZE - 1) >> TILE_SHIFT;
+    int c0 = mx >> TILE_SHIFT;
+    int c1 = (mx + DOT_SIZE - 1) >> TILE_SHIFT;
     int r0 = state->dot_y >> TILE_SHIFT;
     int r1 = (state->dot_y + DOT_SIZE - 1) >> TILE_SHIFT;
     return (GOAL_COL >= c0 && GOAL_COL <= c1 && GOAL_ROW >= r0 && GOAL_ROW <= r1);

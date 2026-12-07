@@ -39,9 +39,9 @@ void joystickInitState(PlayerState *state) {
     // initializes ADC readings to the center so that the dot starts motionless
     state->raw_x = center_x;
     state->raw_y = center_y;
-    // Start the dot centered inside the start tile (1,1).
+    // Start the dot centered inside the start tile at row 4 in the first maze tile.
     // (The middle of the screen can land inside a wall, which would lock the dot in place.)
-    state->dot_x = START_COL * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;
+    state->dot_x = MAZE_X_OFFSET + START_COL * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;          // maze starts 8 px in
     state->dot_y = START_ROW * TILE_SIZE + (TILE_SIZE - DOT_SIZE) / 2;
 }
 

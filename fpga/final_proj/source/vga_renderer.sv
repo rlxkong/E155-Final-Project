@@ -2,7 +2,7 @@
 // eing@g.hmc.edu & rkong@g.hmc.edu
 // Date of creation: 11/16/2026
 // Summary: Combines the maze, player, and countdown into the color of the 
-//			current pixel.
+//			current pixel, with the goal tile highlighted yellow.
 
 
 module vga_renderer(
@@ -17,7 +17,16 @@ module vga_renderer(
     output logic 	    r, g, b
 );
 
-	logic		player_on, timer_on, wall_on;
+	// **********goal tile logic CHANGE LATER TO COME DIRECTLY FROM MCU**********
+
+    // Goal tile, in maze tiles. Must match GOAL_COL / GOAL_ROW in walls.h on the MCU.
+    // The maze starts MAZE_X0 = 8 px from the left edge (MAZE_X_OFFSET in walls.h).
+    localparam logic [5:0] GOAL_COL = 6'd38;
+    localparam logic [5:0] GOAL_ROW = 6'd28;
+    localparam logic [9:0] MAZE_X0  = 10'd8;
+
+	logic		player_on, timer_on, wall_on, goal_on;
+	logic [9:0] mx;						// x measured from the maze's left edge
 	logic [2:0] color;					// {r, g, b}
 	logic [3:0] min, t_sec, o_sec;
 	
@@ -49,11 +58,17 @@ module vga_renderer(
 		.countdown(timer_on)
 	);
 	
+	// Goal tile: mx[9:4] and y[9:4] are the maze tile column and row of this pixel (pixel / 16)
+    assign mx      = x - MAZE_X0;
+    assign goal_on = (x >= MAZE_X0) && (mx[9:4] == GOAL_COL) && (y[9:4] == GOAL_ROW);
+
+
 	// determines priority of what is drawn
 	always_comb begin
 		if		(!video_on) 	color = 3'b000;		// blanking
-		else if	(timer_on)		color = 3'b001;		// timer on top
+		else if	(timer_on)		color = 3'b000;		// timer on top
 		else if (player_on)		color = 3'b100;		// player dot
+		else if (goal_on)		color = 3'b110;		// goal tile
 		else if (wall_on)		color = 3'b111;		// maze walls
 		else					color = 3'b000;	// black corridor
 	end
