@@ -1,0 +1,452 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/testbenches/spi_top_tb
+vclk_divider
+Z2 2C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv
+Z3 DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+Z4 !s110 1796930407
+!i10b 1
+!s100 2hQd=]b6_X7c8GM`RN[>31
+IOmLVJ;8T50dVTIBoEFdWj1
+S1
+R1
+Z5 w1796362600
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv
+!i122 0
+L0 6 66
+Z6 VDg1SIo80bB@j0V0VzS_@n1
+Z7 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z8 !s108 1796930407.000000
+Z9 !s107 C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv|
+Z10 !s90 -reportprogress|300|-L|work|-sv|-L|pmi_work|-L|ovi_ice40up|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv|C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv|-work|qrun.out/work|-statslog|qrun.out/stats_log|-csession=incr|
+!i113 0
+Z11 o-L work -sv -L pmi_work -L ovi_ice40up -work qrun.out/work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z12 tCvgOpt 0 defaultOptions 1085333592
+vfpga_maze_ram
+R2
+R3
+R4
+!i10b 1
+!s100 ?>OJz9DH>zWCHnjP=a43W3
+IQ7@BD=n33F38WTRjkH;;C1
+S1
+R1
+R5
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv
+!i122 0
+L0 8 16
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vfpga_spi
+R2
+R3
+R4
+!i10b 1
+!s100 h9`?8692XgOj_c^QLf<f42
+IR7`HIBo4f?U;DG@@DG0m]0
+S1
+R1
+R5
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv
+!i122 0
+L0 8 57
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vfpga_spi_top
+R2
+R3
+R4
+!i10b 1
+!s100 47[HFLGcX86GgfLl@]dhD3
+I4MBGz9:XGSblOTOO[9EIS1
+S1
+R1
+w1796536697
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv
+!i122 0
+L0 7 75
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vfpga_spi_top_tb
+R2
+R3
+R4
+!i10b 1
+!s100 X6U^j7;4H@n5Fm:[FLJE31
+I8jToX8Y:jL=38HaIfbmlG0
+S1
+R1
+w1796930270
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv
+!i122 0
+L0 14 134
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vpll_25
+R2
+R3
+R4
+!i10b 1
+!s100 `T]Wa_Gdb;@jC@7BG3`9e3
+Imi[kzenCa^@`i1G1@kVWT0
+S1
+R1
+R5
+Z13 8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v
+Z14 FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v
+!i122 0
+L0 11 41
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vpll_25_ipgen_lscc_pll
+R2
+R3
+R4
+!i10b 1
+!s100 ATLMU5>7EDA89AB_cj<SF1
+IQm7YdV^^hOe;9XlE4ZKIe0
+S1
+R1
+R5
+R13
+R14
+!i122 0
+L0 107 120
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+Tqrun_opt
+!i145 1
+!i144 0
+R4
+V2klzSYUPBloBoNK]2WhzD1
+04 15 4 work fpga_spi_top_tb fast 0
+R0
+!s12f OEM25U4 
+!s12b OEM100
+!s124 OEM100
+!s135 nogc
+o-suppress vopt-7033 -L work +acc +noacc+pmi_work.* +noacc+ovi_ice40up.* -L pmi_work -L ovi_ice40up -work qrun.out/work
+tCvgOpt 0 defaultOptions 1107585188
+nqrun_opt
+OL;O;2025.2;82
+vvga_countdown
+R2
+R3
+R4
+!i10b 1
+!s100 :h@8fRji?PSc_L`5B;^NP0
+Ii3[P@Nc0]E?WWV3PO<HfM0
+S1
+R1
+Z15 w1796879304
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv
+!i122 0
+L0 9 30
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_digit_display
+R2
+R3
+R4
+!i10b 1
+!s100 O>nz=1c3QY@T9]7oIV]_i1
+I;h7R::_VnOPYK:GhmE[<e0
+S1
+R1
+R15
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv
+!i122 0
+L0 7 48
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_game_end
+R2
+R3
+R4
+!i10b 1
+!s100 PYE9`=bigm:h5OEV1Z^P52
+IP_4L3Q>?f>zILTIR^^gWz0
+S1
+R1
+R15
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv
+!i122 0
+L0 18 120
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_maze
+R2
+R3
+R4
+!i10b 1
+!s100 DWIW=Tdclf;3=6:I4@E=f0
+IV:QeC0mX>da:o5JdS6@<Y0
+S1
+R1
+R15
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv
+!i122 0
+L0 10 46
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_player
+R2
+R3
+R4
+!i10b 1
+!s100 bhQMY_5zL]K_aQooDE6A20
+IFN8A;CZT@ElPJ4WQ;5ak:0
+S1
+R1
+R5
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv
+!i122 0
+L0 6 30
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_renderer
+R2
+R3
+R4
+!i10b 1
+!s100 7>d6<>V5IM7GH`bQEKNg^0
+I?UlzL:Xde?j^@i5:X?4OY2
+S1
+R1
+w1796888296
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv
+!i122 0
+L0 9 105
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_state_test
+R2
+R3
+R4
+!i10b 1
+!s100 YZ2]<oeW98LMMWkAm8YNX0
+Il9g90WV`279^B4B[elBl=2
+S1
+R1
+R5
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv
+!i122 0
+L0 36 314
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_state_test_top
+R2
+R3
+R4
+!i10b 1
+!s100 4LGa_<WF9[1:TSonhWkZH0
+I<<zefBOGA1?@jzIj[XWOZ1
+S1
+R1
+R5
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv
+!i122 0
+L0 19 94
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_top
+R2
+R3
+R4
+!i10b 1
+!s100 6E91=@<;MCYzLY4WCH8603
+Ic5fI[53;aFM?PnFe7ef7k0
+S1
+R1
+R15
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv
+!i122 0
+L0 15 90
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12
+vvga_window_timing
+R2
+R3
+R4
+!i10b 1
+!s100 9kBWdc5B5^_gWIoL?_iB40
+I==G9X6A6MT4LRe8S5NV=[3
+S1
+R1
+w1796888397
+8C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv
+FC:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv
+!i122 0
+L0 27 42
+R6
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R12

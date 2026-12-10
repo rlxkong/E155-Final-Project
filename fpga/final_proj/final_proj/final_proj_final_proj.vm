@@ -1,5 +1,5 @@
 // Verilog netlist produced by program LSE :  version Radiant Software (64-bit) 2026.1.0.37.0
-// Netlist written on Wed Dec  9 23:40:31 2026
+// Netlist written on Thu Dec 10 11:18:20 2026
 // Source file index table: 
 // Object locations will have the form @<file_index>(<first_ line>[<left_column>],<last_line>[<right_column>])
 // file 0 "c:/users/rkong/documents/github/e155-final-project/fpga/final_proj/pll_25/rtl/pll_25.v"
@@ -192,26 +192,26 @@ module vga_top (input clk_12mhz, input reset_n, input spi_sck, input spi_sdi,
     (* lut_function="(A (B+((D)+!C))+!A (B))" *) LUT4 i2_4_lut_adj_108 (.A(frame_time[1]), 
             .B(n4_adj_657), .C(n6651), .D(frame_time[3]), .Z(n13));
     defparam i2_4_lut_adj_108.INIT = "0xeece";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=77, LSE_RLINE=91 *) vga_renderer driver ({x}, 
-            {game_mode}, n19, {player_posy}, n2074, n835, {y}, clk_pixel, 
-            {countdown}, {frame_mode}, n1901, {player_posx}, n1250, 
-            n6388, frame_time[5], b_c, mx[4], g_c, goal_on, tile_y_0__N_198, 
-            n6415, frame_time[1], frame_time[2], mx_adj_651[8], msg_text_on, 
-            x_next[9], n12_adj_656, x_next[3], n5767, n1987, n3989, 
-            n5945, ry[7], frame_time[3], n1992, n2075, n1849, x_next[6], 
-            n3214, frame_time[11], tile_y[3], n2743, n12_adj_663, 
-            n1964, r_c, n9, n1966, tile_x[4], tile_x[3], n12_adj_661, 
-            frame_time[4], {frow}, n6904, frame_time[10], {vga_rdata}, 
-            frame_time[9], frame_time[8], n3941, tile_y[1], frame_time[7], 
-            frame_time[6], n6013, n57[5], n1951, n6410, n3567, n3714, 
-            n1902, n28, n4, n6434, n34, n6418, x_next[4], n1524, 
-            n10, n7631, n12, n6355, {vga_raddr}, ry[6], n5968, 
-            n12_adj_662, n6651, n6645, n6401, n1459, seg_adj_654[6], 
-            ry[8], n15, n4_adj_660, ry[9], n5, n6, n11, ch[1], 
-            tile_x[5], n3, {fcol}, n3881, n3588, mx_adj_651[7], 
-            rx[9], n3574, n6387, n1963, in_maze, n57[8], x_next[7], 
-            tile_y[4], n57[6], mx_adj_651[9], tile_y[2], n57[7], x_next[8], 
-            x_next[5], n57[4], tile_y[0]);
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=77, LSE_RLINE=91 *) vga_renderer driver (n12, 
+            {player_posy}, n5968, n1849, n28, n57[7], {countdown}, 
+            {x}, clk_pixel, {player_posx}, frame_time[6], {game_mode}, 
+            n57[5], {frame_mode}, n1524, mx[4], x_next[3], b_c, 
+            n15, {vga_rdata}, n2074, {y}, ry[7], g_c, n4, n6, 
+            goal_on, n3567, ry[6], n1992, tile_y[1], msg_text_on, 
+            tile_x[4], n6645, n6355, n6410, {vga_raddr}, n1964, 
+            tile_y[4], n3989, n11, n3214, tile_y[0], n3714, n6415, 
+            frame_time[9], n5767, {frow}, n5945, n12_adj_661, n3588, 
+            n5, n2743, x_next[9], r_c, n12_adj_656, n6651, n12_adj_663, 
+            n1902, n1966, n57[8], n1963, frame_time[11], frame_time[1], 
+            frame_time[10], frame_time[8], n1987, x_next[5], frame_time[7], 
+            n6434, {fcol}, frame_time[5], frame_time[4], frame_time[3], 
+            mx_adj_651[7], frame_time[2], n7631, rx[9], n1901, n6418, 
+            n3941, n34, n10, n9, n12_adj_662, n6388, n4_adj_660, 
+            n835, n6401, n1459, seg_adj_654[6], n6904, ch[1], n3, 
+            ry[8], mx_adj_651[8], n3574, n1250, n6013, x_next[7], 
+            x_next[4], n3881, ry[9], n6387, n1951, in_maze, tile_x[5], 
+            tile_y_0__N_198, mx_adj_651[9], tile_x[3], n19, x_next[8], 
+            n57[6], n2075, x_next[6], n57[4], tile_y[2], tile_y[3]);
     (* lut_function="(A ((C)+!B)+!A (B+(C)))" *) LUT4 i1747_2_lut_3_lut (.A(tog_sync[2]), 
             .B(tog_sync[1]), .C(cs_sync[1]), .Z(n2092));
     defparam i1747_2_lut_3_lut.INIT = "0xf6f6";
@@ -222,22 +222,22 @@ module vga_top (input clk_12mhz, input reset_n, input spi_sck, input spi_sdi,
             .B(reset_n_c), .C(locked), .Z(n1516));
     defparam i6470_2_lut_3_lut.INIT = "0x7f7f";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=23, LSE_RCOL=6, LSE_LLINE=66, LSE_RLINE=74 *) vga_window_timing timing ({x}, 
-            {y}, ry[9], {fcol}, tile_y[1], x_next[9], n3574, n3989, 
-            n57[6], vsync_c, clk_pixel, rx[9], n3588, n6904, n57[4], 
-            tile_x[5], n3, n6013, tile_y_0__N_198, locked, n1524, 
-            x_next[4], n6357, n19, x_next[6], n5767, mx_adj_651[7], 
-            n57[7], n57[8], n57[5], n5968, ry[6], ry[8], seg_adj_654[6], 
-            n4_adj_655, ry[7], n5945, n3714, n3567, mx_adj_651[8], 
-            msg_text_on, n1459, tile_y[3], n1516, n28, n12_adj_661, 
-            n7631, tile_y[4], tile_y[2], x_next[3], x_next[7], n34, 
-            n6418, n6415, n6410, reset_n_c, n1987, n4, n12_adj_663, 
-            n2743, n6645, n9, n1966, n6401, frame_time[2], n4_adj_660, 
-            n1992, frame_time[3], frame_time[1], n6387, n1963, n835, 
-            n2074, n13, n1901, timing_reset, n6434, n2075, n1849, 
-            n6388, tile_x[3], x_next[5], x_next[8], mx[4], goal_on, 
-            tile_x[4], n6598, n6, tile_y[0], in_maze, n3214, n12_adj_662, 
-            n3941, mx_adj_651[9], hsync_c, n3881, n1951, n1964, 
-            n5);
+            vsync_c, n3214, n6013, x_next[7], {fcol}, x_next[5], 
+            tile_y[0], {y}, n3588, clk_pixel, rx[9], n6904, n3, 
+            n12_adj_661, n6410, n3574, n6598, mx_adj_651[9], n6401, 
+            n1459, goal_on, n6, n19, locked, n57[7], tile_y[4], 
+            timing_reset, ry[9], n1524, n4_adj_655, mx_adj_651[8], 
+            ry[6], n3567, n1992, n6645, ry[8], n1966, n57[8], 
+            n57[5], n57[6], n57[4], ry[7], n6357, msg_text_on, frame_time[1], 
+            n1951, n1516, n3881, x_next[4], n5, tile_y_0__N_198, 
+            tile_y[3], tile_y[2], tile_y[1], in_maze, n2074, x_next[3], 
+            n6418, n1901, n3714, n6415, reset_n_c, n1849, n12_adj_662, 
+            seg_adj_654[6], n4, n12_adj_663, n6387, n3941, n9, mx_adj_651[7], 
+            frame_time[2], n6388, n4_adj_660, frame_time[3], n1963, 
+            n835, n13, n5968, n3989, n5767, n34, n28, n6434, 
+            tile_x[3], x_next[6], x_next[8], n2743, x_next[9], mx[4], 
+            n5945, n2075, n7631, tile_x[4], tile_x[5], hsync_c, 
+            n1964, n1987);
     IB clk_12mhz_pad (.I(clk_12mhz), .O(clk_12mhz_c));
     IB reset_n_pad (.I(reset_n), .O(reset_n_c));
     IB spi_sck_pad (.I(spi_sck), .O(spi_sck_c));
@@ -256,10 +256,10 @@ module vga_top (input clk_12mhz, input reset_n, input spi_sck, input spi_sdi,
     (* lut_function="(A (B+(C (D))))" *) LUT4 i6049_3_lut_4_lut (.A(x[5]), 
             .B(x[4]), .C(x[3]), .D(x[2]), .Z(n6657));
     defparam i6049_3_lut_4_lut.INIT = "0xa888";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) fpga_spi_top spi (n2092, 
-            {player_posy}, {game_mode}, clk_pixel, cs_sync[1], {player_posx}, 
-            {vga_rdata}, {countdown}, {vga_raddr}, spi_sdi_c, tog_sync[2], 
-            spi_cs_c, spi_sck_c, tog_sync[1]);
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) fpga_spi_top spi ({countdown}, 
+            spi_sck_c, n2092, {player_posx}, {game_mode}, clk_pixel, 
+            {vga_raddr}, cs_sync[1], {player_posy}, tog_sync[1], {vga_rdata}, 
+            spi_cs_c, spi_sdi_c, tog_sync[2]);
     VLO i1 (.Z(GND_net));
     
 endmodule
@@ -268,54 +268,54 @@ endmodule
 // Verilog Description of module vga_renderer
 //
 
-module vga_renderer (input [9:0]x, input [1:0]game_mode, input n19, input [9:0]player_posy, 
-            input n2074, input n835, input [9:0]y, input clk_pixel, 
-            input [11:0]countdown, output [1:0]frame_mode, output n1901, 
-            input [9:0]player_posx, input n1250, input n6388, output \frame_time[5] , 
-            output b_c, output \mx[4] , output g_c, input goal_on, input tile_y_0__N_198, 
-            output n6415, output \frame_time[1] , output \frame_time[2] , 
-            output \mx[8] , input msg_text_on, input \x_next[9] , input n12, 
-            input \x_next[3] , input n5767, input n1987, input n3989, 
-            output n5945, output \ry[7] , output \frame_time[3] , input n1992, 
-            input n2075, input n1849, input \x_next[6] , input n3214, 
-            output \frame_time[11] , input \tile_y[3] , input n2743, input n12_adj_11, 
-            output n1964, output r_c, input n9, output n1966, input \tile_x[4] , 
-            input \tile_x[3] , input n12_adj_12, output \frame_time[4] , 
-            output [2:0]frow, output n6904, output \frame_time[10] , input [7:0]vga_rdata, 
-            output \frame_time[9] , output \frame_time[8] , input n3941, 
-            input \tile_y[1] , output \frame_time[7] , output \frame_time[6] , 
-            output n6013, input n51, output n1951, input n6410, output n3567, 
-            input n3714, output n1902, output n28, output n4, input n6434, 
-            output n34, input n6418, input \x_next[4] , input n1524, 
-            output n10, input n7631, input n12_adj_13, input n6355, 
-            output [7:0]vga_raddr, output \ry[6] , input n5968, input n12_adj_14, 
-            output n6651, input n6645, input n6401, output n1459, output \seg[6] , 
-            output \ry[8] , output n15, output n4_adj_15, output \ry[9] , 
-            input n5, input n6, output n11, output \ch[1] , input \tile_x[5] , 
-            output n3, output [2:0]fcol, output n3881, input n3588, 
-            output \mx[7] , output \rx[9] , input n3574, input n6387, 
-            input n1963, input in_maze, input n48, input \x_next[7] , 
-            input \tile_y[4] , input n50, output \mx[9] , input \tile_y[2] , 
-            input n49, input \x_next[8] , input \x_next[5] , input n52, 
-            output \tile_y[0] );
+module vga_renderer (input n12, input [9:0]player_posy, input n5968, input n1849, 
+            output n28, input n49, input [11:0]countdown, input [9:0]x, 
+            input clk_pixel, input [9:0]player_posx, output \frame_time[6] , 
+            input [1:0]game_mode, input n51, output [1:0]frame_mode, input n1524, 
+            output \mx[4] , input \x_next[3] , output b_c, output n15, 
+            input [7:0]vga_rdata, input n2074, input [9:0]y, output \ry[7] , 
+            output g_c, output n4, input n6, input goal_on, output n3567, 
+            output \ry[6] , input n1992, input \tile_y[1] , input msg_text_on, 
+            input \tile_x[4] , input n6645, input n6355, input n6410, 
+            output [7:0]vga_raddr, output n1964, input \tile_y[4] , input n3989, 
+            output n11, input n3214, output \tile_y[0] , input n3714, 
+            output n6415, output \frame_time[9] , input n5767, output [2:0]frow, 
+            output n5945, input n12_adj_11, input n3588, input n5, input n2743, 
+            input \x_next[9] , output r_c, input n12_adj_12, output n6651, 
+            input n12_adj_13, output n1902, output n1966, input n48, 
+            input n1963, output \frame_time[11] , output \frame_time[1] , 
+            output \frame_time[10] , output \frame_time[8] , input n1987, 
+            input \x_next[5] , output \frame_time[7] , input n6434, output [2:0]fcol, 
+            output \frame_time[5] , output \frame_time[4] , output \frame_time[3] , 
+            output \mx[7] , output \frame_time[2] , input n7631, output \rx[9] , 
+            output n1901, input n6418, input n3941, output n34, output n10, 
+            input n9, input n12_adj_14, input n6388, output n4_adj_15, 
+            input n835, input n6401, output n1459, output \seg[6] , 
+            output n6904, output \ch[1] , output n3, output \ry[8] , 
+            output \mx[8] , input n3574, input n1250, output n6013, 
+            input \x_next[7] , input \x_next[4] , output n3881, output \ry[9] , 
+            input n6387, output n1951, input in_maze, input \tile_x[5] , 
+            input tile_y_0__N_198, output \mx[9] , input \tile_x[3] , 
+            input n19, input \x_next[8] , input n50, input n2075, input \x_next[6] , 
+            input n52, input \tile_y[2] , input \tile_y[3] );
     
+    wire msg_box_on;
+    wire [11:0]frame_time;
+    wire [9:0]mx;
     wire [9:0]frame_py;
     (* is_clock=1 *) wire clk_pixel;
-    wire [11:0]frame_time;
-    wire [9:0]frame_px;
     wire msg_border_on;
-    wire msg_box_on;
+    wire [9:0]frame_px;
     wire timer_on;
-    wire [9:0]mx;
     
-    wire VCC_net, GND_net, n2056, n6397, n5504, n6395, n5506;
+    wire VCC_net, GND_net, n2056, n4_c, n5_c;
     wire [2:0]color_2__N_129;
     
-    wire n20, n2565, n4_c, n5992, n6908;
+    wire n6916, n7871, n2565, n5992, n6908;
     wire [31:0]text_x0_5__N_470;
     
-    wire n7877, n7868, n14, n5502, n7871, n7874, n1688, n5_c, 
-        n6916, n6913, n18, n10_adj_650;
+    wire n6397, n7868, n14, n7877, n6395, n5502, n5504, n5506, 
+        n7874, n1688, n6913, n18, n20, n10_adj_650;
     
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=77, LSE_RLINE=91 *) FD1P3XZ frame_time_i0_i0 (.D(countdown[0]), 
             .SP(n2056), .CK(clk_pixel), .SR(GND_net), .Q(frame_time[0]));
@@ -533,33 +533,33 @@ module vga_renderer (input [9:0]x, input [1:0]game_mode, input n19, input [9:0]p
     defparam frame_py_i0_i1.REGSET = "RESET";
     defparam frame_py_i0_i1.SRMODE = "CE_OVER_LSR";
     VLO i2 (.Z(GND_net));
-    (* LSE_LINE_FILE_ID=42, LSE_LCOL=16, LSE_RCOL=3, LSE_LLINE=70, LSE_RLINE=77 *) vga_countdown timer (n3714, 
-            x[5], {\frame_time[11] , \frame_time[10] , \frame_time[9] , 
-            \frame_time[8] , \frame_time[7] , \frame_time[6] , \frame_time[5] , 
-            \frame_time[4] , \frame_time[3] , \frame_time[2] , \frame_time[1] , 
-            frame_time[0]}, n1902, n12, n28, n4, n6434, n6418, 
-            n34, y[2], y[1], y[0], n1524, n10, n3989, x[1], 
-            x[0], n7631, n12_adj_13, timer_on, n6410, n6355, n5968, 
-            x[6], n6388, n12_adj_14, n5767, n6651, n10_adj_650, 
-            n9, n12_adj_11, n6645, n3941, n6401, n1459, x[9], 
-            x[2], x[8], \seg[6] , n15, n1901, n4_adj_15, x[7], 
-            y[5], n3214, y[4], y[3], n835, n1987);
+    (* LSE_LINE_FILE_ID=42, LSE_LCOL=16, LSE_RCOL=3, LSE_LLINE=70, LSE_RLINE=77 *) vga_countdown timer ({\frame_time[11] , 
+            \frame_time[10] , \frame_time[9] , \frame_time[8] , \frame_time[7] , 
+            \frame_time[6] , \frame_time[5] , \frame_time[4] , \frame_time[3] , 
+            \frame_time[2] , \frame_time[1] , frame_time[0]}, n1901, 
+            n6418, n12_adj_13, n1902, n1524, n3941, n15, n6651, 
+            n12_adj_12, x[9], n4, n28, n6355, x[5], n6410, n34, 
+            y[2], x[1], y[1], y[0], n10, n12, x[0], n5968, n7631, 
+            n9, x[6], y[5], n12_adj_14, n6434, timer_on, n4_adj_15, 
+            n6388, n10_adj_650, n835, n6645, n5767, n3989, n6401, 
+            n1459, x[2], n3214, n3714, \seg[6] , x[7], x[8], y[3], 
+            y[4], n1987);
     (* LSE_LINE_FILE_ID=42, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=79, LSE_RLINE=86 *) vga_game_end message (msg_box_on, 
-            n5, y[9], msg_border_on, n6, n11, \ch[1] , n3, y[6], 
-            x[9], {fcol}, x[7], n3881, {frow}, n6013, n6904, n3588, 
-            y[2], n1250, n12_adj_12, y[3], {frame_mode}, n1951, 
-            n1964, x[8], n5767, x[6], \rx[9] , n3574, x[5], n3567, 
-            x[4], text_x0_5__N_470[27], x[3], x[2], y[8], \ry[8] , 
-            y[4], \ry[9] , y[7], n10_adj_650, n6387, n1963, n1992, 
-            n1966, \ry[6] , \ry[7] , y[5], n1459, n2743);
-    (* LSE_LINE_FILE_ID=42, LSE_LCOL=11, LSE_RCOL=3, LSE_LLINE=53, LSE_RLINE=60 *) vga_maze maze (y[5], 
-            clk_pixel, in_maze, {vga_rdata}, \mx[8] , n2565, \mx[7] , 
-            n48, \x_next[7] , \tile_y[1] , \x_next[9] , \tile_y[4] , 
-            n50, \mx[9] , n19, \tile_y[2] , n51, n49, \x_next[8] , 
-            \tile_x[3] , {vga_raddr}, \x_next[5] , \x_next[6] , y[7], 
-            y[6], y[8], tile_y_0__N_198, \x_next[3] , y[4], \tile_x[5] , 
-            n52, \tile_y[0] , \x_next[4] , n2075, \tile_y[3] , n14, 
-            n1688, mx[7], n5945, \tile_x[4] );
+            n5, y[9], y[6], n6, {frame_mode}, msg_border_on, \ch[1] , 
+            x[6], n3, \ry[8] , y[7], \ry[7] , {fcol}, x[5], x[9], 
+            {frow}, y[2], n6904, y[3], n1459, n3574, y[5], n1250, 
+            n12_adj_11, n6013, n3567, \ry[6] , x[3], n1963, n3881, 
+            x[8], \rx[9] , x[7], n11, x[4], text_x0_5__N_470[27], 
+            x[2], y[8], n3588, \ry[9] , n10_adj_650, n6387, n1992, 
+            n1966, y[4], n5767, n1951, n2743, n1964);
+    (* LSE_LINE_FILE_ID=42, LSE_LCOL=11, LSE_RCOL=3, LSE_LLINE=53, LSE_RLINE=60 *) vga_maze maze ({vga_rdata}, 
+            in_maze, n48, y[4], {vga_raddr}, y[5], clk_pixel, \tile_x[5] , 
+            tile_y_0__N_198, n51, y[8], \mx[9] , \tile_x[3] , n14, 
+            n19, y[6], \x_next[9] , n49, \x_next[5] , \x_next[7] , 
+            \x_next[8] , \mx[7] , \mx[8] , n50, mx[7], n2075, \x_next[6] , 
+            y[7], n52, \tile_y[0] , \x_next[3] , \x_next[4] , \tile_y[1] , 
+            \tile_y[2] , \tile_y[3] , \tile_y[4] , n1688, n5945, n2565, 
+            \tile_x[4] );
     (* LSE_LINE_FILE_ID=42, LSE_LCOL=13, LSE_RCOL=3, LSE_LLINE=62, LSE_RLINE=68 *) vga_player dot ({x}, 
             {frame_py}, {y}, {frame_px}, n5992);
     VHI i1 (.Z(VCC_net));
@@ -574,32 +574,33 @@ endmodule
 // Verilog Description of module vga_countdown
 //
 
-module vga_countdown (input n3714, input \x[5] , input [11:0]frame_time, 
-            output n1902, input n12, output n28, output n4, input n6434, 
-            input n6418, output n34, input \y[2] , input \y[1] , input \y[0] , 
-            input n1524, output n10, input n3989, input \x[1] , input \x[0] , 
-            input n7631, input n12_adj_6, output timer_on, input n6410, 
-            input n6355, input n5968, input \x[6] , input n6388, input n12_adj_7, 
-            input n5767, output n6651, output n10_adj_8, input n9, input n12_adj_9, 
-            input n6645, input n3941, input n6401, output n1459, input \x[9] , 
-            input \x[2] , input \x[8] , output \seg[6] , output n15, 
-            output n1901, output n4_adj_10, input \x[7] , input \y[5] , 
-            input n3214, input \y[4] , input \y[3] , input n835, input n1987);
+module vga_countdown (input [11:0]frame_time, output n1901, input n6418, 
+            input n12, output n1902, input n1524, input n3941, output n15, 
+            output n6651, input n12_adj_6, input \x[9] , output n4, 
+            output n28, input n6355, input \x[5] , input n6410, output n34, 
+            input \y[2] , input \x[1] , input \y[1] , input \y[0] , 
+            output n10, input n12_adj_7, input \x[0] , input n5968, 
+            input n7631, input n9, input \x[6] , input \y[5] , input n12_adj_8, 
+            input n6434, output timer_on, output n4_adj_9, input n6388, 
+            output n10_adj_10, input n835, input n6645, input n5767, 
+            input n3989, input n6401, output n1459, input \x[2] , input n3214, 
+            input n3714, output \seg[6] , input \x[7] , input \x[8] , 
+            input \y[3] , input \y[4] , input n1987);
     
     wire [6:0]seg;
     wire [6:0]seg_adj_628;
     wire [6:0]seg_adj_629;
     wire colon_on;
     
-    wire n1895, n6431, n1913, n1909, n2014, n36, n10_c, n12_adj_630, 
-        n2023, n3875, n4_adj_633, n6376, n6353, n19, n27, n12_adj_636, 
-        n11, n13;
+    wire n1909, n1913, n12_adj_635, n36, n1895, n12_adj_630, n3875, 
+        n4_adj_633, n19, n6353, n2014, n2023, n6376, n10_adj_632, 
+        n27, n11, n13, n6431;
     
     (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i16_4_lut (.A(n1913), 
-            .B(n1909), .C(seg_adj_628[0]), .D(seg_adj_628[3]), .Z(n36));
+            .B(n1909), .C(seg[0]), .D(seg[3]), .Z(n36));
     defparam i16_4_lut.INIT = "0xeca0";
     (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i10_4_lut (.A(n1902), 
-            .B(n1895), .C(n12), .D(seg_adj_628[5]), .Z(n28));
+            .B(n1895), .C(n12_adj_6), .D(seg[5]), .Z(n28));
     defparam i10_4_lut.INIT = "0xeca0";
     (* lut_function="(!(A (B (C)+!B !((D)+!C))+!A (B+!(D))))" *) LUT4 i15_4_lut (.A(n1895), 
             .B(n12_adj_630), .C(n3875), .D(n4_adj_633), .Z(n34));
@@ -611,47 +612,48 @@ module vga_countdown (input n3714, input \x[5] , input [11:0]frame_time,
             .B(\x[5] ), .C(\x[0] ), .D(n7631), .Z(n6353));
     defparam i2_4_lut.INIT = "0xc800";
     (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i7_4_lut (.A(n1902), 
-            .B(n1895), .C(n12_adj_6), .D(seg[5]), .Z(n19));
+            .B(n1895), .C(n12_adj_7), .D(seg_adj_629[5]), .Z(n19));
     defparam i7_4_lut.INIT = "0xeca0";
     (* lut_function="(!(A (B+(C+!(D)))+!A (B+!(C+(D)))))" *) LUT4 i2_4_lut_adj_91 (.A(n6410), 
             .B(n6355), .C(\x[6] ), .D(n6353), .Z(colon_on));
     defparam i2_4_lut_adj_91.INIT = "0x1310";
-    (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i1_4_lut (.A(seg_adj_628[6]), 
-            .B(seg[6]), .C(n12_adj_7), .D(n12_adj_636), .Z(n4));
+    (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i1_4_lut (.A(seg[6]), 
+            .B(seg_adj_629[6]), .C(n12_adj_8), .D(n12_adj_635), .Z(n4));
     defparam i1_4_lut.INIT = "0xeca0";
     (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i16_4_lut_adj_92 (.A(n1909), 
-            .B(n1913), .C(seg_adj_629[3]), .D(seg_adj_629[0]), .Z(n2014));
+            .B(n1913), .C(seg_adj_628[3]), .D(seg_adj_628[0]), .Z(n2014));
     defparam i16_4_lut_adj_92.INIT = "0xeca0";
     (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i13_4_lut (.A(n1913), 
-            .B(n1909), .C(seg[0]), .D(seg[3]), .Z(n2023));
+            .B(n1909), .C(seg_adj_629[0]), .D(seg_adj_629[3]), .Z(n2023));
     defparam i13_4_lut.INIT = "0xeca0";
-    (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i2_4_lut_adj_93 (.A(n12_adj_7), 
-            .B(n10_adj_8), .C(n36), .D(n6376), .Z(n10_c));
+    (* lut_function="(A (B (C+(D))+!B (C))+!A (B (D)))" *) LUT4 i2_4_lut_adj_93 (.A(n12_adj_8), 
+            .B(n10_adj_10), .C(n36), .D(n6376), .Z(n10_adj_632));
     defparam i2_4_lut_adj_93.INIT = "0xeca0";
     (* lut_function="(A (B ((D)+!C)+!B !(C))+!A (B (D)))" *) LUT4 i3_4_lut_adj_94 (.A(n9), 
-            .B(n12_adj_9), .C(n6645), .D(n2014), .Z(n11));
+            .B(n12), .C(n6645), .D(n2014), .Z(n11));
     defparam i3_4_lut_adj_94.INIT = "0xce0a";
-    (* lut_function="(A+(B+(C (D))))" *) LUT4 i5_4_lut (.A(n5968), .B(n10_c), 
-            .C(n12_adj_636), .D(n2023), .Z(n13));
+    (* lut_function="(A+(B+(C (D))))" *) LUT4 i5_4_lut (.A(n5968), .B(n10_adj_632), 
+            .C(n12_adj_635), .D(n2023), .Z(n13));
     defparam i5_4_lut.INIT = "0xfeee";
     (* lut_function="(A+(B+(C+(D))))" *) LUT4 i7_4_lut_adj_95 (.A(n13), .B(n11), 
             .C(n6431), .D(n6434), .Z(timer_on));
     defparam i7_4_lut_adj_95.INIT = "0xfffe";
-    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=136, LSE_LLINE=27, LSE_RLINE=27 *) \vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_sec_tens (frame_time[4], 
-            n3941, frame_time[6], \x[5] , frame_time[7], seg[5], frame_time[5], 
-            colon_on, n6388, n27, seg[3], n3714, n6431, n5767, 
-            seg[0], n19, \x[6] , n3989, n6401, n12_adj_636, n1459, 
-            \x[9] , n10_adj_8, \x[2] , seg[6], n1895, n6376);
-    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=136, LSE_LLINE=28, LSE_RLINE=28 *) \vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_sec_ones (\x[8] , 
-            seg_adj_629[0], frame_time[3], frame_time[0], \seg[6] , 
-            frame_time[2], frame_time[1], seg_adj_629[3], n1895, n15, 
-            n6651, n1901, n1459, n27, n3941, n4_adj_10, \x[7] );
-    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=131, LSE_LLINE=26, LSE_RLINE=26 *) \vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_min (frame_time[8], 
-            seg_adj_628[5], frame_time[11], n3214, \y[5] , frame_time[9], 
-            n4_adj_633, n12_adj_630, frame_time[10], \y[2] , n3875, 
-            \y[4] , seg_adj_628[3], seg_adj_628[6], \y[3] , n1902, 
-            n27, n3941, \y[1] , n835, n1913, n1524, n6418, n1895, 
-            n1987, n1909, seg_adj_628[0]);
+    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=136, LSE_LLINE=27, LSE_RLINE=27 *) \vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_sec_tens (n12_adj_635, 
+            n5767, frame_time[4], n6431, frame_time[6], n3941, frame_time[7], 
+            frame_time[5], seg_adj_629[5], n19, n1895, seg_adj_629[3], 
+            n6388, n27, \x[6] , n3989, n6401, n1459, \x[9] , n10_adj_10, 
+            seg_adj_629[6], \x[2] , n3714, colon_on, \x[5] , n6376, 
+            seg_adj_629[0]);
+    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=136, LSE_LLINE=28, LSE_RLINE=28 *) \vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_sec_ones (seg_adj_628[0], 
+            frame_time[1], frame_time[0], frame_time[3], \seg[6] , n4_adj_9, 
+            frame_time[2], seg_adj_628[3], n1895, n15, n6651, n1901, 
+            n27, n3941, \x[7] , \x[8] , n1459);
+    (* LSE_LINE_FILE_ID=39, LSE_LCOL=69, LSE_RCOL=131, LSE_LLINE=26, LSE_RLINE=26 *) \vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  u_min (n1909, 
+            frame_time[11], frame_time[8], n1913, seg[6], frame_time[10], 
+            n27, frame_time[9], n12_adj_630, n3875, seg[3], n6418, 
+            seg[5], \y[2] , \y[3] , \y[4] , \y[5] , n3941, n835, 
+            n4_adj_633, \y[1] , n1524, n1902, n3214, n1895, n1987, 
+            seg[0]);
     
 endmodule
 
@@ -659,16 +661,17 @@ endmodule
 // Verilog Description of module \vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100) 
 //
 
-module \vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (input \frame_time[4] , 
-            input n3941, input \frame_time[6] , input \x[5] , input \frame_time[7] , 
-            output \seg[5] , input \frame_time[5] , input colon_on, input n6388, 
-            input n27, output \seg[3] , input n3714, output n6431, input n5767, 
-            output \seg[0] , input n19, input \x[6] , input n3989, input n6401, 
-            output n12, input n1459, input \x[9] , output n10, input \x[2] , 
-            output \seg[6] , input n1895, output n6376);
+module \vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (output n12, 
+            input n5767, input \frame_time[4] , output n6431, input \frame_time[6] , 
+            input n3941, input \frame_time[7] , input \frame_time[5] , 
+            output \seg[5] , input n19, input n1895, output \seg[3] , 
+            input n6388, input n27, input \x[6] , input n3989, input n6401, 
+            input n1459, input \x[9] , output n10, output \seg[6] , 
+            input \x[2] , input n3714, input colon_on, input \x[5] , 
+            output n6376, output \seg[0] );
     
     
-    wire n10_c, n3971, n3923, n4, n6212;
+    wire n6212, n3923, n4, n3971, n10_c;
     
     (* lut_function="(!(A (B (C+!(D))+!B (C (D)))+!A (B (C+(D))+!B (C (D)))))" *) LUT4 seg_5__I_0_4_lut (.A(\frame_time[4] ), 
             .B(\frame_time[6] ), .C(\frame_time[7] ), .D(\frame_time[5] ), 
@@ -721,12 +724,11 @@ endmodule
 // Verilog Description of module \vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100) 
 //
 
-module \vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (input \x[8] , 
-            output \seg[0] , input \frame_time[3] , input \frame_time[0] , 
-            output \seg[6] , input \frame_time[2] , input \frame_time[1] , 
-            output \seg[3] , input n1895, output n15, output n6651, 
-            output n1901, output n1459, input n27, input n3941, output n4, 
-            input \x[7] );
+module \vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (output \seg[0] , 
+            input \frame_time[1] , input \frame_time[0] , input \frame_time[3] , 
+            output \seg[6] , output n4, input \frame_time[2] , output \seg[3] , 
+            input n1895, output n15, output n6651, output n1901, input n27, 
+            input n3941, input \x[7] , input \x[8] , output n1459);
     
     
     wire n3959;
@@ -770,16 +772,17 @@ endmodule
 // Verilog Description of module \vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100) 
 //
 
-module \vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (input \frame_time[8] , 
-            output \seg[5] , input \frame_time[11] , input n3214, input \y[5] , 
-            input \frame_time[9] , output n4, output n12, input \frame_time[10] , 
-            input \y[2] , output n3875, input \y[4] , output \seg[3] , 
-            output \seg[6] , input \y[3] , output n1902, output n27, 
-            input n3941, input \y[1] , input n835, output n1913, input n1524, 
-            input n6418, output n1895, input n1987, output n1909, output \seg[0] );
+module \vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)  (output n1909, 
+            input \frame_time[11] , input \frame_time[8] , output n1913, 
+            output \seg[6] , input \frame_time[10] , output n27, input \frame_time[9] , 
+            output n12, output n3875, output \seg[3] , input n6418, 
+            output \seg[5] , input \y[2] , input \y[3] , input \y[4] , 
+            input \y[5] , input n3941, input n835, output n4, input \y[1] , 
+            input n1524, output n1902, input n3214, output n1895, input n1987, 
+            output \seg[0] );
     
     
-    wire n10, n3939, n8;
+    wire n3939, n10, n8;
     
     (* lut_function="(!(A (B (C+(D))+!B (C (D)+!C !(D)))+!A (B (C+(D))+!B !((D)+!C))))" *) LUT4 seg_3__I_0_4_lut (.A(\frame_time[8] ), 
             .B(\frame_time[11] ), .C(\frame_time[10] ), .D(\frame_time[9] ), 
@@ -838,31 +841,31 @@ endmodule
 // Verilog Description of module vga_game_end
 //
 
-module vga_game_end (output msg_box_on, input n5, input \y[9] , output msg_border_on, 
-            input n6, output n11, output \ch[1] , output n3, input \y[6] , 
-            input \x[9] , output [2:0]fcol, input \x[7] , output n3881, 
-            output [2:0]frow, output n6013, output n6904, input n3588, 
-            input \y[2] , input n1250, input n12, input \y[3] , input [1:0]frame_mode, 
-            output n1951, output n1964, input \x[8] , input n5767, input \x[6] , 
-            output \rx[9] , input n3574, input \x[5] , output n3567, 
-            input \x[4] , input \text_x0_5__N_470[27] , input \x[3] , 
-            input \x[2] , input \y[8] , output \ry[8] , input \y[4] , 
-            output \ry[9] , input \y[7] , input n10, input n6387, input n1963, 
-            input n1992, output n1966, output \ry[6] , output \ry[7] , 
-            input \y[5] , input n1459, input n2743);
+module vga_game_end (output msg_box_on, input n5, input \y[9] , input \y[6] , 
+            input n6, input [1:0]frame_mode, output msg_border_on, output \ch[1] , 
+            input \x[6] , output n3, output \ry[8] , input \y[7] , output \ry[7] , 
+            output [2:0]fcol, input \x[5] , input \x[9] , output [2:0]frow, 
+            input \y[2] , output n6904, input \y[3] , input n1459, input n3574, 
+            input \y[5] , input n1250, input n12, output n6013, output n3567, 
+            output \ry[6] , input \x[3] , input n1963, output n3881, 
+            input \x[8] , output \rx[9] , input \x[7] , output n11, 
+            input \x[4] , input \text_x0_5__N_470[27] , input \x[2] , 
+            input \y[8] , input n3588, output \ry[9] , input n10, input n6387, 
+            input n1992, output n1966, input \y[4] , input n5767, output n1951, 
+            input n2743, output n1964);
     
-    wire [3:0]ch;
     wire [2:0]letter;
+    wire [3:0]ch;
     wire [4:0]font_row;
     
-    wire GND_net, VCC_net, n7641, n1244, n2051, n7423, n1280, 
-        n1281, n1286, n1252, n7420, n6834, n7417, n5567, n5573, 
-        n6835, n5_adj_626, font_row_3__N_489, ch_1__N_483, n3961, 
-        n7898, n78, n8, n7640, n3943, n1238, n7901, font_row_4__N_486, 
-        n6883, n6886, ch_0__N_485, font_row_1__N_492, font_row_0__N_494, 
-        n7892, n6917, n1246, n5577, n3844, n5575, n6613, n3970, 
-        n5569, n1785, n1613, n1285, n7895, n7889, n7886, n7414, 
-        n5565, n7883, n7880;
+    wire GND_net, VCC_net, n1238, n1281, n1244, n7889, n1252, 
+        n5575, n5569, n1286, n6883, n6834, n7883, n7417, n1613, 
+        n7414, n6835, font_row_3__N_489, n7641, n2051, n3943, font_row_0__N_494, 
+        n7640, n5573, font_row_4__N_486, n3970, n8, n7423, n5_adj_626, 
+        n6886, font_row_1__N_492, ch_0__N_485, n3961, ch_1__N_483, 
+        n7901, n7420, n78, n1246, n5577, n7895, n7898, n6917, 
+        n1785, n1280, n1285, n7892, n7886, n6613, n3844, n5567, 
+        n5565, n7880;
     
     (* lut_function="(A (B+(C+(D))))" *) LUT4 i1_4_lut (.A(msg_box_on), .B(\y[9] ), 
             .C(n5), .D(n6), .Z(msg_border_on));
@@ -1071,30 +1074,30 @@ endmodule
 // Verilog Description of module vga_maze
 //
 
-module vga_maze (input \y[5] , input clk_pixel, input in_maze, input [7:0]vga_rdata, 
-            output \mx[8] , output n2565, output \mx[7] , input n48, 
-            input \x_next[7] , input \tile_y[1] , input \x_next[9] , input \tile_y[4] , 
-            input n50, output \mx[9] , input n19, input \tile_y[2] , 
-            input n51, input n49, input \x_next[8] , input \tile_x[3] , 
-            output [7:0]vga_raddr, input \x_next[5] , input \x_next[6] , 
-            input \y[7] , input \y[6] , input \y[8] , input tile_y_0__N_198, 
-            input \x_next[3] , input \y[4] , input \tile_x[5] , input n52, 
-            output \tile_y[0] , input \x_next[4] , input n2075, input \tile_y[3] , 
-            input n14, input n1688, input \mx[7]_adj_5 , output n5945, 
-            input \tile_x[4] );
+module vga_maze (input [7:0]vga_rdata, input in_maze, input n48, input \y[4] , 
+            output [7:0]vga_raddr, input \y[5] , input clk_pixel, input \tile_x[5] , 
+            input tile_y_0__N_198, input n51, input \y[8] , output \mx[9] , 
+            input \tile_x[3] , input n14, input n19, input \y[6] , input \x_next[9] , 
+            input n49, input \x_next[5] , input \x_next[7] , input \x_next[8] , 
+            output \mx[7] , output \mx[8] , input n50, input \mx[7]_adj_5 , 
+            input n2075, input \x_next[6] , input \y[7] , input n52, 
+            output \tile_y[0] , input \x_next[3] , input \x_next[4] , 
+            input \tile_y[1] , input \tile_y[2] , input \tile_y[3] , input \tile_y[4] , 
+            input n1688, output n5945, output n2565, input \tile_x[4] );
     
-    wire [10:0]tile_idx;
-    wire [9:0]mx;
     (* is_clock=1 *) wire clk_pixel;
     wire in_maze_d;
     wire [2:0]bit_idx;
+    wire [9:0]mx;
+    wire [10:0]tile_idx;
     
-    wire GND_net, VCC_net, n8, n6827, n5509, n6828, n5551, n7408, 
-        n7961, n6831, n6830, n7964, n5553, n7967, n7958, n5511, 
-        n6870, n5549, n6868, n7955;
+    wire VCC_net, GND_net, n6827, n7967, n6868, n6828, n5511, 
+        n6831, n6830, n5553;
     wire [7:0]tile_idx_10__N_199;
     
-    wire n7970, n7, n5515, n7976, n7952, n7411, n5513, n7973;
+    wire n8, n5551, n7961, n7973, n6870, n5549, n7955, n7, n7958, 
+        n5509, n7408, n7411, n7952, n7964, n5515, n7976, n5513, 
+        n7970;
     
     (* LSE_LINE_FILE_ID=42, LSE_LCOL=11, LSE_RCOL=3, LSE_LLINE=53, LSE_RLINE=60 *) FD1P3XZ bit_idx__i2 (.D(mx[6]), 
             .SP(VCC_net), .CK(clk_pixel), .SR(n2075), .Q(bit_idx[2]));
@@ -1243,7 +1246,7 @@ module vga_maze (input \y[5] , input clk_pixel, input in_maze, input [7:0]vga_rd
         .S0(tile_idx[4]), .S1(tile_idx[5]));
     defparam tile_idx_10__I_25_3.INIT0 = "0xc33c";
     defparam tile_idx_10__I_25_3.INIT1 = "0xc33c";
-    VLO i1 (.Z(GND_net));
+    VLO i2 (.Z(GND_net));
     FA2 tile_idx_10__I_25_9 (.A0(GND_net), .B0(tile_idx_10__N_199[7]), .C0(GND_net), 
         .D0(n5515), .CI0(n5515), .A1(GND_net), .B1(GND_net), .C1(GND_net), 
         .D1(n7976), .CI1(n7976), .CO0(n7976), .S0(tile_idx[10]));
@@ -1264,7 +1267,7 @@ module vga_maze (input \y[5] , input clk_pixel, input in_maze, input [7:0]vga_rd
         .S0(tile_idx[6]), .S1(tile_idx[7]));
     defparam tile_idx_10__I_25_5.INIT0 = "0xc33c";
     defparam tile_idx_10__I_25_5.INIT1 = "0xc33c";
-    VHI i2 (.Z(VCC_net));
+    VHI i1 (.Z(VCC_net));
     (* LSE_LINE_FILE_ID=42, LSE_LCOL=11, LSE_RCOL=3, LSE_LLINE=53, LSE_RLINE=60 *) FD1P3XZ in_maze_d_c (.D(in_maze), 
             .SP(VCC_net), .CK(clk_pixel), .SR(GND_net), .Q(in_maze_d));
     defparam in_maze_d_c.REGSET = "RESET";
@@ -1282,15 +1285,15 @@ module vga_player (input [9:0]x, input [9:0]frame_py, input [9:0]y, input [9:0]f
     wire [9:0]rel_x;
     wire [9:0]rel_y;
     
-    wire GND_net, VCC_net;
+    wire GND_net, VCC_net, n5597, n7862;
     wire [9:0]rel_x_9__N_266;
     
-    wire n5597, n7862, n5595, n7847, n5593, n214, n7844, n5585, 
-        n7838, n6262, n6874, n5591, n7841, n26, n5587, n7865;
+    wire n7859, n5595, n7865, n7847, n7853;
     wire [9:0]rel_y_9__N_366;
     
-    wire n7859, n5583, n7856, n5581, n7853, n23, n7850, n24, 
-        n25;
+    wire n5593, n7844, n7838, n7850, n6262, n6874, n5591, n7841, 
+        n7856, n26, n5587, n5583, n5585, n5581, n214, n24, n25, 
+        n23;
     
     FA2 x_9__I_0_2_10 (.A0(GND_net), .B0(x[8]), .C0(rel_x_9__N_266[8]), 
         .D0(n5597), .CI0(n5597), .A1(GND_net), .B1(x[9]), .C1(rel_x_9__N_266[9]), 
@@ -1443,50 +1446,51 @@ endmodule
 // Verilog Description of module vga_window_timing
 //
 
-module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] , 
-            input [2:0]fcol, output \tile_y[1] , output \x_next[9] , output n3574, 
-            output n3989, output n50, output vsync_c, input clk_pixel, 
-            input \rx[9] , output n3588, input n6904, output n52, output \tile_x[5] , 
-            input n3, input n6013, output tile_y_0__N_198, input locked, 
-            output n1524, output \x_next[4] , input n6357, output n19, 
-            output \x_next[6] , output n5767, input \mx[7] , output n49, 
-            output n48, output n51, output n5968, input \ry[6] , input \ry[8] , 
-            input \seg[6] , input n4, input \ry[7] , input n5945, output n3714, 
-            input n3567, input \mx[8] , output msg_text_on, input n1459, 
-            output \tile_y[3] , input n1516, input n28, output n12, 
-            output n7631, output \tile_y[4] , output \tile_y[2] , output \x_next[3] , 
-            output \x_next[7] , input n34, output n6418, input n6415, 
-            output n6410, input reset_n_c, output n1987, input n4_adj_1, 
-            output n12_adj_2, output n2743, output n6645, output n9, 
-            input n1966, output n6401, input \frame_time[2] , input n4_adj_3, 
-            output n1992, input \frame_time[3] , input \frame_time[1] , 
-            output n6387, output n1963, output n835, output n2074, input n13, 
-            input n1901, input timing_reset, output n6434, output n2075, 
-            output n1849, output n6388, output \tile_x[3] , output \x_next[5] , 
-            output \x_next[8] , input \mx[4] , output goal_on, output \tile_x[4] , 
-            input n6598, output n6, input \tile_y[0] , output in_maze, 
-            output n3214, output n12_adj_4, output n3941, input \mx[9] , 
-            output hsync_c, input n3881, input n1951, input n1964, output n5);
+module vga_window_timing (output [9:0]x, output vsync_c, output n3214, 
+            input n6013, output \x_next[7] , input [2:0]fcol, output \x_next[5] , 
+            input \tile_y[0] , output [9:0]y, output n3588, input clk_pixel, 
+            input \rx[9] , input n6904, input n3, output n12, output n6410, 
+            output n3574, input n6598, input \mx[9] , output n6401, 
+            input n1459, output goal_on, output n6, output n19, input locked, 
+            output n49, output \tile_y[4] , input timing_reset, input \ry[9] , 
+            output n1524, input n4, input \mx[8] , input \ry[6] , input n3567, 
+            output n1992, output n6645, input \ry[8] , input n1966, 
+            output n48, output n51, output n50, output n52, input \ry[7] , 
+            input n6357, output msg_text_on, input \frame_time[1] , input n1951, 
+            input n1516, input n3881, output \x_next[4] , output n5, 
+            output tile_y_0__N_198, output \tile_y[3] , output \tile_y[2] , 
+            output \tile_y[1] , output in_maze, output n2074, output \x_next[3] , 
+            output n6418, input n1901, output n3714, input n6415, input reset_n_c, 
+            output n1849, output n12_adj_1, input \seg[6] , input n4_adj_2, 
+            output n12_adj_3, output n6387, output n3941, output n9, 
+            input \mx[7] , input \frame_time[2] , output n6388, input n4_adj_4, 
+            input \frame_time[3] , output n1963, output n835, input n13, 
+            output n5968, output n3989, output n5767, input n34, input n28, 
+            output n6434, output \tile_x[3] , output \x_next[6] , output \x_next[8] , 
+            output n2743, output \x_next[9] , input \mx[4] , input n5945, 
+            output n2075, output n7631, output \tile_x[4] , output \tile_x[5] , 
+            output hsync_c, input n1964, output n1987);
     
     (* is_clock=1 *) wire clk_pixel;
     
-    wire VCC_net, GND_net, n5972, n2089, n6394;
+    wire VCC_net, GND_net, n5535;
     wire [9:0]n57;
     
-    wire n5538, n34_c, n3811;
-    wire [9:0]n18;
-    
-    wire n2080, n6392, n7916;
+    wire n16, n34_c;
     wire [9:0]x_next_9__N_169;
     
-    wire n7931, n6655, n10, n3_c, n35, n7910, n6621, n5535, 
-        n16, n7934, n2081, n2078, n6663, n2088, n5531, n5533, 
-        n5546, n7589, n2083, n11, n5529, n7928, n16_adj_613, n8, 
-        n5544, n5527, n7925, n2086, n7922, n2079, n4_adj_614, 
-        n1965, n2091, n6912, n6406, n38, n7, n6409, n65, n2090, 
-        n2087, n6101, n4_adj_617, n2082, n7907, n6899, n7919, 
-        n28_adj_618, n49_c, n5542, n7913, n60, n5540, n3790, n63, 
-        n3687, n12_c, n6854, n6653, n7904, n7979;
+    wire n6394, n5531, n10, n3_c, n6392, n5533, n7916, n7922, 
+        n2088, n7589, n35, n11, n7913, n7928, n28_c, n2081, 
+        n5529;
+    wire [9:0]n18;
+    
+    wire n6899, n4_c, n6655, n7904, n7934, n7931, n16_adj_614, 
+        n2083, n5527, n7925, n5538, n1965, n2091, n6406, n38, 
+        n6101, n7, n6409, n2078, n3790, n2090, n2089, n2087, 
+        n2079, n4_adj_616, n2080, n6621, n2082, n2086, n7907, 
+        n5546, n7919, n49_c, n5544, n5542, n8, n6912, n60, n5972, 
+        n5540, n7910, n65, n3811, n7979, n63, n3687, n6663, 
+        n12_c, n6854, n6653;
     
     (* lut_function="(!(A (C)+!A (B (C (D))+!B !(C+(D)))))" *) LUT4 i41_4_lut (.A(x[3]), 
             .B(x[2]), .C(x[4]), .D(x[1]), .Z(n34_c));
@@ -1535,7 +1539,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
     defparam add_7_add_5_5.INIT0 = "0xc33c";
     defparam add_7_add_5_5.INIT1 = "0xc33c";
     (* lut_function="(!((B+(C+!(D)))+!A))" *) LUT4 i7_4_lut (.A(n35), .B(\ry[8] ), 
-            .C(\ry[6] ), .D(n10), .Z(n16_adj_613));
+            .C(\ry[6] ), .D(n10), .Z(n16_adj_614));
     defparam i7_4_lut.INIT = "0x0200";
     (* lut_function="(!(A (B)+!A (B+!((D)+!C))))" *) LUT4 i2_4_lut (.A(n4), 
             .B(\ry[7] ), .C(n6357), .D(x[7]), .Z(n11));
@@ -1544,7 +1548,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .Z(n18[9]));
     defparam i3467_2_lut.INIT = "0x8888";
     (* lut_function="(!(A+(((D)+!C)+!B)))" *) LUT4 i1_4_lut_adj_34 (.A(n3567), 
-            .B(n11), .C(n16_adj_613), .D(n6655), .Z(msg_text_on));
+            .B(n11), .C(n16_adj_614), .D(n6655), .Z(msg_text_on));
     defparam i1_4_lut_adj_34.INIT = "0x0040";
     (* lut_function="(A (B))" *) LUT4 i3222_2_lut (.A(n57[0]), .B(n19), 
             .Z(n18[0]));
@@ -1568,7 +1572,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
     defparam x__i0.REGSET = "RESET";
     defparam x__i0.SRMODE = "CE_OVER_LSR";
     (* lut_function="(A (B+(C+(D)))+!A (B+(C)))" *) LUT4 i1_3_lut_4_lut (.A(x[2]), 
-            .B(x[9]), .C(x[8]), .D(n12), .Z(n4_adj_614));
+            .B(x[9]), .C(x[8]), .D(n12), .Z(n4_c));
     defparam i1_3_lut_4_lut.INIT = "0xfefc";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=23, LSE_RCOL=6, LSE_LLINE=66, LSE_RLINE=74 *) FD1P3XZ y__i4 (.D(n2091), 
             .SP(VCC_net), .CK(clk_pixel), .SR(GND_net), .Q(y[4]));
@@ -1637,7 +1641,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(reset_n_c), .C(locked), .D(x_next_9__N_169[7]), .Z(n2079));
     defparam i1_2_lut_3_lut_4_lut_adj_38.INIT = "0x8000";
     (* lut_function="(A (B (C+(D)))+!A (B (C)))" *) LUT4 i1_4_lut_adj_39 (.A(\seg[6] ), 
-            .B(n6101), .C(n4_adj_1), .D(n12_adj_2), .Z(n4_adj_617));
+            .B(n6101), .C(n4_adj_2), .D(n12_adj_3), .Z(n4_adj_616));
     defparam i1_4_lut_adj_39.INIT = "0xc8c0";
     (* lut_function="(A (B (C (D))))" *) LUT4 i1_2_lut_3_lut_4_lut_adj_40 (.A(tile_y_0__N_198), 
             .B(reset_n_c), .C(locked), .D(x_next_9__N_169[6]), .Z(n2080));
@@ -1646,7 +1650,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .C(y[6]), .D(y[8]), .Z(n6645));
     defparam i6037_4_lut.INIT = "0xfffe";
     (* lut_function="(!(A (B+((D)+!C))+!A (B+!(C))))" *) LUT4 i3_4_lut_adj_41 (.A(y[2]), 
-            .B(n6621), .C(n4_adj_617), .D(y[3]), .Z(n9));
+            .B(n6621), .C(n4_adj_616), .D(y[3]), .Z(n9));
     defparam i3_4_lut_adj_41.INIT = "0x1030";
     (* lut_function="(A (B (C (D))))" *) LUT4 i1_2_lut_3_lut_4_lut_adj_42 (.A(tile_y_0__N_198), 
             .B(reset_n_c), .C(locked), .D(x_next_9__N_169[5]), .Z(n2081));
@@ -1668,7 +1672,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(reset_n_c), .C(locked), .D(x_next_9__N_169[9]), .Z(n2086));
     defparam i1_2_lut_3_lut_4_lut_adj_45.INIT = "0x8000";
     (* lut_function="(!(A ((C+!(D))+!B)+!A ((C (D))+!B)))" *) LUT4 i6290_4_lut (.A(\frame_time[2] ), 
-            .B(n4_adj_3), .C(\frame_time[3] ), .D(\frame_time[1] ), .Z(n6899));
+            .B(n4_adj_4), .C(\frame_time[3] ), .D(\frame_time[1] ), .Z(n6899));
     defparam i6290_4_lut.INIT = "0x0c44";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=23, LSE_RCOL=6, LSE_LLINE=66, LSE_RLINE=74 *) FD1P3XZ x__i4 (.D(n2082), 
             .SP(VCC_net), .CK(clk_pixel), .SR(GND_net), .Q(x[4]));
@@ -1703,10 +1707,10 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(y[9]), .C(y[8]), .D(n1963), .Z(n835));
     defparam i1_2_lut_3_lut_4_lut_adj_46.INIT = "0xfffe";
     (* lut_function="(!(A (B (C))+!A (B (C+!(D))+!B !(C+(D)))))" *) LUT4 i4799_4_lut (.A(n6899), 
-            .B(n13), .C(x[4]), .D(n1901), .Z(n28_adj_618));
+            .B(n13), .C(x[4]), .D(n1901), .Z(n28_c));
     defparam i4799_4_lut.INIT = "0x3f3a";
     (* lut_function="(!(A+!(B (C (D)))))" *) LUT4 i3_4_lut_adj_47 (.A(x[3]), 
-            .B(x[2]), .C(n49_c), .D(n28_adj_618), .Z(n5968));
+            .B(x[2]), .C(n49_c), .D(n28_c), .Z(n5968));
     defparam i3_4_lut_adj_47.INIT = "0x4000";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=23, LSE_RCOL=6, LSE_LLINE=66, LSE_RLINE=74 *) FD1P3XZ y__i9 (.D(n18[9]), 
             .SP(n1516), .CK(clk_pixel), .SR(timing_reset), .Q(y[9]));
@@ -1880,7 +1884,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(locked), .C(\tile_y[3] ), .Z(n2088));
     defparam i1743_2_lut_3_lut.INIT = "0x8080";
     (* lut_function="(!((B (C)+!B !(C+(D)))+!A))" *) LUT4 i1_4_lut_adj_73 (.A(n49_c), 
-            .B(x[3]), .C(x[4]), .D(x[2]), .Z(n12_adj_2));
+            .B(x[3]), .C(x[4]), .D(x[2]), .Z(n12_adj_3));
     defparam i1_4_lut_adj_73.INIT = "0x2a28";
     (* lut_function="(A (B (C)))" *) LUT4 i1742_2_lut_3_lut (.A(reset_n_c), 
             .B(locked), .C(\tile_y[4] ), .Z(n2087));
@@ -1892,7 +1896,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(x[9]), .C(x[6]), .D(x[5]), .Z(n6406));
     defparam i1_4_lut_adj_74.INIT = "0x0400";
     (* lut_function="(A (B))" *) LUT4 i1_2_lut_adj_75 (.A(n34_c), .B(n6406), 
-            .Z(n12_adj_4));
+            .Z(n12_adj_1));
     defparam i1_2_lut_adj_75.INIT = "0x8888";
     FA2 add_7_add_5_11 (.A0(GND_net), .B0(y[9]), .C0(GND_net), .D0(n5535), 
         .CI0(n5535), .A1(GND_net), .B1(GND_net), .C1(GND_net), .D1(n7979), 
@@ -1919,7 +1923,7 @@ module vga_window_timing (output [9:0]x, output [9:0]y, input \ry[9] ,
             .B(n1951), .C(n3_c), .D(x[9]), .Z(n6));
     defparam i2_4_lut_adj_78.INIT = "0xcd05";
     (* lut_function="(A (B (D))+!A (B ((D)+!C)+!B !(C)))" *) LUT4 i1_4_lut_adj_79 (.A(n1966), 
-            .B(n1964), .C(n4_adj_614), .D(y[8]), .Z(n5));
+            .B(n1964), .C(n4_c), .D(y[8]), .Z(n5));
     defparam i1_4_lut_adj_79.INIT = "0xcd05";
     (* lut_function="(!((((D)+!C)+!B)+!A))" *) LUT4 i1_2_lut_3_lut_4_lut_adj_80 (.A(x[6]), 
             .B(x[5]), .C(x[9]), .D(n1459), .Z(n49_c));
@@ -2029,29 +2033,31 @@ endmodule
 // Verilog Description of module fpga_spi_top
 //
 
-module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode, 
-            input clk_pixel, output \cs_sync[1] , output [9:0]player_posx, 
-            output [7:0]vga_rdata, output [11:0]countdown, input [7:0]vga_raddr, 
-            input spi_sdi_c, output \tog_sync[2] , input spi_cs_c, input spi_sck_c, 
-            output \tog_sync[1] );
+module fpga_spi_top (output [11:0]countdown, input spi_sck_c, input n2092, 
+            output [9:0]player_posx, output [1:0]game_mode, input clk_pixel, 
+            input [7:0]vga_raddr, output \cs_sync[1] , output [9:0]player_posy, 
+            output \tog_sync[1] , output [7:0]vga_rdata, input spi_cs_c, 
+            input spi_sdi_c, output \tog_sync[2] );
     
-    wire [7:0]rx_byte;
-    wire [47:0]state_buf;
     wire [7:0]byte_idx;
-    (* is_clock=1 *) wire clk_pixel;
-    wire [7:0]cmd;
-    wire [7:0]ram_waddr;
-    wire ram_we;
     (* is_clock=1 *) wire spi_sck_c;
+    wire [47:0]state_buf;
+    wire [7:0]rx_byte;
+    wire [7:0]ram_waddr;
+    wire [7:0]cmd;
+    (* is_clock=1 *) wire clk_pixel;
+    wire ram_we;
     
-    wire GND_net, VCC_net, n5556, n3859, n5558, n226, n228, n7985;
+    wire GND_net, VCC_net, n7949, n226, n7940, n228;
     wire [7:0]n47;
+    
+    wire n3885, n5562, n2093;
     wire [7:0]n47_adj_612;
     
-    wire n5562, n2093, n5522, n7982, n7949, n7946, n5560, n7937, 
-        n7943, n7940, n1861, n7, n5524, n7991, n7988, n3885, 
-        n6421, n6639, n1958, n6008, n67, n5520, n224, n1836, 
-        n6384, n10, n5518, n7835, n208, n6649, n1931;
+    wire n6008, n5560, n6639, n7835, n7, n7946, n3859, n5558, 
+        n7943, n5524, n1861, n5556, n7937, n208, n224, n5518, 
+        n7991, n6384, n5522, n7988, n6421, n67, n5520, n7985, 
+        n1836, n10, n7982, n1931, n1958, n6649;
     
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i11 (.D(state_buf[2]), 
             .SP(n226), .CK(clk_pixel), .SR(GND_net), .Q(state_buf[10]));
@@ -2061,7 +2067,7 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
             .SP(n228), .CK(clk_pixel), .SR(GND_net), .Q(game_mode[0]));
     defparam game_state__i1.REGSET = "RESET";
     defparam game_state__i1.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i0 (.D(n47_adj_612[0]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i0 (.D(n47[0]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[0]));
     defparam byte_idx__i0.REGSET = "RESET";
     defparam byte_idx__i0.SRMODE = "CE_OVER_LSR";
@@ -2075,7 +2081,7 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam state_buf__i9.SRMODE = "CE_OVER_LSR";
     FA2 sub_10_add_2_add_5_9 (.A0(GND_net), .B0(byte_idx[7]), .C0(VCC_net), 
         .D0(n5562), .CI0(n5562), .A1(GND_net), .B1(GND_net), .C1(GND_net), 
-        .D1(n7949), .CI1(n7949), .CO0(n7949), .S0(n47[7]));
+        .D1(n7949), .CI1(n7949), .CO0(n7949), .S0(n47_adj_612[7]));
     defparam sub_10_add_2_add_5_9.INIT0 = "0xc33c";
     defparam sub_10_add_2_add_5_9.INIT1 = "0xc33c";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i8 (.D(rx_byte[7]), 
@@ -2092,14 +2098,14 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam state_buf__i6.SRMODE = "CE_OVER_LSR";
     FA2 sub_10_add_2_add_5_7 (.A0(GND_net), .B0(byte_idx[5]), .C0(VCC_net), 
         .D0(n5560), .CI0(n5560), .A1(GND_net), .B1(byte_idx[6]), .C1(VCC_net), 
-        .D1(n7946), .CI1(n7946), .CO0(n7946), .CO1(n5562), .S0(n47[5]), 
-        .S1(n47[6]));
+        .D1(n7946), .CI1(n7946), .CO0(n7946), .CO1(n5562), .S0(n47_adj_612[5]), 
+        .S1(n47_adj_612[6]));
     defparam sub_10_add_2_add_5_7.INIT0 = "0xc33c";
     defparam sub_10_add_2_add_5_7.INIT1 = "0xc33c";
     FA2 sub_10_add_2_add_5_5 (.A0(GND_net), .B0(byte_idx[3]), .C0(VCC_net), 
         .D0(n5558), .CI0(n5558), .A1(GND_net), .B1(byte_idx[4]), .C1(VCC_net), 
-        .D1(n7943), .CI1(n7943), .CO0(n7943), .CO1(n5560), .S0(n47[3]), 
-        .S1(n47[4]));
+        .D1(n7943), .CI1(n7943), .CO0(n7943), .CO1(n5560), .S0(n47_adj_612[3]), 
+        .S1(n47_adj_612[4]));
     defparam sub_10_add_2_add_5_5.INIT0 = "0xc33c";
     defparam sub_10_add_2_add_5_5.INIT1 = "0xc33c";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i5 (.D(rx_byte[4]), 
@@ -2108,13 +2114,13 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam state_buf__i5.SRMODE = "CE_OVER_LSR";
     FA2 sub_10_add_2_add_5_3 (.A0(GND_net), .B0(byte_idx[1]), .C0(VCC_net), 
         .D0(n5556), .CI0(n5556), .A1(GND_net), .B1(byte_idx[2]), .C1(VCC_net), 
-        .D1(n7940), .CI1(n7940), .CO0(n7940), .CO1(n5558), .S0(n47[1]), 
-        .S1(n47[2]));
+        .D1(n7940), .CI1(n7940), .CO0(n7940), .CO1(n5558), .S0(n47_adj_612[1]), 
+        .S1(n47_adj_612[2]));
     defparam sub_10_add_2_add_5_3.INIT0 = "0xc33c";
     defparam sub_10_add_2_add_5_3.INIT1 = "0xc33c";
     FA2 sub_10_add_2_add_5_1 (.A0(GND_net), .B0(GND_net), .C0(GND_net), 
         .A1(GND_net), .B1(byte_idx[0]), .C1(VCC_net), .D1(n7937), .CI1(n7937), 
-        .CO0(n7937), .CO1(n5556), .S1(n47[0]));
+        .CO0(n7937), .CO1(n5556), .S1(n47_adj_612[0]));
     defparam sub_10_add_2_add_5_1.INIT0 = "0xc33c";
     defparam sub_10_add_2_add_5_1.INIT1 = "0xc33c";
     (* lut_function="(A (B (C)))" *) LUT4 i2_2_lut_3_lut (.A(byte_idx[2]), 
@@ -2137,7 +2143,7 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam state_buf__i14.SRMODE = "CE_OVER_LSR";
     FA2 add_27_add_5_9 (.A0(GND_net), .B0(byte_idx[7]), .C0(GND_net), 
         .D0(n5524), .CI0(n5524), .A1(GND_net), .B1(GND_net), .C1(GND_net), 
-        .D1(n7991), .CI1(n7991), .CO0(n7991), .S0(n47_adj_612[7]));
+        .D1(n7991), .CI1(n7991), .CO0(n7991), .S0(n47[7]));
     defparam add_27_add_5_9.INIT0 = "0xc33c";
     defparam add_27_add_5_9.INIT1 = "0xc33c";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i15 (.D(state_buf[6]), 
@@ -2230,8 +2236,8 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam state_buf__i2.SRMODE = "CE_OVER_LSR";
     FA2 add_27_add_5_7 (.A0(GND_net), .B0(byte_idx[5]), .C0(GND_net), 
         .D0(n5522), .CI0(n5522), .A1(GND_net), .B1(byte_idx[6]), .C1(GND_net), 
-        .D1(n7988), .CI1(n7988), .CO0(n7988), .CO1(n5524), .S0(n47_adj_612[5]), 
-        .S1(n47_adj_612[6]));
+        .D1(n7988), .CI1(n7988), .CO0(n7988), .CO1(n5524), .S0(n47[5]), 
+        .S1(n47[6]));
     defparam add_27_add_5_7.INIT0 = "0xc33c";
     defparam add_27_add_5_7.INIT1 = "0xc33c";
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i34 (.D(state_buf[25]), 
@@ -2250,39 +2256,39 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam game_state__i2.SRMODE = "CE_OVER_LSR";
     FA2 add_27_add_5_5 (.A0(GND_net), .B0(byte_idx[3]), .C0(GND_net), 
         .D0(n5520), .CI0(n5520), .A1(GND_net), .B1(byte_idx[4]), .C1(GND_net), 
-        .D1(n7985), .CI1(n7985), .CO0(n7985), .CO1(n5522), .S0(n47_adj_612[3]), 
-        .S1(n47_adj_612[4]));
+        .D1(n7985), .CI1(n7985), .CO0(n7985), .CO1(n5522), .S0(n47[3]), 
+        .S1(n47[4]));
     defparam add_27_add_5_5.INIT0 = "0xc33c";
     defparam add_27_add_5_5.INIT1 = "0xc33c";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i7 (.D(n47[7]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i7 (.D(n47_adj_612[7]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[7]));
     defparam ram_waddr_i0_i7.REGSET = "RESET";
     defparam ram_waddr_i0_i7.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i6 (.D(n47[6]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i6 (.D(n47_adj_612[6]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[6]));
     defparam ram_waddr_i0_i6.REGSET = "RESET";
     defparam ram_waddr_i0_i6.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i5 (.D(n47[5]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i5 (.D(n47_adj_612[5]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[5]));
     defparam ram_waddr_i0_i5.REGSET = "RESET";
     defparam ram_waddr_i0_i5.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i4 (.D(n47[4]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i4 (.D(n47_adj_612[4]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[4]));
     defparam ram_waddr_i0_i4.REGSET = "RESET";
     defparam ram_waddr_i0_i4.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i3 (.D(n47[3]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i3 (.D(n47_adj_612[3]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[3]));
     defparam ram_waddr_i0_i3.REGSET = "RESET";
     defparam ram_waddr_i0_i3.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i2 (.D(n47[2]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i2 (.D(n47_adj_612[2]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[2]));
     defparam ram_waddr_i0_i2.REGSET = "RESET";
     defparam ram_waddr_i0_i2.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i1 (.D(n47[1]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i1 (.D(n47_adj_612[1]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[1]));
     defparam ram_waddr_i0_i1.REGSET = "RESET";
     defparam ram_waddr_i0_i1.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i0 (.D(n47[0]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ ram_waddr_i0_i0 (.D(n47_adj_612[0]), 
             .SP(n224), .CK(clk_pixel), .SR(GND_net), .Q(ram_waddr[0]));
     defparam ram_waddr_i0_i0.REGSET = "RESET";
     defparam ram_waddr_i0_i0.SRMODE = "CE_OVER_LSR";
@@ -2314,13 +2320,13 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam i3544_2_lut_4_lut.INIT = "0xff80";
     FA2 add_27_add_5_3 (.A0(GND_net), .B0(byte_idx[1]), .C0(GND_net), 
         .D0(n5518), .CI0(n5518), .A1(GND_net), .B1(byte_idx[2]), .C1(GND_net), 
-        .D1(n7982), .CI1(n7982), .CO0(n7982), .CO1(n5520), .S0(n47_adj_612[1]), 
-        .S1(n47_adj_612[2]));
+        .D1(n7982), .CI1(n7982), .CO0(n7982), .CO1(n5520), .S0(n47[1]), 
+        .S1(n47[2]));
     defparam add_27_add_5_3.INIT0 = "0xc33c";
     defparam add_27_add_5_3.INIT1 = "0xc33c";
     FA2 add_27_add_5_1 (.A0(GND_net), .B0(GND_net), .C0(GND_net), .A1(GND_net), 
         .B1(byte_idx[0]), .C1(VCC_net), .D1(n7835), .CI1(n7835), .CO0(n7835), 
-        .CO1(n5518), .S1(n47_adj_612[0]));
+        .CO1(n5518), .S1(n47[0]));
     defparam add_27_add_5_1.INIT0 = "0xc33c";
     defparam add_27_add_5_1.INIT1 = "0xc33c";
     (* lut_function="(A+(B+(C+(D))))" *) LUT4 i3_4_lut_adj_31 (.A(byte_idx[0]), 
@@ -2363,31 +2369,31 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
             .SP(n2093), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(cmd[1]));
     defparam cmd__i1.REGSET = "RESET";
     defparam cmd__i1.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i7 (.D(n47_adj_612[7]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i7 (.D(n47[7]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[7]));
     defparam byte_idx__i7.REGSET = "RESET";
     defparam byte_idx__i7.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i6 (.D(n47_adj_612[6]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i6 (.D(n47[6]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[6]));
     defparam byte_idx__i6.REGSET = "RESET";
     defparam byte_idx__i6.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i5 (.D(n47_adj_612[5]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i5 (.D(n47[5]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[5]));
     defparam byte_idx__i5.REGSET = "RESET";
     defparam byte_idx__i5.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i4 (.D(n47_adj_612[4]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i4 (.D(n47[4]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[4]));
     defparam byte_idx__i4.REGSET = "RESET";
     defparam byte_idx__i4.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i3 (.D(n47_adj_612[3]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i3 (.D(n47[3]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[3]));
     defparam byte_idx__i3.REGSET = "RESET";
     defparam byte_idx__i3.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i2 (.D(n47_adj_612[2]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i2 (.D(n47[2]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[2]));
     defparam byte_idx__i2.REGSET = "RESET";
     defparam byte_idx__i2.SRMODE = "CE_OVER_LSR";
-    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i1 (.D(n47_adj_612[1]), 
+    (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ byte_idx__i1 (.D(n47[1]), 
             .SP(n2092), .CK(clk_pixel), .SR(\cs_sync[1] ), .Q(byte_idx[1]));
     defparam byte_idx__i1.REGSET = "RESET";
     defparam byte_idx__i1.SRMODE = "CE_OVER_LSR";
@@ -2520,12 +2526,12 @@ module fpga_spi_top (input n2092, output [9:0]player_posy, output [1:0]game_mode
     defparam game_state__i3.REGSET = "RESET";
     defparam game_state__i3.SRMODE = "CE_OVER_LSR";
     VLO i1 (.Z(GND_net));
-    (* LSE_LINE_FILE_ID=46, LSE_LCOL=14, LSE_RCOL=6, LSE_LLINE=29, LSE_RLINE=38 *) fpga_spi spi_inst (spi_sdi_c, 
-            clk_pixel, \tog_sync[2] , n67, spi_cs_c, {rx_byte}, spi_sck_c, 
-            n1861, n224, \cs_sync[1] , n208, n6384, n2093, \tog_sync[1] , 
-            n1931, n226);
+    (* LSE_LINE_FILE_ID=46, LSE_LCOL=14, LSE_RCOL=6, LSE_LLINE=29, LSE_RLINE=38 *) fpga_spi spi_inst (spi_cs_c, 
+            spi_sdi_c, spi_sck_c, {rx_byte}, clk_pixel, \cs_sync[1] , 
+            n67, n208, n6384, \tog_sync[2] , \tog_sync[1] , n1861, 
+            n1931, n224, n2093, n226);
     (* LSE_LINE_FILE_ID=46, LSE_LCOL=19, LSE_RCOL=6, LSE_LLINE=72, LSE_RLINE=79 *) fpga_maze_ram ram_inst ({ram_waddr}, 
-            {vga_rdata}, ram_we, {vga_raddr}, {rx_byte}, clk_pixel);
+            {vga_raddr}, {vga_rdata}, {rx_byte}, clk_pixel, ram_we);
     VHI i2 (.Z(VCC_net));
     (* LSE_LINE_FILE_ID=36, LSE_LCOL=15, LSE_RCOL=3, LSE_LLINE=54, LSE_RLINE=63 *) FD1P3XZ state_buf__i1 (.D(rx_byte[0]), 
             .SP(n226), .CK(clk_pixel), .SR(GND_net), .Q(state_buf[0]));
@@ -2538,19 +2544,18 @@ endmodule
 // Verilog Description of module fpga_spi
 //
 
-module fpga_spi (input spi_sdi_c, input clk_pixel, output \tog_sync[2] , 
-            input n67, input spi_cs_c, output [7:0]rx_byte, input spi_sck_c, 
-            input n1861, output n224, output \cs_sync[1] , input n208, 
-            output n6384, output n2093, output \tog_sync[1] , output n1931, 
-            output n226);
+module fpga_spi (input spi_cs_c, input spi_sdi_c, input spi_sck_c, output [7:0]rx_byte, 
+            input clk_pixel, output \cs_sync[1] , input n67, input n208, 
+            output n6384, output \tog_sync[2] , output \tog_sync[1] , 
+            input n1861, output n1931, output n224, output n2093, output n226);
     
-    (* is_clock=1 *) wire clk_pixel;
-    wire byte_toggle;
-    wire [2:0]tog_sync;
-    (* is_clock=1 *) wire spi_sck_c;
     wire [7:0]shift_reg;
-    wire [1:0]cs_sync;
     wire [2:0]bit_cnt;
+    wire byte_toggle;
+    (* is_clock=1 *) wire spi_sck_c;
+    wire [2:0]tog_sync;
+    (* is_clock=1 *) wire clk_pixel;
+    wire [1:0]cs_sync;
     
     wire n2057, n6015, rx_valid_N_543;
     wire [2:0]bit_cnt_2__N_166;
@@ -2694,8 +2699,8 @@ endmodule
 // Verilog Description of module fpga_maze_ram
 //
 
-module fpga_maze_ram (input [7:0]ram_waddr, output [7:0]vga_rdata, input ram_we, 
-            input [7:0]vga_raddr, input [7:0]rx_byte, input clk_pixel);
+module fpga_maze_ram (input [7:0]ram_waddr, input [7:0]vga_raddr, output [7:0]vga_rdata, 
+            input [7:0]rx_byte, input clk_pixel, input ram_we);
     
     (* is_clock=1 *) wire clk_pixel;
     

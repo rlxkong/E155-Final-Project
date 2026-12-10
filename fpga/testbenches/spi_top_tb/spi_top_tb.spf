@@ -1,0 +1,23 @@
+<RadiantSimulationProject language="1" name="spi_top_tb" path="../testbenches" simType="QuestaSim Qrun" stage="0" version="2.0">
+    <Source include="none" langstandard="System Verilog" path="source/clk_divider.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_top.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_window_timing.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="Verilog 2001" path="pll_25/rtl/pll_25.v" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_countdown.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_digit_display.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_player.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_renderer.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/fpga_maze_ram.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/fpga_spi.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/fpga_spi_top.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_maze.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="System Verilog" path="source/vga_game_end.sv" type="VERILOG" worklib="work"/>
+    <Source include="none" langstandard="" path="source/fpga_spi_top_tb.sv" type="VERILOG" worklib=""/>
+    <Source include="none" langstandard="" path="source/vga_test.sv" type="VERILOG" worklib=""/>
+    <Source include="none" langstandard="" path="source/vga_test_top.sv" type="VERILOG" worklib=""/>
+    <SimLib value="pmi_work ovi_ice40up"/>
+    <GlbInc value=""/>
+    <Macro value=""/>
+    <Udo value=""/>
+    <TopModule instance="" language="VERILOG" name="fpga_spi_top_tb"/>
+</RadiantSimulationProject>
