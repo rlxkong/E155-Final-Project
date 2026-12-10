@@ -9,6 +9,11 @@
 #define BUTTONS_H
 
 #include <stdint.h>
+#include <stm32l432xx.h>
+
+// pin definitions
+#define BTN1_PIN      0     // PB0, Nucleo D3 <- Player 1 joystick SW
+#define BTN2_PIN      1     // PB1, Nucleo D6 <- Player 2 joystick SW
 
 // PB0, PB1 as inputs with pull-ups
 void buttons_init(void);

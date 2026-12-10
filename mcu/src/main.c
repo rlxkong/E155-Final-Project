@@ -9,7 +9,6 @@ Date: 11/16/26
 #include "main.h"
 #include "adc.h"
 #include "joystick.h"
-#include "maze.h"
 #include "tick.h"
 #include "countdown.h"
 #include "game_end.h"
@@ -29,13 +28,12 @@ int main(void) {
     printf("adc ready\n");             // 2. if missing, it's stuck inside adcInit()
     buttons_init();
 
-    // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
-    fpga_load_maze(maze_level1);
-    printf("maze sent\n");             // 3. if missing, it's stuck in SPI
-    //spiPatternTest();
-
     PlayerState player;
     GameStatus game = {0};          // mode, time left, button state (game_end.c)
+
+    // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
+    fpga_load_maze(&game, 0);
+    printf("maze sent\n");             // 3. if missing, it's stuck in SPI
 
     countdownInit();                // TIM7, stopped (restart)
     tickInit();                     // TIM6, 60 Hz
@@ -51,6 +49,6 @@ int main(void) {
         gameUpdate(&game, &player, button_down());
 
         // every tick send the dot position, time, and mode to FPGA
-        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, toBCD(game.seconds_left), game.mode);
+        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, game.seconds_left, game.mode);
     }
 }

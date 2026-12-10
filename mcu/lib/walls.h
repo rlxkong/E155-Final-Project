@@ -28,6 +28,8 @@
 #define GOAL_COL    38      // the gap in the right border wall
 #define GOAL_ROW    28      // last maze row above bottom border
 
+// Use this maze table for all wall checks
+void wallsSetMaze(const uint8_t *maze);
 
 // 1 if tile (col, row) is a wall. Anything off the 40x30 grid counts as wall.
 uint8_t isWallTile(int col, int row);
