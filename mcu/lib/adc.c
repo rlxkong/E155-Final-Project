@@ -17,11 +17,11 @@ void adcInit(void) {
 
     // Configure PA5 and PA6 as Analog Inputs (MODER = 0b11), 2 bits per pin:
     // PA5 = bits 11:10, PA6 = bits 13:12 (p. 267 of rm)
-    GPIOA->MODER |= (0b11 << 10) | (0b11 << 12);
+    GPIOA->MODER |= (0b11 << (2*JOY_X_PIN)) | (0b11 << (2*JOY_Y_PIN));
 
     // Exit ADC deep-power-down mode and turn on the internal voltage regulator
     // we need this because the STM is a low-power mcu, so the adc starts asleep after reset in "deep power-down" mode to save electricity
-    // without this the ADC circuit has no power 
+    // without this the ADC circuit has no power
     ADC1->CR &= ~ADC_CR_DEEPPWD;
     ADC1->CR |= ADC_CR_ADVREGEN;
 

@@ -10,9 +10,9 @@
 
 void buttons_init(void) {
     RCC->AHB2ENR |= RCC_AHB2ENR_GPIOBEN;
-    GPIOB->MODER &= ~((0b11 << 0) | (0b11 << 2));   // PB0, PB1 inputs (00)
-    GPIOB->PUPDR &= ~((0b11 << 0) | (0b11 << 2));
-    GPIOB->PUPDR |=  ((0b01 << 0) | (0b01 << 2));   // pull-ups (pressed = 0)
+    GPIOB->MODER &= ~((0b11 << (2*BTN1_PIN)) | (0b11 << (2*BTN2_PIN)));   // PB0, PB1 inputs (00)
+    GPIOB->PUPDR &= ~((0b11 << (2*BTN1_PIN)) | (0b11 << (2*BTN2_PIN)));
+    GPIOB->PUPDR |=  ((0b01 << (2*BTN1_PIN)) | (0b01 << (2*BTN2_PIN)));   // pull-ups (pressed = 0)
 }
 
 uint8_t button_down(void) {

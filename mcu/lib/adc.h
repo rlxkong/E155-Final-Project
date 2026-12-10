@@ -7,6 +7,11 @@
 #define ADC_H
 
 #include <stdint.h>
+#include <stm32l432xx.h>
+
+// pin definitions
+#define JOY_X_PIN     5     // PA5, Nucleo A4 <- Player 1 joystick VRx
+#define JOY_Y_PIN     6     // PA6, Nucleo A5 <- Player 2 joystick VRy
 
 // STM32L432KC ADC1 channel mapping for PA5 and PA6
 #define JOY_X_CH 10   // PA5 (Nucleo pin A4) = ADC1_IN10, Player 1 VRx
