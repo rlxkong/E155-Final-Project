@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Wed Dec  9 23:10:03 2026
+Wed Dec  9 23:40:46 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -90,7 +90,7 @@ timing/x__i0/SR                         |    No arrival or required
 -------------------------------------------------------------------
                                         |                          
 Number of unconstrained timing end poin |                          
-ts                                      |                       214
+ts                                      |                       273
                                         |                          
 -------------------------------------------------------------------
 

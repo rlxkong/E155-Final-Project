@@ -31,7 +31,24 @@ module vga_renderer(
 	logic [2:0] color;					// {r, g, b}
 	logic [3:0] min, t_sec, o_sec;
 	
-	assign {min, t_sec, o_sec} = time_left;
+	// Frame copies of the game state (anti-tearing)
+	logic [9:0]  frame_px, frame_py;
+	logic [11:0] frame_time;
+	logic [1:0]  frame_mode;
+
+	// Copy the inputs once per frame, on the first pixel of vertical blanking (line 480).
+	// Nothing visible is drawn then, so the whole next frame uses one dot position,
+	// timer and mode, and nothing tears.
+	always_ff @(posedge clk) begin
+		if (x == 10'd0 && y == 10'd480) begin
+			frame_px   <= player_x;
+			frame_py   <= player_y;
+			frame_time <= time_left;
+			frame_mode <= game_mode;
+		end
+	end
+	
+	assign {min, t_sec, o_sec} = frame_time;
 	
 	vga_maze maze(
 		.clk(clk),
@@ -45,8 +62,8 @@ module vga_renderer(
 	vga_player dot(
 		.x(x), 
 		.y(y),
-		.player_x(player_x),
-		.player_y(player_y),
+		.player_x(frame_px),
+		.player_y(frame_py),
 		.player_on(player_on)
 	);
 	
@@ -62,7 +79,7 @@ module vga_renderer(
 	vga_game_end message(
 		.x(x),
 		.y(y),
-		.game_mode(game_mode),
+		.game_mode(frame_mode),
 		.box_on(msg_box_on),
 		.border_on(msg_border_on),
 		.text_on(msg_text_on)
@@ -77,7 +94,7 @@ module vga_renderer(
 	always_comb begin
 		if		(!video_on) 	color = 3'b000;		// blanking
 		else if	(timer_on)		color = 3'b111;		// timer on top (white)
-		else if (msg_text_on)   color = (game_mode == 2'd1) ? 3'b010 : 3'b100; 	// green win, red lose
+		else if (msg_text_on)   color = (frame_mode == 2'd1) ? 3'b010 : 3'b100; 	// green win, red lose
 		else if (msg_border_on)	color = 3'b111;		// white message box border
 		else if (msg_box_on)    color = 3'b000;		// text background box
 		else if (player_on)		color = 3'b100;		// player dot
@@ -86,6 +103,11 @@ module vga_renderer(
 		else					color = 3'b000;	// black corridor
 	end
 	
-	assign {r, g, b} = color;
+	// Register the color pins. The pins only change on a clock edge, so the comparators' brief 
+	// wrong values (e.g. when x rolls 511 -> 512) never reach the monitor. This delays color by 1 clock; 
+	// vga_window_timing delays hsync/vsync by 1 clock to match.
+	always_ff @(posedge clk) begin
+		{r, g, b} <= color;
+	end
 	
 endmodule
