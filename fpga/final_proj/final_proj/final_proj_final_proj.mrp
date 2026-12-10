@@ -8,16 +8,16 @@ Package: SG48
 Performance Grade:  High-Performance_1.2V
 
 Mapper:    version Radiant Software (64-bit) 2026.1.0.37.0
-Mapped on: Sun Dec  6 23:31:14 2026
+Mapped on: Wed Dec  9 21:59:06 2026
 
 Design Information
 ------------------
 
-Command line:   map -pdc C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/
-     final_proj/vga_pins.pdc -i final_proj_final_proj_syn.udb -o
+Command line:   map -pdc C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga
+     /final_proj/vga_pins.pdc -i final_proj_final_proj_syn.udb -o
      final_proj_final_proj_map.udb -mp final_proj_final_proj.mrp -hierrpt -gui
-     -msgset C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/final_proj/p
-     romote.xml
+     -msgset C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/
+     promote.xml
 
 Design Summary
 --------------
@@ -95,29 +95,14 @@ Design Summary (cont)
 
 
 
-   Number of warnings:  8
+   Number of warnings:  0
    Number of criticals: 0
    Number of errors:    0
 
 Design Errors/Criticals/Warnings
 --------------------------------
 
-WARNING <1026001> - map: C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/
-     final_proj/vga_pins.pdc (7) : No port matched 'led_lock'.
-WARNING <1026001> - map: C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/
-     final_proj/vga_pins.pdc (8) : No port matched 'dbg_osc'.
-WARNING <1027013> - map: No port matched 'led_lock'.
-WARNING <1026001> - map: C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/
-     final_proj/vga_pins.pdc (7) : Can't resolve object 'led_lock' in constraint
-     'ldc_set_location -site {42} [get_ports led_lock]'.
-WARNING <1027013> - map: No port matched 'dbg_osc'.
-WARNING <1026001> - map: C:/Users/eing/Documents/GitHub/E155-Final-Project/fpga/
-     final_proj/vga_pins.pdc (8) : Can't resolve object 'dbg_osc' in constraint
-     'ldc_set_location -site {45} [get_ports dbg_osc]'.
-WARNING <1011001> - map: Remove invalid constraint 'ldc_set_location -site {42}
-     [get_ports led_lock]'.
-WARNING <1011001> - map: Remove invalid constraint 'ldc_set_location -site {45}
-     [get_ports dbg_osc]'.
+   No error, critical, or warning presents.
 
 IO (PIO) Attributes
 -------------------
@@ -127,15 +112,6 @@ IO (PIO) Attributes
 |                     |           |  IO_TYPE  |  REG  |  DDR  | IO Buffer |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | clk_12mhz           | INPUT     |           |       |       |           |
-
-                                    Page 2
-
-
-
-
-
-IO (PIO) Attributes (cont)
---------------------------
 +---------------------+-----------+-----------+-------+-------+-----------+
 | reset_n             | INPUT     |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
@@ -151,6 +127,15 @@ IO (PIO) Attributes (cont)
 +---------------------+-----------+-----------+-------+-------+-----------+
 | vsync               | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
+
+                                    Page 2
+
+
+
+
+
+IO (PIO) Attributes (cont)
+--------------------------
 | r                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | g                   | OUTPUT    |           |       |       |           |
@@ -193,13 +178,6 @@ PLL 1:                                 Pin/Node Value
   EXTERNAL_DIVIDE_FACTOR:                       NONE
   TEST Mode:                                    0
 
-
-                                    Page 3
-
-
-
-
-
 ASIC Components
 ---------------
 
@@ -213,19 +191,41 @@ Instance Name: spi/ram_inst/ram_waddr_0__I_0
 Constraint Summary
 ------------------
 
-   Total number of constraints: 15
-   Total number of constraints dropped: 2
-   Dropped constraints are:
-     ldc_set_location -site {42} [get_ports led_lock]
-     ldc_set_location -site {45} [get_ports dbg_osc]
+   Total number of constraints: 13
+   Total number of constraints dropped: 0
+
+                                    Page 3
+
+
+
+
+
 
 Run Time and Memory Usage
 -------------------------
 
    Total CPU Time: 0 secs
    Total REAL Time: 0 secs
-   Peak Memory Usage: 73 MB
-Checksum -- map: 6a81c1a95ecf52112d3eaf898564551825a96b24
+   Peak Memory Usage: 72 MB
+Checksum -- map: 5d63def2d7c9a6f7cfb61e6849e527ed2536d72
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
