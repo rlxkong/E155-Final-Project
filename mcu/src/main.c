@@ -15,6 +15,7 @@ Date: 11/16/26
 #include "spi.h"
 #include "fpga.h"
 #include "buttons.h"
+#include "maze.h"
 
 int main(void) {
     // set SystemCoreClock to CPU speed (4 MHz)
@@ -32,7 +33,7 @@ int main(void) {
     GameStatus game = {0};          // mode, time left, button state (game_end.c)
 
     // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
-    fpga_load_maze(&game, 0);
+    fpga_load_maze(maze_level1);
     printf("maze sent\n");             // 3. if missing, it's stuck in SPI
 
     countdownInit();                // TIM7, stopped (restart)
