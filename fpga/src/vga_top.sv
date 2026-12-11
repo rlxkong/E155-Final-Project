@@ -103,7 +103,7 @@ module vga_top(
 	// unpack the game state sent by the MCU
     assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639
     assign player_posy = game_state[25:16];                    // 0..479
-    assign countdown   = {2'b00, game_state[3:2], game_state[15:8]};  // {min, sec_tens, sec_ones}; min is 0-3
+    assign countdown = {1'b0, game_state[4:2], game_state[15:8]};  // {min, sec_tens, sec_ones}; min is 0-7
     assign game_mode   = game_state[1:0];                      // 0 = playing, 1 = won, 2 = lost, 3 = menu
     assign lives       = game_state[7:5];                      // 0-6 = lives left, 7 = casual
     assign level       = game_state[47:45];                    // 1-5

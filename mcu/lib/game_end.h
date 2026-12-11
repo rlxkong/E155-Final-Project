@@ -18,7 +18,9 @@
 #define MODE_LOST           2   // timer reached 0:00 or out of lives -> FPGA shows "YOU LOSE"
 #define MODE_MENU           3   // pick level (Player 1 stick) and normal/casual (Player 2 stick)
 
-#define GAME_TIME_S         120 // 2:00 countdown
+#define GAME_TIME_S         120 // 2:00 countdown in casual mode
+#define GAME_TIME_LIVES_S   480 // 4:00 countdown in normal (lives) mode. At most 239 (3:59):
+                                // the packet only has 2 bits for minutes
 #define HOLD_RESTART_TICKS  300 // hold a joystick button 5 s (300 ticks at 60 Hz) to go back to the menu
 
 #define LIVES_START         5   // lives at the start of every round (normal mode)

@@ -19,6 +19,11 @@
 
 #define GAME_END_DEBUG 1    // 1 = print a line on every menu choice, start, win, loss and life lost
 
+// Normal (lives) mode gets more time than casual mode
+static uint16_t roundTime(const GameStatus *game) {
+    return game->casual ? GAME_TIME_S : GAME_TIME_LIVES_S;
+}
+
 void gameLoadLevel(GameStatus *game, uint8_t level) {
     if (level >= NUM_LEVELS) level = 0;
     game->level = level;
@@ -32,7 +37,7 @@ void gameLoadLevel(GameStatus *game, uint8_t level) {
 void gameEnterMenu(GameStatus *game, PlayerState *player) {
     joystickInitState(player);          // dot waits on the start tile
     countdownStop();
-    game->seconds_left = GAME_TIME_S;   // HUD shows 2:00
+    game->seconds_left = roundTime(game);   // HUD shows the time this mode starts with
     game->mode         = MODE_MENU;
     game->hold_ticks   = 0;
     game->lives        = LIVES_START;   // HUD shows the lives the round will start with
@@ -47,7 +52,7 @@ void gameEnterMenu(GameStatus *game, PlayerState *player) {
 
 void gameStart(GameStatus *game, PlayerState *player) {
     joystickInitState(player);          // dot back to the start tile
-    game->seconds_left  = GAME_TIME_S;  // timer back to 2:00
+    game->seconds_left  = roundTime(game);  // 3:00 normal, 2:00 casual
     game->mode          = MODE_PLAYING;
     game->hold_ticks    = 0;
     game->lives         = LIVES_START;  // full lives every round
@@ -80,6 +85,7 @@ static void menuUpdate(GameStatus *game) {
     } else if (game->p2_armed) {
         game->p2_armed = 0;
         game->casual = !game->casual;   // either direction flips normal <-> casual
+        game->seconds_left = roundTime(game);   // HUD timer switches 3:00 <-> 2:00 with it
 #if GAME_END_DEBUG
         printf("mode: %s\n", game->casual ? "casual" : "normal");
 #endif

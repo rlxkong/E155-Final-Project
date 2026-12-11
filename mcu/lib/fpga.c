@@ -32,7 +32,7 @@ void fpga_send_game_state(uint16_t dot_x, uint16_t dot_y, uint16_t seconds_left,
     uint8_t  x_msb     = (uint8_t)(((level_num & 0x07) << 5) | ((dot_x >> 8) & 0x03)); // level, dot_x[9:8]
     uint8_t  time_byte = (uint8_t)(bcd & 0xFF);                                       // sec_tens, sec_ones
     // {lives[2:0], 0, min[1:0], mode[1:0]}: minutes only need 2 bits (timer is at most 2:00)
-    uint8_t  flags     = (uint8_t)(((lives & 0x07) << 5) | (((bcd >> 8) & 0x03) << 2) | (mode & 0x03));
+    uint8_t flags = (uint8_t)(((lives & 0x07) << 5) | (((bcd >> 8) & 0x07) << 2) | (mode & 0x03));
 
     spi1_cs_low();
     spi1_transfer(CMD_GAME_STATE);
