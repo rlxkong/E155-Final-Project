@@ -30,7 +30,7 @@ void spi1_init(void) {
     // 5. Very high edge speed (11) on SCK and COPI
     // controls the slew rate: how fast the pin's drive transistors swing between 0 V and 3.3 V,
     // so SCK and COPI have sharp edges
-    GPIOB->OSPEEDR |= (0b11 << (2 * SCK_PIN)) | (0b11 << (2 * SDI_PIN));
+    GPIOB->OSPEEDR &= ~((0b11 << (2 * SCK_PIN)) | (0b11 << (2 * SDI_PIN)));
 
     // 6. Controller mode, Mode 0 (CPOL = 0, CPHA = 0), software CS, baud = f_PCLK / 32 (BR = 100)
     SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (0b100 << 3);
