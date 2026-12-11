@@ -11,9 +11,21 @@
 #include <stdio.h>          // DEBUG: printf -> SEGGER Debug Terminal
 #include "game_end.h"
 #include "walls.h"          // dotAtGoal
+#include "maze.h"           // maze_levels, NUM_LEVELS
+#include "fpga.h"           // fpga_load_maze
 #include "countdown.h"      // countdownStart / countdownStop / countdownTake (TIM7)
 
 #define GAME_END_DEBUG 1    // 1 = print a line when the game is won, lost or restarted
+
+void gameLoadLevel(GameStatus *game, uint8_t level) {
+    if (level >= NUM_LEVELS) level = 0;
+    game->level = level;
+    wallsSetMaze(maze_levels[level]);       // collisions
+    fpga_load_maze(maze_levels[level]);     // picture (~10 ms at the current SPI speed)
+#if GAME_END_DEBUG
+    printf("level %u of %u\n", level + 1, NUM_LEVELS);
+#endif
+}
 
 void gameStart(GameStatus *game, PlayerState *player) {
     joystickInitState(player);          // dot back to the start tile
@@ -34,6 +46,7 @@ void gameUpdate(GameStatus *game, PlayerState *player, uint8_t button_is_down) {
     // Holding either button for 5 s restarts at any time (even mid-round)
     game->hold_ticks = button_is_down ? game->hold_ticks + 1 : 0;
     if (game->hold_ticks == HOLD_RESTART_TICKS) {
+        gameLoadLevel(game, 0);
         gameStart(game, player);
         return;
     }
@@ -63,9 +76,14 @@ void gameUpdate(GameStatus *game, PlayerState *player, uint8_t button_is_down) {
             }
         }
     }
-    // WON or LOST: everything stays frozen until a button tap starts a new round
+    // WON: a button tap moves on to the next level (wraps to level 1 after the last one)
+    else if (game->mode == MODE_WON && button_pressed) {
+        gameLoadLevel(game, game->level + 1);
+        gameStart(game, player);
+    }
+    // LOST: a button tap retries the same level
     // (buttons are ignored while playing, so a bump mid-game does nothing)
-    else if (button_pressed) {
+    else if (game->mode == MODE_LOST && button_pressed) {
         gameStart(game, player);
     }
 }

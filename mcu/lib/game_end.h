@@ -22,10 +22,15 @@
 // Everything the game needs to remember between ticks
 typedef struct {
     uint8_t  mode;              // MODE_PLAYING, MODE_WON or MODE_LOST
+    uint8_t  level;             // 0 = first level
     uint16_t seconds_left;      // countdown
     uint8_t  button_was_down;   // a button was held on the last tick (to catch new presses)
     uint16_t hold_ticks;        // how many ticks a button has been held
 } GameStatus;
+
+// Switch to a level: collisions use its maze and the FPGA gets the same 150 bytes
+// Call once at startup (level 0) before gameStart()
+void gameLoadLevel(GameStatus *game, uint8_t level);
 
 // Start a new round: dot to the start tile, timer to 2:00, mode PLAYING, TIM7 restarted.
 // Call once after countdownInit(), and it is also used for every restart.

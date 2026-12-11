@@ -13,6 +13,13 @@
 
 #include "walls.h"
 
+// The level being played. game_end.c switches it with wallsSetMaze()
+static const uint8_t *current_maze = maze_level1;
+
+void wallsSetMaze(const uint8_t *maze) {
+    current_maze = maze;
+}
+
 // keeps the dot within the borders of the screen
 uint8_t isWallTile(int col, int row) {
     // Off the grid = wall, so the dot can't leave the screen (replaces the old clamp)
@@ -23,7 +30,7 @@ uint8_t isWallTile(int col, int row) {
 
     // finds the byte that we are checking wall logic for
     // 5 bytes per a row and 8 bits per a byte
-    uint8_t byte = maze_level1[row * MAZE_BYTES_PER_ROW + (col >> 3)]; // col >> 3 = col / 8
+    uint8_t byte = current_maze[row * MAZE_BYTES_PER_ROW + (col >> 3)]; // col >> 3 = col / 8
     // find the corresponding bit within the byte
     // bits arranged with MSB so bit 7 is the leftmost, therefore position is 7 - col%8
     // only return the last bit after shifting

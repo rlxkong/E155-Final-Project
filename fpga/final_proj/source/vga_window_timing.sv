@@ -55,9 +55,12 @@ module vga_window_timing(
 	// hsync and vsync are active low
     // hsync start is after visible + fp
     // hsync end is after hsync start + hsync length
-    assign hsync = ~(x >= 656 && x < 752);
     // vsync calculations are the same as hsync but with respective values
-    assign vsync = ~(y >= 490 && y < 492);
+    // Registered so the sync pins only change on a clock edge (no comparator glitches)
+    always_ff @(posedge clk) begin
+        hsync <= ~(x >= 656 && x < 752);
+        vsync <= ~(y >= 490 && y < 492);
+    end
 
     // video_on is only on during the display period
     assign video_on = (x < 10'd640) && (y < 10'd480);

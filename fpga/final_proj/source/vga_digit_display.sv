@@ -18,7 +18,7 @@ module vga_digit_display #(
 ); 
 
     // Middle stroke sits halfway down: rows MID... MID+T-1
-    localparam logic [9:0] MID = (H - T) >> 1;
+    localparam logic [9:0] MID = (H - T) >> 1;		// middle point is halfway between
 
     logic [6:0] seg;
     logic seg_a, seg_b, seg_c, seg_d, seg_e, seg_f, seg_g;

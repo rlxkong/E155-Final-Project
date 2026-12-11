@@ -29,7 +29,7 @@ module vga_top(
     logic        clk_pixel, locked;
     logic        timing_reset;
     logic [9:0]  x, y;
-    logic        hs, vs, video_on;	
+    logic        video_on;	
 	
 	logic [9:0]  player_posx, player_posy;
 	logic [11:0] countdown;
@@ -68,8 +68,8 @@ module vga_top(
         .reset_n(timing_reset),
         .x(x),
         .y(y),
-        .hsync(hs),
-        .vsync(vs),
+        .hsync(hsync),
+        .vsync(vsync),
         .video_on(video_on)
     );
 		
@@ -89,10 +89,7 @@ module vga_top(
 		.g(g),
 		.b(b)
 	);
-	
-	// assign hsync and vsync
-	assign hsync = hs;
-	assign vsync = vs;
+
 
 	// unpack the game state sent by the MCU
     assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639

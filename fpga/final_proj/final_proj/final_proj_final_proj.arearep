@@ -1,14 +1,15 @@
 ----------------------------------------------------------------------
 Report for cell vga_top.TECH
-Register bits:  141 of 5280 (2.670%)
+Register bits:  178 of 5280 (3.371%)
 I/O cells:      11
                                   Cell usage:
                                cell     count   Res Usage(%)
                               EBR_B         1          100.0
                                CCU2        53          100.0
-                            FD1P3XZ       141          100.0
+                            FD1P3XZ       178          100.0
                                  IB         5          100.0
-                               LUT4       332          100.0
+                              IOL_B         2          100.0
+                               LUT4       329          100.0
                               MAC16         1          100.0
                                  OB         6          100.0
                               PLL_B         1          100.0
@@ -17,6 +18,7 @@ SUB MODULES
                       fpga_maze_ram         1
                            fpga_spi         1
                        fpga_spi_top         1
+                      packet_parser         1
                              pll_25         1
 pll_25_ipgen_lscc_pll(DIVR="0",DIVF="66",DIVQ="5",FILTER_RANGE="1",PLLOUT_SELECT_PORTA="GENCLK",PLLOUT_SELECT_PORTB="GENCLK",FREQUENCY_PIN_REFERENCECLK="12.000000")         1
                       vga_countdown         1
@@ -28,92 +30,7 @@ vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10
                          vga_player         1
                        vga_renderer         1
                   vga_window_timing         1
-                              TOTAL       555
-----------------------------------------------------------------------
-Report for cell vga_renderer.v1
-Instance Path : driver
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2        31           58.5
-                            FD1P3XZ         4            2.8
-                               LUT4       197           59.3
-                              MAC16         1          100.0
-SUB MODULES
-                      vga_countdown         1
-vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-                       vga_game_end         1
-                           vga_maze         1
-                         vga_player         1
-                              TOTAL       240
-----------------------------------------------------------------------
-Report for cell vga_countdown.v1
-Instance Path : driver.timer
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                               LUT4        76           22.9
-SUB MODULES
-vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
-                              TOTAL        79
-----------------------------------------------------------------------
-Report for cell vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
-Instance Path : driver.timer.u_sec_tens
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                               LUT4        15            4.5
-                              TOTAL        15
-----------------------------------------------------------------------
-Report for cell vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
-Instance Path : driver.timer.u_sec_ones
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                               LUT4        10            3.0
-                              TOTAL        10
-----------------------------------------------------------------------
-Report for cell vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
-Instance Path : driver.timer.u_min
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                               LUT4        27            8.1
-                              TOTAL        27
-----------------------------------------------------------------------
-Report for cell vga_game_end.v1
-Instance Path : driver.message
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2         8           15.1
-                               LUT4        58           17.5
-                              TOTAL        66
-----------------------------------------------------------------------
-Report for cell vga_maze.v1
-Instance Path : driver.maze
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2         9           17.0
-                            FD1P3XZ         4            2.8
-                               LUT4        20            6.0
-                              MAC16         1          100.0
-                              TOTAL        34
-----------------------------------------------------------------------
-Report for cell vga_player.v1
-Instance Path : driver.dot
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2        10           18.9
-                               LUT4        30            9.0
-                              TOTAL        40
-----------------------------------------------------------------------
-Report for cell vga_window_timing.v1
-Instance Path : timing
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2        12           22.6
-                            FD1P3XZ        20           14.2
-                               LUT4        95           28.6
-                              TOTAL       127
+                              TOTAL       592
 ----------------------------------------------------------------------
 Report for cell clk_divider.v1
 Instance Path : pll
@@ -141,26 +58,113 @@ Instance Path : pll.pll_ip.lscc_pll_inst
                               PLL_B         1          100.0
                               TOTAL         1
 ----------------------------------------------------------------------
+Report for cell vga_window_timing.v1
+Instance Path : timing
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2        12           22.6
+                            FD1P3XZ        20           11.2
+                              IOL_B         2          100.0
+                               LUT4        73           22.2
+                              TOTAL       107
+----------------------------------------------------------------------
+Report for cell vga_renderer.v1
+Instance Path : driver
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2        31           58.5
+                            FD1P3XZ        41           23.0
+                               LUT4       210           63.8
+                              MAC16         1          100.0
+SUB MODULES
+                      vga_countdown         1
+vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+                       vga_game_end         1
+                           vga_maze         1
+                         vga_player         1
+                              TOTAL       290
+----------------------------------------------------------------------
+Report for cell vga_countdown.v1
+Instance Path : driver.timer
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                               LUT4        82           24.9
+SUB MODULES
+vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)         1
+                              TOTAL        85
+----------------------------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
+Instance Path : driver.timer.u_sec_tens
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                               LUT4        16            4.9
+                              TOTAL        16
+----------------------------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
+Instance Path : driver.timer.u_sec_ones
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                               LUT4        12            3.6
+                              TOTAL        12
+----------------------------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100).v1
+Instance Path : driver.timer.u_min
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                               LUT4        27            8.2
+                              TOTAL        27
+----------------------------------------------------------------------
+Report for cell vga_game_end.v1
+Instance Path : driver.message
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2         8           15.1
+                               LUT4        63           19.1
+                              TOTAL        71
+----------------------------------------------------------------------
+Report for cell vga_maze.v1
+Instance Path : driver.maze
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2         9           17.0
+                            FD1P3XZ         4            2.2
+                               LUT4        19            5.8
+                              MAC16         1          100.0
+                              TOTAL        33
+----------------------------------------------------------------------
+Report for cell vga_player.v1
+Instance Path : driver.dot
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2        10           18.9
+                               LUT4        28            8.5
+                              TOTAL        38
+----------------------------------------------------------------------
 Report for cell fpga_spi_top.v1
 Instance Path : spi
                                   Cell usage:
                                cell     count   Res Usage(%)
                               EBR_B         1          100.0
                                 FA2        10           18.9
-                            FD1P3XZ       117           83.0
-                               LUT4        27            8.1
+                            FD1P3XZ       117           65.7
+                               LUT4        26            7.9
 SUB MODULES
                       fpga_maze_ram         1
                            fpga_spi         1
+                      packet_parser         1
                               TOTAL       157
 ----------------------------------------------------------------------
 Report for cell fpga_spi.v1
 Instance Path : spi.spi_inst
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ        24           17.0
-                               LUT4        10            3.0
-                              TOTAL        34
+                            FD1P3XZ        24           13.5
+                               LUT4        11            3.3
+                              TOTAL        35
 ----------------------------------------------------------------------
 Report for cell fpga_maze_ram.v1
 Instance Path : spi.ram_inst
@@ -168,3 +172,12 @@ Instance Path : spi.ram_inst
                                cell     count   Res Usage(%)
                               EBR_B         1          100.0
                               TOTAL         1
+----------------------------------------------------------------------
+Report for cell packet_parser.v1
+Instance Path : spi.parser
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2        10           18.9
+                            FD1P3XZ        93           52.2
+                               LUT4        15            4.6
+                              TOTAL       118

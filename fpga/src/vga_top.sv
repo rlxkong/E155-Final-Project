@@ -21,13 +21,13 @@ module vga_top(
     logic        clk_pixel, locked;
     logic        timing_reset;
     logic [9:0]  x, y;
-    logic        hs, vs, video_on;	
+    logic        video_on;
 	
 	logic [9:0]  player_posx, player_posy;
 	logic [11:0] countdown;
 	logic [7:0]  flags; 		// place holder for win, pause, game over, etc.
 	
-	// SPI testing signals 
+	// SPI testing signals
 	logic [7:0]  vga_raddr, vga_rdata;
 	logic [39:0] game_state;	// {player_x[9:0], player_y[9:0], timer[7:0], flags[7:0]}
 	
@@ -50,7 +50,7 @@ module vga_top(
 		.vga_raddr(vga_raddr),
 		.vga_rdata(vga_rdata),
 		.game_state(game_state)
-	);	
+	);
 
     // instantiate pixel coordinates of scan
     vga_window_timing timing(
@@ -58,8 +58,8 @@ module vga_top(
         .reset_n(timing_reset),
         .x(x),
         .y(y),
-        .hsync(hs),
-        .vsync(vs),
+        .hsync(hsync),
+        .vsync(vsync),
         .video_on(video_on)
     );
 		
@@ -78,10 +78,6 @@ module vga_top(
 		.g(g),
 		.b(b)
 	);
-	
-	// assign hsync and vsync
-	assign hsync = hs;
-	assign vsync = vs;
 
 	// unpack game state from MCU
 	assign {player_posx, player_posy, countdown, game_flags} = game_state;

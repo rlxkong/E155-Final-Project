@@ -63,30 +63,26 @@
       <folder Name="lib">
         <file file_name="lib/adc.c" />
         <file file_name="lib/adc.h" />
+        <file file_name="lib/buttons.c" />
+        <file file_name="lib/buttons.h" />
         <file file_name="lib/countdown.c" />
         <file file_name="lib/countdown.h" />
+        <file file_name="lib/fpga.c" />
+        <file file_name="lib/fpga.h" />
         <file file_name="lib/game_end.c" />
         <file file_name="lib/game_end.h" />
         <file file_name="lib/joystick.c" />
         <file file_name="lib/joystick.h" />
         <file file_name="lib/maze.c" />
         <file file_name="lib/maze.h" />
+        <file file_name="lib/spi.c" />
+        <file file_name="lib/spi.h" />
         <file file_name="lib/spi_link.c">
           <configuration Name="Debug" build_exclude_from_build="Yes" />
         </file>
         <file file_name="lib/spi_test.c" />
         <file file_name="lib/spi_test.h" />
         <file file_name="lib/STM32L432KC.h" />
-        <file file_name="lib/STM32L432KC_FLASH.c" />
-        <file file_name="lib/STM32L432KC_FLASH.h" />
-        <file file_name="lib/STM32L432KC_GPIO.c" />
-        <file file_name="lib/STM32L432KC_GPIO.h" />
-        <file file_name="lib/STM32L432KC_RCC.c" />
-        <file file_name="lib/STM32L432KC_RCC.h" />
-        <file file_name="lib/STM32L432KC_SPI.c" />
-        <file file_name="lib/STM32L432KC_SPI.h" />
-        <file file_name="lib/STM32L432KC_TIM.c" />
-        <file file_name="lib/STM32L432KC_TIM.h" />
         <file file_name="lib/tick.c" />
         <file file_name="lib/tick.h" />
         <file file_name="lib/walls.c" />

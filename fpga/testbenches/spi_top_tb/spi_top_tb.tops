@@ -1,0 +1,3 @@
+vga_top,/,C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv
+fpga_spi_top_tb,/,C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv
+vga_state_test_top,/,C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv

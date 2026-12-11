@@ -6,7 +6,7 @@ Performance Grade:      High-Performance_1.2V
 PACKAGE:          SG48
 Package Status:                     Preliminary    Version 1.5
 
-Sun Dec  6 23:31:24 2026
+Thu Dec 10 14:32:56 2026
 
 Pinout by Port Name:
 +-----------+----------+--------------+-------+------------------------------------------+
@@ -15,14 +15,14 @@ Pinout by Port Name:
 | b         | 19/1     | LVCMOS33_OUT | PL22B | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
 | clk_12mhz | 20/1     | LVCMOS33_IN  | PL20B | DRIVE:NA IO_TYPE:LVCMOS33 PULLMODE:100K  |
 | g         | 21/1     | LVCMOS33_OUT | PL19B | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
-| hsync     | 47/2     | LVCMOS33_OUT | PL7A  | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
+| hsync     | 28/0     | LVCMOS33_OUT | PR18A | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
 | r         | 10/1     | LVCMOS33_OUT | PL17A | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
 | reset_n   | 43/0     | LVCMOS33_IN  | PR10A | DRIVE:NA IO_TYPE:LVCMOS33 PULLMODE:100K  |
 | spi_cs    | 6/1      | LVCMOS33_IN  | PL14B | DRIVE:NA IO_TYPE:LVCMOS33 PULLMODE:100K  |
 | spi_sck   | 11/1     | LVCMOS33_IN  | PL18A | DRIVE:NA IO_TYPE:LVCMOS33 PULLMODE:100K  |
 | spi_sdi   | 9/1      | LVCMOS33_IN  | PL16A | DRIVE:NA IO_TYPE:LVCMOS33 PULLMODE:100K  |
 | spi_sdo   | 4/2      | LVCMOS33_OUT | PL10A | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
-| vsync     | 46/2     | LVCMOS33_OUT | PL6A  | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
+| vsync     | 38/0     | LVCMOS33_OUT | PR9B  | DRIVE:8mA IO_TYPE:LVCMOS33 PULLMODE:NA   |
 +-----------+----------+--------------+-------+------------------------------------------+
 
 Vccio by Bank:
@@ -59,14 +59,14 @@ Pinout by Pin Number:
 | 25/0     |     unused, PULL:UP |            |              | PR20B |                  |
 | 26/0     |     unused, PULL:UP |            |              | PR19A |                  |
 | 27/0     |     unused, PULL:UP |            |              | PR19B |                  |
-| 28/0     |     unused, PULL:UP |            |              | PR18A |                  |
+| 28/0     | hsync               | LOCATED    | LVCMOS33_OUT | PR18A |                  |
 | 31/0     |     unused, PULL:UP |            |              | PR17B |                  |
 | 32/0     |     unused, PULL:UP |            |              | PR17A |                  |
 | 34/0     |     unused, PULL:UP |            |              | PR14B |                  |
 | 35/0     |     unused, PULL:UP |            |              | PR13B | GPLL_IN/PCLKT0_1 |
 | 36/0     |     unused, PULL:UP |            |              | PR10B |                  |
 | 37/0     |     unused, PULL:UP |            |              | PR14A | PCLKT0_0         |
-| 38/0     |     unused, PULL:UP |            |              | PR9B  |                  |
+| 38/0     | vsync               | LOCATED    | LVCMOS33_OUT | PR9B  |                  |
 | 39/0     |                     |            |              | PR5A  | RGB0             |
 | 40/0     |                     |            |              | PR6A  | RGB1             |
 | 41/0     |                     |            |              | PR7A  | RGB2             |
@@ -74,8 +74,8 @@ Pinout by Pin Number:
 | 43/0     | reset_n             | LOCATED    | LVCMOS33_IN  | PR10A |                  |
 | 44/2     |     unused, PULL:UP |            |              | PL7B  | PCLKT2_0         |
 | 45/2     |     unused, PULL:UP |            |              | PL8B  |                  |
-| 46/2     | vsync               | LOCATED    | LVCMOS33_OUT | PL6A  |                  |
-| 47/2     | hsync               | LOCATED    | LVCMOS33_OUT | PL7A  |                  |
+| 46/2     |     unused, PULL:UP |            |              | PL6A  |                  |
+| 47/2     |     unused, PULL:UP |            |              | PL7A  |                  |
 | 48/2     |     unused, PULL:UP |            |              | PL8A  |                  |
 | PL6B/2   |     unused, PULL:UP |            |              | PL6B  |                  |
 | PL9B/2   |     unused, PULL:UP |            |              | PL9B  |                  |
@@ -102,14 +102,14 @@ Locate Constraints for each Pin:
 ldc_set_location -site {19} [ get_ports {b} ]
 ldc_set_location -site {20} [ get_ports {clk_12mhz} ]
 ldc_set_location -site {21} [ get_ports {g} ]
-ldc_set_location -site {47} [ get_ports {hsync} ]
+ldc_set_location -site {28} [ get_ports {hsync} ]
 ldc_set_location -site {10} [ get_ports {r} ]
 ldc_set_location -site {43} [ get_ports {reset_n} ]
 ldc_set_location -site {6} [ get_ports {spi_cs} ]
 ldc_set_location -site {11} [ get_ports {spi_sck} ]
 ldc_set_location -site {9} [ get_ports {spi_sdi} ]
 ldc_set_location -site {4} [ get_ports {spi_sdo} ]
-ldc_set_location -site {46} [ get_ports {vsync} ]
+ldc_set_location -site {38} [ get_ports {vsync} ]
 
 
 
@@ -117,5 +117,5 @@ ldc_set_location -site {46} [ get_ports {vsync} ]
 
 Copyright (c) 2002-2024 Lattice Semiconductor Corporation,  All rights reserved.
 
-Sun Dec  6 23:31:24 2026
+Thu Dec 10 14:32:56 2026
 

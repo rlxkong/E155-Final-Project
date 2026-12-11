@@ -1,0 +1,124 @@
+# //  Questa Lattice OEM Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# do C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/testbenches/spi_top_tb/spi_top_tb.vdo
+# ** Note: (qrun-220) 'C:/lscc/radiant/2026.1/questasim/win64/../modelsim.ini' is used as the ini file.
+# Creating library 'qrun.out/work'.
+# Questa Lattice OEM Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# 
+# 
+# Start time: 11:20:07 on Dec 10,2026
+# 
+# vlog -reportprogress 300 -L work -sv -L pmi_work -L ovi_ice40up C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/clk_divider.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_top.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_window_timing.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/pll_25/rtl/pll_25.v C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_countdown.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_digit_display.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_player.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_renderer.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_maze_ram.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_maze.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_game_end.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/fpga_spi_top_tb.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test.sv C:/Users/rkong/Documents/GitHub/E155-Final-Project/fpga/final_proj/source/vga_test_top.sv -work qrun.out/work -statslog qrun.out/stats_log -csession=incr 
+# 
+# ** Note: (vlog-220) 'C:/lscc/radiant/2026.1/questasim/win64/../modelsim.ini' is used as the ini file.
+# 
+# -- Compiling module clk_divider
+# 
+# -- Compiling module vga_top
+# 
+# -- Compiling module vga_window_timing
+# 
+# -- Compiling module pll_25
+# 
+# -- Compiling module pll_25_ipgen_lscc_pll
+# 
+# -- Compiling module vga_countdown
+# 
+# -- Compiling module vga_digit_display
+# 
+# -- Compiling module vga_player
+# 
+# -- Compiling module vga_renderer
+# 
+# -- Compiling module fpga_maze_ram
+# 
+# -- Compiling module fpga_spi
+# 
+# -- Compiling module fpga_spi_top
+# 
+# -- Compiling module vga_maze
+# 
+# -- Compiling module vga_game_end
+# 
+# -- Compiling module fpga_spi_top_tb
+# 
+# -- Compiling module vga_state_test
+# 
+# -- Compiling module vga_state_test_top
+# 
+# 
+# 
+# Top level modules:
+# 
+# 	vga_top
+# 
+# 	fpga_spi_top_tb
+# 
+# 	vga_state_test_top
+# 
+# End time: 11:20:07 on Dec 10,2026, Elapsed time: 0:00:00
+# 
+# Errors: 0, Warnings: 0
+# 
+# Questa Lattice OEM Edition-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+# 
+# 
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# 
+# Start time: 11:20:07 on Dec 10,2026
+# 
+# vopt -reportprogress 300 -L work "+acc" "+noacc+pmi_work.*" "+noacc+ovi_ice40up.*" -L pmi_work -L ovi_ice40up fpga_spi_top_tb -suppress vopt-7033 -work qrun.out/work -statslog qrun.out/stats_log -csession=incr -o qrun_opt -csessionid=3 
+# 
+# ** Note: (vopt-220) 'C:/lscc/radiant/2026.1/questasim/win64/../modelsim.ini' is used as the ini file.
+# 
+# 
+# 
+# Top level modules:
+# 
+# 	fpga_spi_top_tb
+# 
+# 
+# 
+# Analyzing design...
+# 
+# -- Loading module fpga_spi_top_tb
+# 
+# -- Loading module fpga_spi_top
+# 
+# -- Loading module fpga_spi
+# 
+# -- Loading module fpga_maze_ram
+# 
+# ** Warning: (vopt-2108) Cannot find module '*' specified in +noacc option.
+# 
+# ** Warning: (vopt-2108) Cannot find module '*' specified in +noacc option.
+# 
+# Optimizing 4 design-units (inlining 0/4 module instances):
+# 
+# -- Optimizing module fpga_spi_top_tb(fast)
+# 
+# -- Optimizing module fpga_spi(fast)
+# 
+# -- Optimizing module fpga_spi_top(fast)
+# 
+# -- Optimizing module fpga_maze_ram(fast)
+# 
+# Optimized design name is qrun_opt
+# 
+# End time: 11:20:08 on Dec 10,2026, Elapsed time: 0:00:01
+# 
+# Errors: 0, Warnings: 3
+# 
+vsim -L work -L pmi_work -L ovi_ice40up -lib qrun.out/work -wlf vsim.wlf -gui -do {view wave} -do {add wave /*} -do {run -all} -statslog qrun.out/stats_log qrun_opt -suppress vsim-7033,vsim-8630,3009,3389 -appendlog -l qrun.log
