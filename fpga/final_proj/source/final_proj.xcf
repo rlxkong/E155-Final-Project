@@ -19,7 +19,7 @@
 				<BScanVal>0</BScanVal>
 			</Bypass>
 			<File>../../final_proj/final_proj_final_proj.bin</File>
-			<FileTime>12/09/26 21:59:29</FileTime>
+			<FileTime>12/10/26 14:33:07</FileTime>
 			<JedecChecksum>0xE9B1</JedecChecksum>
 			<MemoryType>External SPI Flash Memory (SPI FLASH)</MemoryType>
 			<Operation>Erase,Program,Verify</Operation>

@@ -8,7 +8,7 @@ Package: SG48
 Performance Grade:  High-Performance_1.2V
 
 Mapper:    version Radiant Software (64-bit) 2026.1.0.37.0
-Mapped on: Thu Dec 10 11:18:25 2026
+Mapped on: Thu Dec 10 14:32:48 2026
 
 Design Information
 ------------------
@@ -24,8 +24,8 @@ Design Summary
 
    Number of slice registers: 178 out of  5280 (3%)
    Number of I/O registers:      2 out of   117 (2%)
-   Number of LUT4s:           553 out of  5280 (10%)
-      Number of logic LUT4s:             317
+   Number of LUT4s:           568 out of  5280 (11%)
+      Number of logic LUT4s:             332
       Number of inserted feedthru LUT4s: 130
       Number of ripple logic:             53 (106 LUT4s)
    Number of IO sites used:   11 out of 39 (28%)
@@ -50,16 +50,16 @@ Design Summary
    Number of EBRs:             1 out of 30 (3%)
    Number of PLLs:             1 out of 1 (100%)
    Number of Clocks:  3
+      Net clk_12mhz_c: 1 loads, 1 rising, 0 falling (Driver: Port clk_12mhz)
       Net clk_pixel: 155 loads, 155 rising, 0 falling (Driver: Pin
      pll.pll_ip.lscc_pll_inst.u_PLL_B/OUTGLOBAL)
-      Net clk_12mhz_c: 1 loads, 1 rising, 0 falling (Driver: Port clk_12mhz)
       Net spi_sck_c: 19 loads, 19 rising, 0 falling (Driver: Port spi_sck)
    Number of Clock Enables:  10
-      Net driver.n2056: 34 loads, 34 SLICEs
       Net spi_sdo_pad.vcc: 3 loads, 0 SLICEs
-      Net n2092: 5 loads, 5 SLICEs
-      Net n1516: 5 loads, 5 SLICEs
-      Net spi.n226: 34 loads, 34 SLICEs
+      Net n1522: 5 loads, 5 SLICEs
+      Net driver.n2046: 34 loads, 34 SLICEs
+      Net spi.spi_inst.n2047: 8 loads, 8 SLICEs
+      Net spi.n2085: 5 loads, 5 SLICEs
 
                                     Page 1
 
@@ -69,29 +69,29 @@ Design Summary
 
 Design Summary (cont)
 ---------------------
-      Net spi.n228: 34 loads, 34 SLICEs
-      Net spi.n2093: 8 loads, 8 SLICEs
-      Net spi.n224: 5 loads, 5 SLICEs
+      Net spi.n2087: 8 loads, 8 SLICEs
+      Net spi.n234: 34 loads, 34 SLICEs
+      Net spi.n232: 5 loads, 5 SLICEs
       Net spi.ram_we: 1 loads, 0 SLICEs
-      Net spi.spi_inst.n2057: 8 loads, 8 SLICEs
+      Net spi.parser.n236: 34 loads, 34 SLICEs
    Number of LSRs:  6
-      Net n2074: 3 loads, 3 SLICEs
-      Net n2075: 2 loads, 2 SLICEs
-      Net cs_sync[1]: 13 loads, 13 SLICEs
       Net timing_reset: 5 loads, 5 SLICEs
-      Net n1516: 2 loads, 2 SLICEs
+      Net n1522: 2 loads, 2 SLICEs
+      Net n2065: 2 loads, 2 SLICEs
+      Net n2064: 3 loads, 3 SLICEs
       Pin spi_cs: 19 loads, 19 SLICEs (Net: spi_cs_c)
+      Net spi.cs_sync[1]: 13 loads, 13 SLICEs
    Top 10 highest fanout non-clock nets:
       Net spi_sdo_pad.vcc: 38 loads
-      Net driver.n2056: 34 loads
-      Net spi.n226: 34 loads
-      Net spi.n228: 34 loads
-      Net tile_y_0__N_198: 25 loads
+      Net driver.n2046: 34 loads
+      Net spi.n234: 34 loads
+      Net spi.parser.n236: 34 loads
+      Net tile_y_0__N_195: 32 loads
+      Net x[9]: 27 loads
+      Net x[5]: 22 loads
+      Net x[3]: 21 loads
+      Net x[6]: 21 loads
       Net spi_cs_c: 20 loads
-      Net x[4]: 19 loads
-      Net y[4]: 19 loads
-      Net y[5]: 19 loads
-      Net y[8]: 19 loads
 
 
 
@@ -183,14 +183,14 @@ PLL 1:                                 Pin/Node Value
 ASIC Components
 ---------------
 
-Instance Name: driver/maze/mult_20
-         Type: DSP
+Instance Name: pll/pll_ip/lscc_pll_inst/u_PLL_B
+         Type: PLL
 Instance Name: timing/hsync
          Type: IOLOGIC
 Instance Name: timing/vsync
          Type: IOLOGIC
-Instance Name: pll/pll_ip/lscc_pll_inst/u_PLL_B
-         Type: PLL
+Instance Name: driver/maze/mult_20
+         Type: DSP
 Instance Name: spi/ram_inst/ram_waddr_0__I_0
          Type: EBR
 
@@ -213,7 +213,7 @@ Run Time and Memory Usage
    Total CPU Time: 0 secs
    Total REAL Time: 0 secs
    Peak Memory Usage: 73 MB
-Checksum -- map: c95211361c6550f24148dad973a17c343841715f
+Checksum -- map: 5a88a0ca4cbecdd9963ced19a70d06f6eb5605de
 
 
 

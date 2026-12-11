@@ -53,7 +53,7 @@ module vga_game_end(
     assign ry = y - TEXT_Y0;
     assign in_text_area = show && (x >= text_x0) && (rx < 10'd512) &&
                           (y >= TEXT_Y0) && (ry < 10'd64);
-
+	// gives letter 0-7 based on ch
     assign letter = rx[8:6];          // 64 px per letter cell
     assign fcol   = rx[5:3];          // 8 px per font pixel
     assign frow   = ry[5:3];
@@ -62,14 +62,26 @@ module vga_game_end(
     always_comb begin
         if (game_mode == MODE_WON) begin
             case (letter)                       // "YOU WIN "
-                3'd0: ch = C_Y;  3'd1: ch = C_O;  3'd2: ch = C_U;  3'd3: ch = C_SPACE;
-                3'd4: ch = C_W;  3'd5: ch = C_I;  3'd6: ch = C_N;  default: ch = C_SPACE;
+                3'd0: ch = C_Y;  
+				3'd1: ch = C_O;  
+				3'd2: ch = C_U;  
+				3'd3: ch = C_SPACE;
+                3'd4: ch = C_W;  
+				3'd5: ch = C_I;  
+				3'd6: ch = C_N;  
+				default: ch = C_SPACE;
             endcase
         end
         else begin
             case (letter)                       // "YOU LOSE"
-                3'd0: ch = C_Y;  3'd1: ch = C_O;  3'd2: ch = C_U;  3'd3: ch = C_SPACE;
-                3'd4: ch = C_L;  3'd5: ch = C_O;  3'd6: ch = C_S;  default: ch = C_E;
+                3'd0: ch = C_Y;  
+				3'd1: ch = C_O;  
+				3'd2: ch = C_U;  
+				3'd3: ch = C_SPACE;
+                3'd4: ch = C_L;  
+				3'd5: ch = C_O;  
+				3'd6: ch = C_S;  
+				default: ch = C_E;
             endcase
         end
     end
@@ -79,49 +91,94 @@ module vga_game_end(
         font_row = 5'b00000;
         case (ch)
             C_Y: case (frow)
-                     3'd0: font_row = 5'b10001; 3'd1: font_row = 5'b10001; 3'd2: font_row = 5'b01010;
-                     3'd3: font_row = 5'b00100; 3'd4: font_row = 5'b00100; 3'd5: font_row = 5'b00100;
-                     3'd6: font_row = 5'b00100; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b10001; 
+					 3'd1: font_row = 5'b10001; 
+					 3'd2: font_row = 5'b01010;
+                     3'd3: font_row = 5'b00100; 
+					 3'd4: font_row = 5'b00100; 
+					 3'd5: font_row = 5'b00100;
+                     3'd6: font_row = 5'b00100; 
+					 default: font_row = 5'b00000;
                  endcase
             C_O: case (frow)
-                     3'd0: font_row = 5'b01110; 3'd1: font_row = 5'b10001; 3'd2: font_row = 5'b10001;
-                     3'd3: font_row = 5'b10001; 3'd4: font_row = 5'b10001; 3'd5: font_row = 5'b10001;
-                     3'd6: font_row = 5'b01110; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b01110; 
+					 3'd1: font_row = 5'b10001; 
+					 3'd2: font_row = 5'b10001;
+                     3'd3: font_row = 5'b10001; 
+					 3'd4: font_row = 5'b10001; 
+					 3'd5: font_row = 5'b10001;
+                     3'd6: font_row = 5'b01110; 
+					 default: font_row = 5'b00000;
                  endcase
             C_U: case (frow)
-                     3'd0: font_row = 5'b10001; 3'd1: font_row = 5'b10001; 3'd2: font_row = 5'b10001;
-                     3'd3: font_row = 5'b10001; 3'd4: font_row = 5'b10001; 3'd5: font_row = 5'b10001;
-                     3'd6: font_row = 5'b01110; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b10001; 
+					 3'd1: font_row = 5'b10001; 
+					 3'd2: font_row = 5'b10001;
+                     3'd3: font_row = 5'b10001; 
+					 3'd4: font_row = 5'b10001; 
+					 3'd5: font_row = 5'b10001;
+                     3'd6: font_row = 5'b01110; 
+					 default: font_row = 5'b00000;
                  endcase
             C_W: case (frow)
-                     3'd0: font_row = 5'b10001; 3'd1: font_row = 5'b10001; 3'd2: font_row = 5'b10001;
-                     3'd3: font_row = 5'b10101; 3'd4: font_row = 5'b10101; 3'd5: font_row = 5'b10101;
-                     3'd6: font_row = 5'b01010; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b10001; 
+					 3'd1: font_row = 5'b10001; 
+					 3'd2: font_row = 5'b10001;
+                     3'd3: font_row = 5'b10101; 
+					 3'd4: font_row = 5'b10101; 
+					 3'd5: font_row = 5'b10101;
+                     3'd6: font_row = 5'b01010; 
+					 default: font_row = 5'b00000;
                  endcase
             C_I: case (frow)
-                     3'd0: font_row = 5'b01110; 3'd1: font_row = 5'b00100; 3'd2: font_row = 5'b00100;
-                     3'd3: font_row = 5'b00100; 3'd4: font_row = 5'b00100; 3'd5: font_row = 5'b00100;
-                     3'd6: font_row = 5'b01110; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b01110; 
+					 3'd1: font_row = 5'b00100; 
+					 3'd2: font_row = 5'b00100;
+                     3'd3: font_row = 5'b00100; 
+					 3'd4: font_row = 5'b00100; 
+					 3'd5: font_row = 5'b00100;
+                     3'd6: font_row = 5'b01110; 
+					 default: font_row = 5'b00000;
                  endcase
             C_N: case (frow)
-                     3'd0: font_row = 5'b10001; 3'd1: font_row = 5'b11001; 3'd2: font_row = 5'b10101;
-                     3'd3: font_row = 5'b10011; 3'd4: font_row = 5'b10001; 3'd5: font_row = 5'b10001;
-                     3'd6: font_row = 5'b10001; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b10001; 
+					 3'd1: font_row = 5'b11001; 
+					 3'd2: font_row = 5'b10101;
+                     3'd3: font_row = 5'b10011; 
+					 3'd4: font_row = 5'b10001; 
+					 3'd5: font_row = 5'b10001;
+                     3'd6: font_row = 5'b10001; 
+					 default: font_row = 5'b00000;
                  endcase
             C_L: case (frow)
-                     3'd0: font_row = 5'b10000; 3'd1: font_row = 5'b10000; 3'd2: font_row = 5'b10000;
-                     3'd3: font_row = 5'b10000; 3'd4: font_row = 5'b10000; 3'd5: font_row = 5'b10000;
-                     3'd6: font_row = 5'b11111; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b10000; 
+					 3'd1: font_row = 5'b10000; 
+					 3'd2: font_row = 5'b10000;
+                     3'd3: font_row = 5'b10000; 
+					 3'd4: font_row = 5'b10000; 
+					 3'd5: font_row = 5'b10000;
+                     3'd6: font_row = 5'b11111; 
+					 default: font_row = 5'b00000;
                  endcase
             C_S: case (frow)
-                     3'd0: font_row = 5'b01111; 3'd1: font_row = 5'b10000; 3'd2: font_row = 5'b10000;
-                     3'd3: font_row = 5'b01110; 3'd4: font_row = 5'b00001; 3'd5: font_row = 5'b00001;
-                     3'd6: font_row = 5'b11110; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b01111; 
+					 3'd1: font_row = 5'b10000; 
+					 3'd2: font_row = 5'b10000;
+                     3'd3: font_row = 5'b01110; 
+					 3'd4: font_row = 5'b00001; 
+					 3'd5: font_row = 5'b00001;
+                     3'd6: font_row = 5'b11110; 
+					 default: font_row = 5'b00000;
                  endcase
             C_E: case (frow)
-                     3'd0: font_row = 5'b11111; 3'd1: font_row = 5'b10000; 3'd2: font_row = 5'b10000;
-                     3'd3: font_row = 5'b11110; 3'd4: font_row = 5'b10000; 3'd5: font_row = 5'b10000;
-                     3'd6: font_row = 5'b11111; default: font_row = 5'b00000;
+                     3'd0: font_row = 5'b11111; 
+					 3'd1: font_row = 5'b10000; 
+					 3'd2: font_row = 5'b10000;
+                     3'd3: font_row = 5'b11110; 
+					 3'd4: font_row = 5'b10000; 
+					 3'd5: font_row = 5'b10000;
+                     3'd6: font_row = 5'b11111; 
+					 default: font_row = 5'b00000;
                  endcase
             default: font_row = 5'b00000;            // space
         endcase

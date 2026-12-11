@@ -30,7 +30,7 @@ module vga_maze (
     logic [10:0] tile_idx;              // tile number (0-1199)
     logic [2:0]  bit_idx;               // tile's bit in the byte
 
-    // RAM data comes back 1 clkl late, so address it with the next pixel
+    // RAM data comes back 1 clk late, so address it with the next pixel
     assign x_next  = (x == 10'd799) ? 10'd0 : (x + 10'd1);
     assign y_next  = (x == 10'd799) ? ((y == 10'd524) ? 10'd0 : (y + 10'd1)) : y;
     assign in_maze  = (x_next >= MAZE_X0) && (x_next < MAZE_X1);   // inside the 624 px maze area

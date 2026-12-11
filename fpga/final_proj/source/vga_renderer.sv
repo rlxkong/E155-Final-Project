@@ -39,6 +39,8 @@ module vga_renderer(
 	// Copy the inputs once per frame, on the first pixel of vertical blanking (line 480).
 	// Nothing visible is drawn then, so the whole next frame uses one dot position,
 	// timer and mode, and nothing tears.
+	// Occurs during vertical blanking to ensure that tearing doesn't occur because of the
+	// MCU sending a SPI packet mid drawing
 	always_ff @(posedge clk) begin
 		if (x == 10'd0 && y == 10'd480) begin
 			frame_px   <= player_x;
