@@ -37,9 +37,10 @@ uint8_t isWallTile(int col, int row);
 // 1 if a DOT_SIZE x DOT_SIZE dot with top-left corner (px, py) overlaps any wall tile
 uint8_t dotHitsWall(int px, int py);
 
-// Move the dot along one axis by v pixels, stopping flush against a wall
-void moveDotX(PlayerState *state, int16_t v);
-void moveDotY(PlayerState *state, int16_t v);
+// Move the dot along one axis by v pixels, stopping flush against a wall.
+// Returns 1 if a wall stopped it (used for losing lives).
+uint8_t moveDotX(PlayerState *state, int16_t v);
+uint8_t moveDotY(PlayerState *state, int16_t v);
 
 // 1 if any part of the dot is on the goal tile
 uint8_t dotAtGoal(const PlayerState *state);

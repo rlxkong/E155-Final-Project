@@ -69,7 +69,7 @@ static int16_t computeVelocity(uint16_t adc_val, uint16_t center) {
     return (int16_t)((d < 0) ? -speed : speed);
 }
 
-void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
+uint8_t joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
     uint32_t sum_x = 0;
     uint32_t sum_y = 0;
 
@@ -98,9 +98,10 @@ void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
     int16_t old_y = state->dot_y;
 #endif
 
-    moveDotX(state, vel_x);
+    // Remember whether either axis ran into a wall (game_end.c takes a life for it)
+    uint8_t hit = moveDotX(state, vel_x);
     if (enable_y_axis) {
-        moveDotY(state, vel_y);
+        hit |= moveDotY(state, vel_y);
     }
 
 #if JOY_DEBUG
@@ -121,4 +122,21 @@ void joystickUpdate(PlayerState *state, uint8_t enable_y_axis) {
                state->dot_x, state->dot_y);
     }
 #endif
+
+    return hit;
+}
+
+// Menu: -1 / 0 / +1 per stick, only when pushed well past the dead zone (JOY_FLICK counts).
+// Uses the same sign as computeVelocity, so "right" in the menu is the way the dot goes right.
+void joystickReadDirections(int8_t *p1_dir, int8_t *p2_dir) {
+    uint32_t sum_x = 0, sum_y = 0;
+    for (int i = 0; i < 4; i++) {
+        sum_x += adcRead(JOY_X_CH);
+        sum_y += adcRead(JOY_Y_CH);
+    }
+    int32_t dx = (int32_t)(sum_x >> 2) - center_x;
+    int32_t dy = (int32_t)(sum_y >> 2) - center_y;
+
+    *p1_dir = (dx > JOY_FLICK) ? 1 : (dx < -JOY_FLICK) ? -1 : 0;
+    *p2_dir = (dy > JOY_FLICK) ? 1 : (dy < -JOY_FLICK) ? -1 : 0;
 }

@@ -30,26 +30,23 @@ int main(void) {
     buttons_init();
 
     PlayerState player;
-    GameStatus game = {0};          // mode, time left, button state (game_end.c)
-
-    // Load the 150-byte maze into the FPGA's Block RAM at startup (or on restart)
-    fpga_load_maze(maze_level1);
-    printf("maze sent\n");             // 3. if missing, it's stuck in SPI
+    GameStatus game = {0};          // mode, time left, lives, menu state (game_end.c)
 
     countdownInit();                // TIM7, stopped (restart)
     tickInit();                     // TIM6, 60 Hz
     printf("timers started\n");
 
     gameStart(&game, &player);      // dot to start, timer to 2:00, countdown running
+    printf("maze sent\n");             // 3. if missing, it's stuck in SPI
+    gameEnterMenu(&game, &player);
 
     while (1) {
         while(!tickTake());         // wait for the 60Hz tick
         
 
-        // move the dot, check win/lose, handle restarts
+        // menu, move the dot, check win/lose, handle restarts
         gameUpdate(&game, &player, button_down());
 
-        // every tick send the dot position, time, and mode to FPGA
-        fpga_send_game_state((uint16_t)player.dot_x, (uint16_t)player.dot_y, game.seconds_left, game.mode);
-    }
+        // every tick send the dot position, time, level, lives, and mode to FPGA
+        fpga_send_game_state(gameDotX(&game, &player), (uint16_t)player.dot_y, game.seconds_left, game.level + 1, gameLivesField(&game), game.mode);
 }

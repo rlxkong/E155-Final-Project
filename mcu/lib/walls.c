@@ -64,23 +64,27 @@ uint8_t dotHitsWall(int px, int py) {
 // Step one pixel at a time toward the target; stop on the last pixel that was clear.
 // That leaves the dot touching the wall instead of stopping up to 3 px short of it.
 // handles hitting the wall in the x-axis
-void moveDotX(PlayerState *state, int16_t v) {
+// returns 1 if a wall stopped the dot this tick (used for losing lives)
+uint8_t moveDotX(PlayerState *state, int16_t v) {
     // sets direction if pos go right, if neg go left
     int16_t step = (v > 0) ? 1 : -1;
     for (int16_t i = 0; i != v; i += step) {
         // checks next pixel where if it is a wall the dot stops
-        if (dotHitsWall(state->dot_x + step, state->dot_y)) return;
+        if (dotHitsWall(state->dot_x + step, state->dot_y)) return 1;
         state->dot_x += step;
     }
+    return 0;
 }
 
 // handles hitting the wall in the y-axis
-void moveDotY(PlayerState *state, int16_t v) {
+// returns 1 if a wall stopped the dot this tick (used for losing lives)
+uint8_t moveDotY(PlayerState *state, int16_t v) {
     int16_t step = (v > 0) ? 1 : -1;
     for (int16_t i = 0; i != v; i += step) {
-        if (dotHitsWall(state->dot_x, state->dot_y + step)) return;
+        if (dotHitsWall(state->dot_x, state->dot_y + step)) return 1;
         state->dot_y += step;
     }
+    return 0;
 }
 
 // checks if dot reached goal
