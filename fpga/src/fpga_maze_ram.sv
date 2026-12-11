@@ -17,7 +17,8 @@ module fpga_maze_ram (
 
     always_ff @(posedge clk) begin
         if (we)
-            mem[waddr] <= wdata;
-        rdata <= mem[raddr];       // Synchronous read infers iCE40 EBR
+            mem[waddr] <= wdata;	// MCU writes into RAM
+		// FPGA reads from RAM
+        rdata <= mem[raddr];       	// Synchronous read infers iCE40 EBR
     end
 endmodule

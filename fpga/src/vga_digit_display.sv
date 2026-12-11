@@ -1,21 +1,24 @@
 // Emily Ing & Rebecca Kong
 // eing@g.hmc.edu & rkong@g.hmc.edu
 // Date of creation: 11/16/2026
-// Summary: Reusable single 7-segment digit renderer (25px wide x 45px tall)
+// Summary: Reusable single 7-segment digit renderer. Size is set by parameters W, H, T;
+//          the defaults (25px wide x 45px tall, 5px strokes) draw the same digit as before
 
 module vga_digit_display #(
     parameter logic [9:0] X0 = 10'd0,
-    parameter logic [9:0] Y0 = 10'd0
-)(
-    input  logic [9:0] x,
+    parameter logic [9:0] Y0 = 10'd0,
+    parameter logic [9:0] W = 10'd25,       // digit width
+    parameter logic [9:0] H = 10'd45,       // digit height
+    parameter logic [9:0] T = 10'd5        // digit thickeness
+	)(
+	input  logic [9:0] x,
     input  logic [9:0] y,
     input  logic [3:0] digit,
     output logic       pixel_on
-);
+); 
 
-    localparam logic [9:0] W = 10'd25; // Digit width
-    localparam logic [9:0] H = 10'd45; // Digit height
-    localparam logic [9:0] T = 10'd5;  // Stroke thickness
+    // Middle stroke sits halfway down: rows MID... MID+T-1
+    localparam logic [9:0] MID = (H - T) >> 1;		// middle point is halfway between
 
     logic [6:0] seg;
     logic seg_a, seg_b, seg_c, seg_d, seg_e, seg_f, seg_g;
@@ -36,13 +39,13 @@ module vga_digit_display #(
         endcase
     end
 
-    assign seg_a = (x >= X0)         && (x < X0 + W)     && (y >= Y0)          && (y < Y0 + T);      // Top
-    assign seg_b = (x >= X0 + W - T) && (x < X0 + W)     && (y >= Y0)          && (y < Y0 + 10'd25); // Top-right
-    assign seg_c = (x >= X0 + W - T) && (x < X0 + W)     && (y >= Y0 + 10'd20) && (y < Y0 + H);      // Bottom-right
-    assign seg_d = (x >= X0)         && (x < X0 + W)     && (y >= Y0 + H - T)  && (y < Y0 + H);      // Bottom
-    assign seg_e = (x >= X0)         && (x < X0 + T)     && (y >= Y0 + 10'd20) && (y < Y0 + H);      // Bottom-left
-    assign seg_f = (x >= X0)         && (x < X0 + T)     && (y >= Y0)          && (y < Y0 + 10'd25); // Top-left
-    assign seg_g = (x >= X0)         && (x < X0 + W)     && (y >= Y0 + 10'd20) && (y < Y0 + 10'd25); // Middle
+    assign seg_a = (x >= X0)         && (x < X0 + W)     && (y >= Y0)          && (y < Y0 + T);        // Top
+    assign seg_b = (x >= X0 + W - T) && (x < X0 + W)     && (y >= Y0)          && (y < Y0 + MID + T);  // Top-right
+    assign seg_c = (x >= X0 + W - T) && (x < X0 + W)     && (y >= Y0 + MID)    && (y < Y0 + H);        // Bottom-right
+    assign seg_d = (x >= X0)         && (x < X0 + W)     && (y >= Y0 + H - T)  && (y < Y0 + H);        // Bottom
+    assign seg_e = (x >= X0)         && (x < X0 + T)     && (y >= Y0 + MID)     && (y < Y0 + H);       // Bottom-left
+    assign seg_f = (x >= X0)         && (x < X0 + T)     && (y >= Y0)          && (y < Y0 + MID + T);  // Top-left
+    assign seg_g = (x >= X0)         && (x < X0 + W)     && (y >= Y0 + MID)     && (y < Y0 + MID + T); // Middle
 
     assign pixel_on = (seg[6] & seg_a) | (seg[5] & seg_b) | (seg[4] & seg_c) |
                       (seg[3] & seg_d) | (seg[2] & seg_e) | (seg[1] & seg_f) |
