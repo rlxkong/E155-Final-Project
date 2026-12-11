@@ -1,0 +1,151 @@
+---------------------------------------------------
+Report for cell vga_top
+   Instance path: vga_top
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	        537        100.0
+                               LUTGATE	        431        100.0
+                                LUTCCU	        106        100.0
+                                 IOBUF	         11        100.0
+                                PFUREG	        141        100.0
+                                   EBR	          1        100.0
+                                   DSP	          1        100.0
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+                           clk_divider	          1         0.0
+                          fpga_spi_top	          1         8.6
+                          vga_renderer	          1        47.5
+                     vga_window_timing	          1        21.6
+---------------------------------------------------
+Report for cell vga_renderer
+   Instance path: vga_top/driver
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	        255        47.5
+                               LUTGATE	        193        44.8
+                                LUTCCU	         62        58.5
+                                PFUREG	          4         2.8
+                                   DSP	          1        100.0
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+                         vga_countdown	          1        14.2
+                          vga_game_end	          1        13.0
+                              vga_maze	          1         7.1
+                            vga_player	          1         9.3
+---------------------------------------------------
+Report for cell vga_countdown
+   Instance path: vga_top/driver/timer
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         76        14.2
+                               LUTGATE	         76        17.6
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)	          1         5.0
+vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)	          1         2.8
+vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)	          1         1.9
+---------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1001001000,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)
+   Instance path: vga_top/driver/timer/u_sec_tens
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         15         2.8
+                               LUTGATE	         15         3.5
+---------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1001100100,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)
+   Instance path: vga_top/driver/timer/u_sec_ones
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         10         1.9
+                               LUTGATE	         10         2.3
+---------------------------------------------------
+Report for cell vga_digit_display(X0=10'b1000100010,Y0=10'b01000,W=10'b010100,H=10'b0100000,T=10'b0100)
+   Instance path: vga_top/driver/timer/u_min
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         27         5.0
+                               LUTGATE	         27         6.3
+---------------------------------------------------
+Report for cell vga_game_end
+   Instance path: vga_top/driver/message
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         70        13.0
+                               LUTGATE	         54        12.5
+                                LUTCCU	         16        15.1
+---------------------------------------------------
+Report for cell vga_maze
+   Instance path: vga_top/driver/maze
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         38         7.1
+                               LUTGATE	         20         4.6
+                                LUTCCU	         18        17.0
+                                PFUREG	          4         2.8
+                                   DSP	          1        100.0
+---------------------------------------------------
+Report for cell vga_player
+   Instance path: vga_top/driver/dot
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         50         9.3
+                               LUTGATE	         30         7.0
+                                LUTCCU	         20        18.9
+---------------------------------------------------
+Report for cell vga_window_timing
+   Instance path: vga_top/timing
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	        116        21.6
+                               LUTGATE	         92        21.3
+                                LUTCCU	         24        22.6
+                                PFUREG	         20        14.2
+---------------------------------------------------
+Report for cell clk_divider
+   Instance path: vga_top/pll
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+                                pll_25	          1         0.0
+---------------------------------------------------
+Report for cell pll_25
+   Instance path: vga_top/pll/pll_ip
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+pll_25_ipgen_lscc_pll(DIVR="0",DIVF="66",DIVQ="5",FILTER_RANGE="1",PLLOUT_SELECT_PORTA="GENCLK",PLLOUT_SELECT_PORTB="GENCLK",FREQUENCY_PIN_REFERENCECLK="12.000000")	          1         0.0
+---------------------------------------------------
+Report for cell pll_25_ipgen_lscc_pll(DIVR="0",DIVF="66",DIVQ="5",FILTER_RANGE="1",PLLOUT_SELECT_PORTA="GENCLK",PLLOUT_SELECT_PORTB="GENCLK",FREQUENCY_PIN_REFERENCECLK="12.000000")
+   Instance path: vga_top/pll/pll_ip/lscc_pll_inst
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+---------------------------------------------------
+Report for cell fpga_spi_top
+   Instance path: vga_top/spi
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	         46         8.6
+                               LUTGATE	         26         6.0
+                                LUTCCU	         20        18.9
+                                PFUREG	        117        83.0
+                                   EBR	          1        100.0
+SUB MODULES
+                                  cell	      count    LUT4 Usage(%)
+                         fpga_maze_ram	          1         0.0
+                              fpga_spi	          1         1.7
+---------------------------------------------------
+Report for cell fpga_spi
+   Instance path: vga_top/spi/spi_inst
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                  LUT4	          9         1.7
+                               LUTGATE	          9         2.1
+                                PFUREG	         24        17.0
+---------------------------------------------------
+Report for cell fpga_maze_ram
+   Instance path: vga_top/spi/ram_inst
+                     Cell usage:
+                                  cell	      count    Res Usage(%)
+                                   EBR	          1        100.0
