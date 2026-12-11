@@ -2,7 +2,8 @@
 // eing@g.hmc.edu & rkong@g.hmc.edu
 // Date of creation: 11/16/2026
 // Summary: Reusable single 7-segment digit renderer. Size is set by parameters W, H, T;
-//          the defaults (25px wide x 45px tall, 5px strokes) draw the same digit as before
+//          the defaults (25px wide x 45px tall, 5px strokes) draw the same digit as before.
+//          digit 0-9 draws that number, 4'hA draws "L" (level label in the HUD), anything else is blank.
 
 module vga_digit_display #(
     parameter logic [9:0] X0 = 10'd0,
@@ -18,7 +19,7 @@ module vga_digit_display #(
 ); 
 
     // Middle stroke sits halfway down: rows MID... MID+T-1
-    localparam logic [9:0] MID = (H - T) >> 1;		// middle point is halfway between
+    localparam logic [9:0] MID = (H - T) >> 1;
 
     logic [6:0] seg;
     logic seg_a, seg_b, seg_c, seg_d, seg_e, seg_f, seg_g;
@@ -35,6 +36,7 @@ module vga_digit_display #(
             4'd7:    seg = 7'b1110000;
             4'd8:    seg = 7'b1111111;
             4'd9:    seg = 7'b1111011;
+            4'hA:    seg = 7'b0001110;   // "L": bottom, bottom-left, top-left
             default: seg = 7'b0000000;
         endcase
     end

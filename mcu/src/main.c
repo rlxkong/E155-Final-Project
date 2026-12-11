@@ -36,7 +36,7 @@ int main(void) {
     tickInit();                     // TIM6, 60 Hz
     printf("timers started\n");
 
-    gameStart(&game, &player);      // dot to start, timer to 2:00, countdown running
+    gameLoadLevel(&game, 0);      // dot to start, timer to 2:00, countdown running
     printf("maze sent\n");             // 3. if missing, it's stuck in SPI
     gameEnterMenu(&game, &player);
 
@@ -49,4 +49,5 @@ int main(void) {
 
         // every tick send the dot position, time, level, lives, and mode to FPGA
         fpga_send_game_state(gameDotX(&game, &player), (uint16_t)player.dot_y, game.seconds_left, game.level + 1, gameLivesField(&game), game.mode);
+  }
 }

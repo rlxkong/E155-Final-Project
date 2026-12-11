@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Thu Dec 10 14:32:59 2026
+Fri Dec 11 10:40:12 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -76,11 +76,11 @@ Clocked but unconstrained timing end points
 -------------------------------------------------------------------
          Listing 10 End Points          |           Type           
 -------------------------------------------------------------------
-timing/x__i0/D                          |    No arrival or required
-timing/x__i0/SR                         |    No arrival or required
 timing/x__i2/D                          |    No arrival or required
 timing/x__i1/D                          |    No arrival or required
 {timing/x__i1/SR   timing/x__i2/SR}     |    No arrival or required
+timing/x__i0/D                          |    No arrival or required
+timing/x__i0/SR                         |    No arrival or required
 driver/maze/bit_idx__i2/D               |    No arrival or required
 driver/maze/bit_idx__i1/D               |    No arrival or required
 {driver/maze/bit_idx__i1/SR   driver/maze/bit_idx__i2/SR}                           
@@ -90,7 +90,7 @@ driver/maze/bit_idx__i0/SR              |    No arrival or required
 -------------------------------------------------------------------
                                         |                          
 Number of unconstrained timing end poin |                          
-ts                                      |                       273
+ts                                      |                       295
                                         |                          
 -------------------------------------------------------------------
 

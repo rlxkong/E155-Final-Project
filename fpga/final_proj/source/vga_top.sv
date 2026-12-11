@@ -6,11 +6,13 @@
 //          the VGA connector pins.
 //
 //          game_state[47:0] from fpga_spi_top (SPI command 0x02, 6 bytes, MSB first):
-//            [47:32] dot_x                  (top-left pixel of the dot)
+//            [47:45] level number (1-5)     [41:32] dot_x (top-left pixel of the dot)
 //            [31:16] dot_y
 //            [15:8]  {sec_tens, sec_ones}   (BCD)
-//            [7:0]   {min, 2'b00, mode}     mode: 0 = playing, 1 = won, 2 = lost
-//          This matches fpga_send_game_state() in main.c on the MCU.
+//            [7:0]   {lives[2:0], 1'b0, min[1:0], mode[1:0]}
+//                    lives: 0-6 = lives left, 7 = casual (infinity sign)
+//                    mode:  0 = playing, 1 = won, 2 = lost, 3 = menu
+//          This matches fpga_send_game_state() in fpga.c on the MCU.
 
 module vga_top(
     input logic clk_12mhz,
@@ -29,15 +31,17 @@ module vga_top(
     logic        clk_pixel, locked;
     logic        timing_reset;
     logic [9:0]  x, y;
-    logic        video_on;	
+    logic        hs, vs, video_on;	
 	
 	logic [9:0]  player_posx, player_posy;
 	logic [11:0] countdown;
-	logic [1:0]  game_mode; 		// 0 = playing, 1 = won, 2 = lost
+	logic [1:0]  game_mode; 		// 0 = playing, 1 = won, 2 = lost, 3 = menu
+	logic [2:0]  lives;				// 0-6 = lives left, 7 = casual (infinite)
+	logic [2:0]  level;				// level number shown in the HUD (1-5)
 	
 	// SPI testing signals 
 	logic [7:0]  vga_raddr, vga_rdata;
-	// {dot_x[15:0], dot_y[15:0], {sec_tens, sec_ones}, {min, 00, mode}}
+	// {level, 000, dot_x[9:0], dot_y[15:0], {sec_tens, sec_ones}, {lives, 0, min, mode}}
 	// x_dot and y_dot need two bytes because mcu sends two for the 10 bit positions
 	logic [47:0] game_state;
 	
@@ -68,8 +72,8 @@ module vga_top(
         .reset_n(timing_reset),
         .x(x),
         .y(y),
-        .hsync(hsync),
-        .vsync(vsync),
+        .hsync(hs),
+        .vsync(vs),
         .video_on(video_on)
     );
 		
@@ -83,19 +87,26 @@ module vga_top(
 		.player_y(player_posy),
 		.time_left(countdown),
 		.game_mode(game_mode),
+		.lives(lives),
+		.level(level),
 		.vga_raddr(vga_raddr),
 		.vga_rdata(vga_rdata),
 		.r(r),
 		.g(g),
 		.b(b)
 	);
-
+	
+	// assign hsync and vsync
+	assign hsync = hs;
+	assign vsync = vs;
 
 	// unpack the game state sent by the MCU
     assign player_posx = game_state[41:32];                    // 10 bits is enough for 0..639
     assign player_posy = game_state[25:16];                    // 0..479
-    assign countdown   = {game_state[7:4], game_state[15:8]};  // {min, sec_tens, sec_ones}
-    assign game_mode   = game_state[1:0];                      // for win / game-over screens later
+    assign countdown = {1'b0, game_state[4:2], game_state[15:8]};  // {min, sec_tens, sec_ones}; min is 0-7
+    assign game_mode   = game_state[1:0];                      // 0 = playing, 1 = won, 2 = lost, 3 = menu
+    assign lives       = game_state[7:5];                      // 0-6 = lives left, 7 = casual
+    assign level       = game_state[47:45];                    // 1-5
 	
 
 endmodule
